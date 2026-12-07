@@ -15,6 +15,8 @@ O que faz, para cada livro (pasta com index.html):
   4. Cria o arquivo imagens-embutidas.js com uma cópia das imagens dos capítulos.
      Ele só é baixado quando o leitor gera um PDF ou uma apresentação, e permite
      incluir as imagens mesmo com o site aberto direto do computador (file://).
+  5. Prepara o site para buscadores e agentes de IA (veja ferramentas/agentes.py):
+     link canônico, versão Markdown de cada página, sitemap.xml e llms.txt.
 
 Só usa a biblioteca padrão do Python 3. Não altera o texto dos capítulos.
 """
@@ -164,6 +166,9 @@ def main():
         print('%-45s %3d capítulo(s) no sumário' % (pasta, len(ordem)))
         for nome in avisos:
             print('    - %s não está no sumário (fica só com o link para o sumário)' % nome)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import agentes
+    print('%d páginas com versão Markdown; sitemap.xml e llms.txt atualizados.' % agentes.gerar(RAIZ))
     print('Pronto.')
 
 

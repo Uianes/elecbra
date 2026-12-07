@@ -1,0 +1,89 @@
+# ELECBRA
+
+> ELECBRA (Electronic Brain) publica livros abertos e gratuitos, em português do Brasil, para aprender e ensinar Computação. Autor: Uianes Luiz Rockenbach Biondo, professor de Computação. Cada página tem uma versão em Markdown (troque .html por .md, ou envie Accept: text/markdown).
+
+## Livros publicados
+
+- [MySQL por Uianes](https://elecbra.site/mysql-por-uianes/index.md): Uma introdução ao MySQL, uma das linguagens SQL mais conhecidas do mundo.
+  - [1. O que é SQL?](https://elecbra.site/mysql-por-uianes/1.md)
+  - [2. Instalação das ferramentas necessárias](https://elecbra.site/mysql-por-uianes/2.md)
+  - [3. Iniciando o servidor de Banco de Dados](https://elecbra.site/mysql-por-uianes/3.md)
+  - [4. Criando a primeira base de dados](https://elecbra.site/mysql-por-uianes/4.md)
+  - [5. Criando a primeira tabela](https://elecbra.site/mysql-por-uianes/5.md)
+  - [6. Tipos de dados](https://elecbra.site/mysql-por-uianes/6.md)
+  - [7. Chaves Primária e Estrangeira](https://elecbra.site/mysql-por-uianes/7.md)
+  - [8. Auto incremento](https://elecbra.site/mysql-por-uianes/8.md)
+  - [9. Declaração de Nulos](https://elecbra.site/mysql-por-uianes/9.md)
+  - [10. Valores únicos](https://elecbra.site/mysql-por-uianes/10.md)
+  - [11. Apagar uma tabela criada](https://elecbra.site/mysql-por-uianes/11.md)
+  - [12. Inserir valores em uma tabela](https://elecbra.site/mysql-por-uianes/12.md)
+  - [13. Apagar todos os valores inseridos em uma tabela](https://elecbra.site/mysql-por-uianes/13.md)
+  - [14. Alterar a estrutura de uma tabela já criada](https://elecbra.site/mysql-por-uianes/14.md)
+  - [15. Restrições (CONSTRAINT)](https://elecbra.site/mysql-por-uianes/15.md)
+  - [16. Verificações (CHECK)](https://elecbra.site/mysql-por-uianes/16.md)
+  - [17. Valor Padrão (DEFAULT)](https://elecbra.site/mysql-por-uianes/17.md)
+  - [18. Atualizar valores gravados (UPDATE)](https://elecbra.site/mysql-por-uianes/18.md)
+  - [19. Deletar um valor registrado (DELETE)](https://elecbra.site/mysql-por-uianes/19.md)
+  - [20. Consultar valores de uma tabela (SELECT)](https://elecbra.site/mysql-por-uianes/20.md)
+  - [21. Operadores em SQL](https://elecbra.site/mysql-por-uianes/21.md)
+  - [22. WHERE](https://elecbra.site/mysql-por-uianes/22.md)
+  - [23. AND, OR e NOT](https://elecbra.site/mysql-por-uianes/23.md)
+  - [24. ORDER BY](https://elecbra.site/mysql-por-uianes/24.md)
+  - [25. Valores nulos (NULL)](https://elecbra.site/mysql-por-uianes/25.md)
+  - [26. LIMIT](https://elecbra.site/mysql-por-uianes/26.md)
+  - [27. MIN e MAX](https://elecbra.site/mysql-por-uianes/27.md)
+  - [28. COUNT, AVG e SUM](https://elecbra.site/mysql-por-uianes/28.md)
+  - [29. LIKE e caracteres curinga](https://elecbra.site/mysql-por-uianes/29.md)
+  - [30. IN](https://elecbra.site/mysql-por-uianes/30.md)
+  - [31. BETWEEN](https://elecbra.site/mysql-por-uianes/31.md)
+  - [32. Apelidos (aliases)](https://elecbra.site/mysql-por-uianes/32.md)
+  - [33. JOINS](https://elecbra.site/mysql-por-uianes/33.md)
+  - [34. INNER JOIN](https://elecbra.site/mysql-por-uianes/34.md)
+  - [35. LEFT JOIN](https://elecbra.site/mysql-por-uianes/35.md)
+  - [36. RIGHT JOIN](https://elecbra.site/mysql-por-uianes/36.md)
+  - [37. CROSS JOIN](https://elecbra.site/mysql-por-uianes/37.md)
+  - [38. SELF JOIN](https://elecbra.site/mysql-por-uianes/38.md)
+  - [39. UNION](https://elecbra.site/mysql-por-uianes/39.md)
+  - [40. GROUP BY](https://elecbra.site/mysql-por-uianes/40.md)
+  - [41. HAVING](https://elecbra.site/mysql-por-uianes/41.md)
+  - [42. EXISTS](https://elecbra.site/mysql-por-uianes/42.md)
+  - [43. ANY e ALL](https://elecbra.site/mysql-por-uianes/43.md)
+  - [44. INSERT SELECT](https://elecbra.site/mysql-por-uianes/44.md)
+  - [45. CASE](https://elecbra.site/mysql-por-uianes/45.md)
+  - [46. Funções para valores nulos](https://elecbra.site/mysql-por-uianes/46.md)
+  - [47. Comentários](https://elecbra.site/mysql-por-uianes/47.md)
+  - [48. CREATE INDEX](https://elecbra.site/mysql-por-uianes/48.md)
+  - [49. VIEWS](https://elecbra.site/mysql-por-uianes/49.md)
+  - [50. Funções do MySQL](https://elecbra.site/mysql-por-uianes/50.md)
+- [Computação na Escola – Cachoeirinha/RS](https://elecbra.site/computacao-na-escola-cachoeirinha/index.md): Guia da BNCC Computação para professores da Educação Infantil ao 9º ano.
+  - [Apresentação](https://elecbra.site/computacao-na-escola-cachoeirinha/apresentacao.md)
+  - [Sobre o autor](https://elecbra.site/computacao-na-escola-cachoeirinha/autor.md)
+  - [1. Por que ensinar Computação na escola](https://elecbra.site/computacao-na-escola-cachoeirinha/1.md)
+  - [2. A Computação em Cachoeirinha](https://elecbra.site/computacao-na-escola-cachoeirinha/2.md)
+  - [3. Os três eixos e por onde começar](https://elecbra.site/computacao-na-escola-cachoeirinha/3.md)
+  - [4. Como ler uma habilidade](https://elecbra.site/computacao-na-escola-cachoeirinha/4.md)
+  - [5. As habilidades, ano a ano](https://elecbra.site/computacao-na-escola-cachoeirinha/5.md)
+  - [6. As habilidades por etapa](https://elecbra.site/computacao-na-escola-cachoeirinha/6.md)
+  - [7. A Computação em cada componente](https://elecbra.site/computacao-na-escola-cachoeirinha/7.md)
+  - [8. Avaliação](https://elecbra.site/computacao-na-escola-cachoeirinha/8.md)
+  - [9. Fichas de registro](https://elecbra.site/computacao-na-escola-cachoeirinha/9.md)
+  - [10. Recomposição de aprendizagens](https://elecbra.site/computacao-na-escola-cachoeirinha/10.md)
+  - [Referências](https://elecbra.site/computacao-na-escola-cachoeirinha/referencias.md)
+
+## Livros em escrita
+
+- [Lições de Lógica Booleana](https://elecbra.site/licoes-de-logica/index.md): Lições de lógica matemática (Álgebra Booleana) aplicadas em Computação.
+  - [1. O que são proposições?](https://elecbra.site/licoes-de-logica/1.md)
+  - [Exercícios do capítulo 1](https://elecbra.site/licoes-de-logica/ex1.md)
+  - [2. Negação de proposições simples](https://elecbra.site/licoes-de-logica/2.md)
+  - [Exercícios do capítulo 2](https://elecbra.site/licoes-de-logica/ex2.md)
+- [História da Computação para quem tem pressa](https://elecbra.site/historia-da-computacao/index.md): A história da Computação apresentada para quem tem pressa.
+  - [4. A segunda geração dos Computadores](https://elecbra.site/historia-da-computacao/4.md)
+- [Didática da Computação](https://elecbra.site/didatica-da-computacao/index.md): Reflexões acerca de Didática e o campo de Educação em Computação.
+- [Computação: primeiros passos](https://elecbra.site/computacao-primeiros-passos/index.md): Guia de atividades para o ensino de Computação na Educação Básica, escrito a partir da BNCC Computação.
+
+## Sobre
+
+- [Sobre o ELECBRA e contato](https://elecbra.site/sobre.md)
+- [Termos de uso, direitos autorais e privacidade](https://elecbra.site/termos.md)
+- [Mapa do site](https://elecbra.site/sitemap.xml)

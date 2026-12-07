@@ -1,0 +1,36 @@
+# ELECBRA — configuração do servidor (Apache ou LiteSpeed, como na Hostinger)
+
+AddDefaultCharset utf-8
+AddType text/markdown;charset=utf-8 .md
+AddType text/plain;charset=utf-8 .txt
+Options -Indexes
+
+# Agentes de IA que pedem Markdown (cabeçalho Accept: text/markdown)
+# recebem a versão .md da página, que tem o mesmo conteúdo e menos marcação.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # pasta (ex.: /  ou  /mysql-por-uianes/)  ->  index.md
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{REQUEST_URI} ^(.*/)$
+  RewriteCond %{DOCUMENT_ROOT}%1index.md -f
+  RewriteRule ^ %1index.md [L]
+
+  # página .html  ->  mesmo nome com .md
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{REQUEST_URI} ^(.+)\.html$
+  RewriteCond %{DOCUMENT_ROOT}%1.md -f
+  RewriteRule ^ %1.md [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Avisa aos agentes onde estão o resumo do site (llms.txt) e o mapa do site
+  <FilesMatch "\.html$">
+    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+    Header merge Vary Accept
+  </FilesMatch>
+  <FilesMatch "\.md$">
+    Header merge Vary Accept
+    Header set X-Robots-Tag "noindex"
+  </FilesMatch>
+</IfModule>

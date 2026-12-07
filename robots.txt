@@ -1,0 +1,12 @@
+# ELECBRA — https://elecbra.site
+# Livros abertos de Computação. Buscadores e assistentes de IA podem ler o site.
+# Content-Signal: search = aparecer em buscas; ai-input = usar para responder
+# perguntas (citando a fonte); ai-train = treinar modelos de IA.
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /ferramentas/
+Disallow: /modelo/
+
+Sitemap: https://elecbra.site/sitemap.xml

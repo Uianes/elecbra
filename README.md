@@ -59,6 +59,7 @@ assets/
   1.html, 2.html, …         Capítulos
 modelo/capitulo.html        Modelo para criar um capítulo novo
 ferramentas/atualizar.py    Atualiza títulos, botões "Anterior/Próximo" e imagens-embutidas.js
+ferramentas/agentes.py      Canônico, JSON-LD, versões .md, sitemap.xml e llms.txt (chamado pelo atualizar.py)
 ferramentas/mysql-livro/     Fontes e montador do livro MySQL (exemplos testados de verdade)
 ```
 
@@ -124,3 +125,10 @@ Funcionalidades:
 - [ ] Para que o slide receba cor, é necessário adicionar CSS inline; talvez dê para fazer algo assim no gerador de slides.
 - [ ] Quando copiar algo do texto, ir formatado com referência ABNT.
 - [ ] Gerar .doc das páginas.
+
+## Buscadores e agentes de IA
+
+O `ferramentas/atualizar.py` também mantém, a cada execução: o link canônico e os dados estruturados (JSON-LD)
+de cada página, uma versão Markdown de cada página (`.md` ao lado do `.html`), o `sitemap.xml` e o `llms.txt`.
+O `robots.txt` (com a preferência de uso por IA, em `Content-Signal`) e o `.htaccess` são editados à mão.
+O `.htaccess` entrega a versão `.md` a quem pede `Accept: text/markdown` e envia o cabeçalho `Link` para o `llms.txt`.
