@@ -1,418 +1,790 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Elecbra é um portal para aprender Ciência da Computação, aberto, livre e gratuito. Criado pelo professor Uianes Luiz Rockenbach Biondo. O objetivo é criar um ambiente com acessibilidade e disponível para todo tipo de tecnologia da forma mais leve.">
-    <title>ELECBRA</title>
-    <link rel="icon" type="image/png" href="../assets/images/img.svg">
-    <link rel="stylesheet" href="../assets/styles/pure-min.css">
-    <link rel="stylesheet" href="../assets/styles/base-min.css">
-    <link rel="stylesheet" href="../assets/styles/grids-min.css">
-    <link rel="stylesheet" href="../assets/styles/grids-responsive-min.css">
-    <link rel="stylesheet" href="../assets/styles/sidebartemplate.css">
-    <link rel="stylesheet" href="../assets/styles/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computação: primeiros passos | ELECBRA</title>
+<meta name="description" content="Guia de atividades para o ensino de Computação na Educação Básica, escrito a partir da BNCC Computação.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<script src="../assets/elecbra.js"></script>
 </head>
-
 <body>
-    <div id="layout" class="pure-g">
-        <a class="pure-button" href="../index.html" style="margin: 5px;"> &lt; Voltar</a>
-        <div class="pure-u-1" style="padding-left: 30px;">
-            <h1 style="text-align: center;">Computação: primeiras lições.</h1>
-            <p>
-                Material didático gratuito. <br>
-                <br>
-                O objetivo é a construção de material didático formativo para professores de Computação do Ensino Básico
-                (Educação Infantil ao Ensino Médio).
-                <br>
-                Ficha catalográfica: <br>
-                <em>Em construção.</em>
-            </p>
-            <h2>Sumário</h2>
-            <br>
-            <ol>
-                <li>A Base Nacional Comum Curricular - Complemento de Computação.
-                    <ol>
-                        <li>Introdução</li>
-                        <li>Histórico</li>
-                        <li>Bases legais</li>
-                        <li>Competências Gerais da BNCC e a Computação</li>
-                        <li>Estrutura da BNCC e seus complementos</li>
-                    </ol>
-                </li>
-                <li>Fundamentos pedagógicos da BNCC e abordagens para o Ensino de Computação</li>
-                <li>A construção de currículos de Computação
-                    <ol>
-                        <li>Bases Legais</li>
-                        <li>Teoria das espirais formativas</li>
-                        <li>Teoria sequencial dos conteúdos</li>
-                    </ol>
-                </li>
-                <li>A etapa da Educação Infantil
-                    <ol>
-                        <li>Premissas</li>
-                        <li>Eixos:
-                            <ol>
-                                <li>Pensamento Computacional e seus objetivos de aprendizagem
-                                    <ol>
-                                        <li>EI03CO01</li>
-                                        <li>EI03CO02</li>
-                                        <li>EI03CO03</li>
-                                        <li>EI03CO04</li>
-                                        <li>EI03CO05</li>
-                                        <li>EI03CO06</li>
-                                    </ol>
-                                </li>
-                                <li>Mundo Digital e seus objetivos de aprendizagem
-                                    <ol>
-                                        <li>EI03CO07</li>
-                                        <li>EI03CO08</li>
-                                        <li>EI03CO09</li>
-                                    </ol>
-                                </li>
-                                <li>Cultural Digital e seus objetivos de aprendizagem
-                                    <ol>
-                                        <li>EI03CO10</li>
-                                        <li>EI03CO11</li>
-                                    </ol>
-                                </li>
-                            </ol>
-                        </li>
-                    </ol>
-                </li>
-                <li>A etapa do Ensino Fundamental
-                    <ol>
-                        <li>Competências</li>
-                        <li>O Ensino Fundamental I
-                            <ol>
-                                <li>1º ano - Eixos:
-                                    <ol>
-                                        <li>Pensamento Computacional e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF01CO01</li>
-                                                <li>EF01CO02</li>
-                                                <li>EF01CO03</li>
-                                            </ol>
-                                        </li>
-                                        <li>Mundo Digital e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF01CO04</li>
-                                                <li>EF01CO05</li>
-                                            </ol>
-                                        </li>
-                                        <li>Cultural Digital e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF01CO06</li>
-                                                <li>EF01CO07</li>
-                                            </ol>
-                                        </li>
-                                    </ol>
-                                </li>
-                                <li>2º ano - Eixos:
-                                    <ol>
-                                        <li>Pensamento Computacional e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF02CO01</li>
-                                                <li>EF02CO02</li>
-                                            </ol>
-                                        </li>
-                                        <li>Mundo Digital e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF02CO03</li>
-                                                <li>EF02CO04</li>
-                                            </ol>
-                                        </li>
-                                        <li>Cultural Digital e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF02CO05</li>
-                                                <li>EF02CO06</li>
-                                            </ol>
-                                        </li>
-                                    </ol>
-                                </li>
-                                <li>3º ano - Eixos:
-                                    <ol>
-                                        <li>Pensamento Computacional e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF03CO01</li>
-                                                <li>EF03CO02</li>
-                                                <li>EF03CO03</li>
-                                            </ol>
-                                        </li>
-                                        <li>Mundo Digital e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF03CO04</li>
-                                                <li>EF03CO05</li>
-                                                <li>EF03CO06</li>
-                                            </ol>
-                                        </li>
-                                        <li>Cultural Digital e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF03CO07</li>
-                                                <li>EF03CO08</li>
-                                                <li>EF03CO09</li>
-                                            </ol>
-                                        </li>
-                                    </ol>
-                                </li>
-                                <li>4º ano - Eixos:
-                                    <ol>
-                                        <li>Pensamento Computacional e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF04CO01</li>
-                                                <li>EF04CO02</li>
-                                                <li>EF04CO03</li>
-                                            </ol>
-                                        </li>
-                                        <li>Mundo Digital e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF04CO04</li>
-                                                <li>EF04CO05</li>
-                                            </ol>
-                                        </li>
-                                        <li>Cultural Digital e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF04CO06</li>
-                                                <li>EF04CO07</li>
-                                                <li>EF04CO08</li>
-                                            </ol>
-                                        </li>
-                                    </ol>
-                                </li>
-                                <li>5º ano - Eixos:
-                                    <ol>
-                                        <li>Pensamento Computacional e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF05CO01</li>
-                                                <li>EF05CO02</li>
-                                                <li>EF05CO03</li>
-                                                <li>EF05CO04</li>
-                                            </ol>
-                                        </li>
-                                        <li>Mundo Digital e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF05CO05</li>
-                                                <li>EF05CO06</li>
-                                                <li>EF05CO07</li>
-                                            </ol>
-                                        </li>
-                                        <li>Cultural Digital e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF05CO08</li>
-                                                <li>EF05CO09</li>
-                                                <li>EF05CO10</li>
-                                                <li>EF05CO11</li>
-                                            </ol>
-                                        </li>
-                                    </ol>
-                                </li>
-                                <li>1º ao 5º ano - Eixos:
-                                    <ol>
-                                        <li>Pensamento Computacional e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF15CO01</li>
-                                                <li>EF15CO02</li>
-                                                <li>EF15CO03</li>
-                                                <li>EF15CO04</li>
-                                            </ol>
-                                        </li>
-                                        <li>Mundo Digital e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF15CO05</li>
-                                                <li>EF15CO06</li>
-                                                <li>EF15CO07</li>
-                                            </ol>
-                                        </li>
-                                        <li>Cultural Digital e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF15CO08</li>
-                                                <li>EF15CO09</li>
-                                            </ol>
-                                        </li>
-                                    </ol>
-                                </li>
-                            </ol>
-                        </li>
-                        <li>O Ensino Fundamental II
-                            <ol>
-                                <li>6º ano - Eixos:
-                                    <ol>
-                                        <li>Pensamento Computacional e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF06CO01</li>
-                                                <li>EF06CO02</li>
-                                                <li>EF06CO03</li>
-                                                <li>EF06CO04</li>
-                                                <li>EF06CO05</li>
-                                                <li>EF06CO06</li>
-                                            </ol>
-                                        </li>
-                                        <li>Mundo Digital e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF06CO07</li>
-                                                <li>EF06CO08</li>
-                                            </ol>
-                                        </li>
-                                        <li>Cultural Digital e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF06CO09</li>
-                                                <li>EF06CO10</li>
-                                            </ol>
-                                        </li>
-                                    </ol>
-                                </li>
-                                <li>7º ano - Eixos:
-                                    <ol>
-                                        <li>Pensamento Computacional e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF07CO01</li>
-                                                <li>EF07CO02</li>
-                                                <li>EF07CO03</li>
-                                                <li>EF07CO04</li>
-                                                <li>EF07CO05</li>
-                                            </ol>
-                                        </li>
-                                        <li>Mundo Digital e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF07CO06</li>
-                                                <li>EF07CO07</li>
-                                            </ol>
-                                        </li>
-                                        <li>Cultural Digital e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF07CO08</li>
-                                                <li>EF07CO09</li>
-                                                <li>EF07CO10</li>
-                                                <li>EF07CO11</li>
-                                            </ol>
-                                        </li>
-                                    </ol>
-                                </li>
-                                <li>8º ano - Eixos:
-                                    <ol>
-                                        <li>Pensamento Computacional e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF08CO01</li>
-                                                <li>EF08CO02</li>
-                                                <li>EF08CO03</li>
-                                                <li>EF08CO04</li>
-                                            </ol>
-                                        </li>
-                                        <li>Mundo Digital e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF08CO05</li>
-                                                <li>EF08CO06</li>
-                                            </ol>
-                                        </li>
-                                        <li>Cultural Digital e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF08CO07</li>
-                                                <li>EF08CO08</li>
-                                                <li>EF08CO09</li>
-                                                <li>EF08CO10</li>
-                                                <li>EF08CO11</li>
-                                            </ol>
-                                        </li>
-                                    </ol>
-                                </li>
-                                <li>9º ano - Eixos:
-                                    <ol>
-                                        <li>Pensamento Computacional e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF09CO01</li>
-                                                <li>EF09CO02</li>
-                                                <li>EF09CO03</li>
-                                            </ol>
-                                        </li>
-                                        <li>Mundo Digital e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF09CO04</li>
-                                                <li>EF09CO05</li>
-                                            </ol>
-                                        </li>
-                                        <li>Cultural Digital e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF09CO06</li>
-                                                <li>EF09CO07</li>
-                                                <li>EF09CO08</li>
-                                                <li>EF09CO09</li>
-                                                <li>EF09CO10</li>
-                                            </ol>
-                                        </li>
-                                    </ol>
-                                </li>
-                                <li>6º ao 9º ano - Eixos:
-                                    <ol>
-                                        <li>Pensamento Computacional e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF69CO01</li>
-                                                <li>EF69CO02</li>
-                                                <li>EF69CO03</li>
-                                                <li>EF69CO04</li>
-                                                <li>EF69CO05</li>
-                                                <li>EF69CO06</li>
-                                            </ol>
-                                        </li>
-                                        <li>Mundo Digital e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF69CO07</li>
-                                                <li>EF69CO08</li>
-                                                <li>EF69CO09</li>
-                                                <li>EF69CO10</li>
-                                            </ol>
-                                        </li>
-                                        <li>Cultural Digital e seus objetivos de aprendizagem
-                                            <ol>
-                                                <li>EF69CO11</li>
-                                                <li>EF69CO12</li>
-                                            </ol>
-                                        </li>
-                                    </ol>
-                                </li>
-                            </ol>
-                        </li>
-                    </ol>
-                </li>
-                <li>A etapa do Ensino Médio
-                    <ol>
-                        <li>Competências</li>
-                        <li>Habilidades:
-                            <ol>
-                                <li>EM13CO01</li>
-                                <li>EM13CO02</li>
-                                <li>EM13CO03</li>
-                                <li>EM13CO04</li>
-                                <li>EM13CO05</li>
-                                <li>EM13CO06</li>
-                                <li>EM13CO07</li>
-                                <li>EM13CO08</li>
-                                <li>EM13CO09</li>
-                                <li>EM13CO10</li>
-                                <li>EM13CO11</li>
-                                <li>EM13CO12</li>
-                                <li>EM13CO13</li>
-                                <li>EM13CO14</li>
-                                <li>EM13CO15</li>
-                                <li>EM13CO16</li>
-                                <li>EM13CO17</li>
-                                <li>EM13CO18</li>
-                                <li>EM13CO19</li>
-                                <li>EM13CO20</li>
-                                <li>EM13CO21</li>
-                                <li>EM13CO22</li>
-                                <li>EM13CO23</li>
-                                <li>EM13CO24</li>
-                                <li>EM13CO25</li>
-                                <li>EM13CO26</li> 
-                            </ol>
-                        </li>
-                    </ol>
-                </li>
-            </ol>
-        </div>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+  </div>
+</header>
+<main id="conteudo">
+<div class="livro-cabeca">
+  <span class="capa capa-texto capa-passos" aria-hidden="true">Computação: primeiros passos<small>Uianes</small></span>
+  <div class="livro-info">
+    <h1>Computação: primeiros passos</h1>
+    <p>Material didático gratuito. Guia de atividades para o ensino de Computação na Educação Básica, escrito a partir da BNCC Computação.</p>
+    <p>O objetivo é a construção de material didático formativo para professores de Computação do Ensino Básico (Educação Infantil ao Ensino Médio).</p>
+    <div class="ficha">
+      <strong>Ficha catalográfica</strong><br>
+      Em construção.
     </div>
-</body>
+  </div>
+</div>
+<section class="sumario-bloco" aria-labelledby="titulo-sumario">
+<h2 id="titulo-sumario">Sumário</h2>
+<p class="legenda">Plano da obra. Os capítulos ainda estão em escrita.</p>
+<!-- sumario -->
+<ol class="plano">
+ <li>
+  A Base Nacional Comum Curricular - Complemento de Computação.
+  <ol>
+   <li>
+    Introdução
+   </li>
+   <li>
+    Histórico
+   </li>
+   <li>
+    Bases legais
+   </li>
+   <li>
+    Competências Gerais da BNCC e a Computação
+   </li>
+   <li>
+    Estrutura da BNCC e seus complementos
+   </li>
+  </ol>
+ </li>
+ <li>
+  Fundamentos pedagógicos da BNCC e abordagens para o Ensino de Computação
+ </li>
+ <li>
+  A construção de currículos de Computação
+  <ol>
+   <li>
+    Bases Legais
+   </li>
+   <li>
+    Teoria das espirais formativas
+   </li>
+   <li>
+    Teoria sequencial dos conteúdos
+   </li>
+  </ol>
+ </li>
+ <li>
+  A etapa da Educação Infantil
+  <ol>
+   <li>
+    Premissas
+   </li>
+   <li>
+    Eixos:
+    <ol>
+     <li>
+      Pensamento Computacional e seus objetivos de aprendizagem
+      <ol>
+       <li>
+        EI03CO01
+       </li>
+       <li>
+        EI03CO02
+       </li>
+       <li>
+        EI03CO03
+       </li>
+       <li>
+        EI03CO04
+       </li>
+       <li>
+        EI03CO05
+       </li>
+       <li>
+        EI03CO06
+       </li>
+      </ol>
+     </li>
+     <li>
+      Mundo Digital e seus objetivos de aprendizagem
+      <ol>
+       <li>
+        EI03CO07
+       </li>
+       <li>
+        EI03CO08
+       </li>
+       <li>
+        EI03CO09
+       </li>
+      </ol>
+     </li>
+     <li>
+      Cultural Digital e seus objetivos de aprendizagem
+      <ol>
+       <li>
+        EI03CO10
+       </li>
+       <li>
+        EI03CO11
+       </li>
+      </ol>
+     </li>
+    </ol>
+   </li>
+  </ol>
+ </li>
+ <li>
+  A etapa do Ensino Fundamental
+  <ol>
+   <li>
+    Competências
+   </li>
+   <li>
+    O Ensino Fundamental I
+    <ol>
+     <li>
+      1º ano - Eixos:
+      <ol>
+       <li>
+        Pensamento Computacional e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF01CO01
+         </li>
+         <li>
+          EF01CO02
+         </li>
+         <li>
+          EF01CO03
+         </li>
+        </ol>
+       </li>
+       <li>
+        Mundo Digital e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF01CO04
+         </li>
+         <li>
+          EF01CO05
+         </li>
+        </ol>
+       </li>
+       <li>
+        Cultural Digital e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF01CO06
+         </li>
+         <li>
+          EF01CO07
+         </li>
+        </ol>
+       </li>
+      </ol>
+     </li>
+     <li>
+      2º ano - Eixos:
+      <ol>
+       <li>
+        Pensamento Computacional e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF02CO01
+         </li>
+         <li>
+          EF02CO02
+         </li>
+        </ol>
+       </li>
+       <li>
+        Mundo Digital e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF02CO03
+         </li>
+         <li>
+          EF02CO04
+         </li>
+        </ol>
+       </li>
+       <li>
+        Cultural Digital e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF02CO05
+         </li>
+         <li>
+          EF02CO06
+         </li>
+        </ol>
+       </li>
+      </ol>
+     </li>
+     <li>
+      3º ano - Eixos:
+      <ol>
+       <li>
+        Pensamento Computacional e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF03CO01
+         </li>
+         <li>
+          EF03CO02
+         </li>
+         <li>
+          EF03CO03
+         </li>
+        </ol>
+       </li>
+       <li>
+        Mundo Digital e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF03CO04
+         </li>
+         <li>
+          EF03CO05
+         </li>
+         <li>
+          EF03CO06
+         </li>
+        </ol>
+       </li>
+       <li>
+        Cultural Digital e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF03CO07
+         </li>
+         <li>
+          EF03CO08
+         </li>
+         <li>
+          EF03CO09
+         </li>
+        </ol>
+       </li>
+      </ol>
+     </li>
+     <li>
+      4º ano - Eixos:
+      <ol>
+       <li>
+        Pensamento Computacional e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF04CO01
+         </li>
+         <li>
+          EF04CO02
+         </li>
+         <li>
+          EF04CO03
+         </li>
+        </ol>
+       </li>
+       <li>
+        Mundo Digital e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF04CO04
+         </li>
+         <li>
+          EF04CO05
+         </li>
+        </ol>
+       </li>
+       <li>
+        Cultural Digital e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF04CO06
+         </li>
+         <li>
+          EF04CO07
+         </li>
+         <li>
+          EF04CO08
+         </li>
+        </ol>
+       </li>
+      </ol>
+     </li>
+     <li>
+      5º ano - Eixos:
+      <ol>
+       <li>
+        Pensamento Computacional e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF05CO01
+         </li>
+         <li>
+          EF05CO02
+         </li>
+         <li>
+          EF05CO03
+         </li>
+         <li>
+          EF05CO04
+         </li>
+        </ol>
+       </li>
+       <li>
+        Mundo Digital e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF05CO05
+         </li>
+         <li>
+          EF05CO06
+         </li>
+         <li>
+          EF05CO07
+         </li>
+        </ol>
+       </li>
+       <li>
+        Cultural Digital e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF05CO08
+         </li>
+         <li>
+          EF05CO09
+         </li>
+         <li>
+          EF05CO10
+         </li>
+         <li>
+          EF05CO11
+         </li>
+        </ol>
+       </li>
+      </ol>
+     </li>
+     <li>
+      1º ao 5º ano - Eixos:
+      <ol>
+       <li>
+        Pensamento Computacional e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF15CO01
+         </li>
+         <li>
+          EF15CO02
+         </li>
+         <li>
+          EF15CO03
+         </li>
+         <li>
+          EF15CO04
+         </li>
+        </ol>
+       </li>
+       <li>
+        Mundo Digital e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF15CO05
+         </li>
+         <li>
+          EF15CO06
+         </li>
+         <li>
+          EF15CO07
+         </li>
+        </ol>
+       </li>
+       <li>
+        Cultural Digital e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF15CO08
+         </li>
+         <li>
+          EF15CO09
+         </li>
+        </ol>
+       </li>
+      </ol>
+     </li>
+    </ol>
+   </li>
+   <li>
+    O Ensino Fundamental II
+    <ol>
+     <li>
+      6º ano - Eixos:
+      <ol>
+       <li>
+        Pensamento Computacional e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF06CO01
+         </li>
+         <li>
+          EF06CO02
+         </li>
+         <li>
+          EF06CO03
+         </li>
+         <li>
+          EF06CO04
+         </li>
+         <li>
+          EF06CO05
+         </li>
+         <li>
+          EF06CO06
+         </li>
+        </ol>
+       </li>
+       <li>
+        Mundo Digital e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF06CO07
+         </li>
+         <li>
+          EF06CO08
+         </li>
+        </ol>
+       </li>
+       <li>
+        Cultural Digital e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF06CO09
+         </li>
+         <li>
+          EF06CO10
+         </li>
+        </ol>
+       </li>
+      </ol>
+     </li>
+     <li>
+      7º ano - Eixos:
+      <ol>
+       <li>
+        Pensamento Computacional e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF07CO01
+         </li>
+         <li>
+          EF07CO02
+         </li>
+         <li>
+          EF07CO03
+         </li>
+         <li>
+          EF07CO04
+         </li>
+         <li>
+          EF07CO05
+         </li>
+        </ol>
+       </li>
+       <li>
+        Mundo Digital e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF07CO06
+         </li>
+         <li>
+          EF07CO07
+         </li>
+        </ol>
+       </li>
+       <li>
+        Cultural Digital e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF07CO08
+         </li>
+         <li>
+          EF07CO09
+         </li>
+         <li>
+          EF07CO10
+         </li>
+         <li>
+          EF07CO11
+         </li>
+        </ol>
+       </li>
+      </ol>
+     </li>
+     <li>
+      8º ano - Eixos:
+      <ol>
+       <li>
+        Pensamento Computacional e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF08CO01
+         </li>
+         <li>
+          EF08CO02
+         </li>
+         <li>
+          EF08CO03
+         </li>
+         <li>
+          EF08CO04
+         </li>
+        </ol>
+       </li>
+       <li>
+        Mundo Digital e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF08CO05
+         </li>
+         <li>
+          EF08CO06
+         </li>
+        </ol>
+       </li>
+       <li>
+        Cultural Digital e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF08CO07
+         </li>
+         <li>
+          EF08CO08
+         </li>
+         <li>
+          EF08CO09
+         </li>
+         <li>
+          EF08CO10
+         </li>
+         <li>
+          EF08CO11
+         </li>
+        </ol>
+       </li>
+      </ol>
+     </li>
+     <li>
+      9º ano - Eixos:
+      <ol>
+       <li>
+        Pensamento Computacional e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF09CO01
+         </li>
+         <li>
+          EF09CO02
+         </li>
+         <li>
+          EF09CO03
+         </li>
+        </ol>
+       </li>
+       <li>
+        Mundo Digital e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF09CO04
+         </li>
+         <li>
+          EF09CO05
+         </li>
+        </ol>
+       </li>
+       <li>
+        Cultural Digital e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF09CO06
+         </li>
+         <li>
+          EF09CO07
+         </li>
+         <li>
+          EF09CO08
+         </li>
+         <li>
+          EF09CO09
+         </li>
+         <li>
+          EF09CO10
+         </li>
+        </ol>
+       </li>
+      </ol>
+     </li>
+     <li>
+      6º ao 9º ano - Eixos:
+      <ol>
+       <li>
+        Pensamento Computacional e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF69CO01
+         </li>
+         <li>
+          EF69CO02
+         </li>
+         <li>
+          EF69CO03
+         </li>
+         <li>
+          EF69CO04
+         </li>
+         <li>
+          EF69CO05
+         </li>
+         <li>
+          EF69CO06
+         </li>
+        </ol>
+       </li>
+       <li>
+        Mundo Digital e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF69CO07
+         </li>
+         <li>
+          EF69CO08
+         </li>
+         <li>
+          EF69CO09
+         </li>
+         <li>
+          EF69CO10
+         </li>
+        </ol>
+       </li>
+       <li>
+        Cultural Digital e seus objetivos de aprendizagem
+        <ol>
+         <li>
+          EF69CO11
+         </li>
+         <li>
+          EF69CO12
+         </li>
+        </ol>
+       </li>
+      </ol>
+     </li>
+    </ol>
+   </li>
+  </ol>
+ </li>
+ <li>
+  A etapa do Ensino Médio
+  <ol>
+   <li>
+    Competências
+   </li>
+   <li>
+    Habilidades:
+    <ol>
+     <li>
+      EM13CO01
+     </li>
+     <li>
+      EM13CO02
+     </li>
+     <li>
+      EM13CO03
+     </li>
+     <li>
+      EM13CO04
+     </li>
+     <li>
+      EM13CO05
+     </li>
+     <li>
+      EM13CO06
+     </li>
+     <li>
+      EM13CO07
+     </li>
+     <li>
+      EM13CO08
+     </li>
+     <li>
+      EM13CO09
+     </li>
+     <li>
+      EM13CO10
+     </li>
+     <li>
+      EM13CO11
+     </li>
+     <li>
+      EM13CO12
+     </li>
+     <li>
+      EM13CO13
+     </li>
+     <li>
+      EM13CO14
+     </li>
+     <li>
+      EM13CO15
+     </li>
+     <li>
+      EM13CO16
+     </li>
+     <li>
+      EM13CO17
+     </li>
+     <li>
+      EM13CO18
+     </li>
+     <li>
+      EM13CO19
+     </li>
+     <li>
+      EM13CO20
+     </li>
+     <li>
+      EM13CO21
+     </li>
+     <li>
+      EM13CO22
+     </li>
+     <li>
+      EM13CO23
+     </li>
+     <li>
+      EM13CO24
+     </li>
+     <li>
+      EM13CO25
+     </li>
+     <li>
+      EM13CO26
+     </li>
+    </ol>
+   </li>
+  </ol>
+ </li>
+</ol>
 
+<!-- /sumario -->
+</section>
+</main>
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+</body>
 </html>

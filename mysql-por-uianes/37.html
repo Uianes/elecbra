@@ -1,249 +1,85 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELECBRA</title>
-    <link rel="icon" type="image/png" href="../assets/icons/icon.png">
-    <link rel="stylesheet" href="../assets/styles/style.css">
-    <link rel="stylesheet" href="../assets/styles/pure-min.css">
-    <link rel="stylesheet" href="../assets/styles/sidemenu.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>37. CROSS JOIN | MySQL por Uianes | ELECBRA</title>
+<meta name="description" content="Uma introdução ao MySQL, uma das linguagens SQL mais conhecidas do mundo.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<link rel="stylesheet" href="livro.css">
+<!-- navegacao -->
+<link rel="prev" href="36.html">
+<link rel="next" href="38.html">
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
 </head>
 <body>
-    <div id="layout">
-        <div id="menu">
-            <a href="#menu" id="menuLink" class="menu-link">
-                <span></span>
-            </a>
-            <div class="pure-menu">
-                <a class="pure-menu-heading" href="index.html">Início</a>
-        
-                <ul class="pure-menu-list" style="text-align: center;">
-                    <div class="pure-menu-item menu-item-divided" style="padding: 10px; color: white;">Menu:</div>
-        
-                    <div id="zoom+" class="pure-menu-link">+</div>
-                    <div id="zoom-" class="pure-menu-link">-</div>
-                    <div class="pure-menu-link"><a href="" id="ant">&lt;</a></div>
-                    <div class="pure-menu-link"><a href="" id="prox">&gt;</a></div>
-                    <hr>
-                    <div class="pure-menu-link" id="imprimir">Imprimir</div>
-                    <div class="pure-menu-link" id="pdf">PDF</div>
-                    <div class="pure-menu-link" id="pptx">Gerar <br> Apresentação</div>
-                    <div class="pure-menu-link" id="darkmode">Alto<br>Contraste</div>
-                    <hr>
-                    <div class="pure-menu-link" id="ouvir">Ouvir o texto</div>
-                    <div class="pure-menu-link" id="pausar">Pausar</div>
-                    <div class="pure-menu-link" id="retomar">Retomar</div>
-                    <div class="pure-menu-link" id="velocidademais">Aumentar a <br> velocidade</div>
-                    <div class="pure-menu-link" id="velocidademenos">Diminuir a <br> velocidade</div>
-                    <div class="pure-menu-link" id="volumemais">Aumentar o <br> volume</div>
-                    <div class="pure-menu-link" id="volumemenos">Diminuir o <br> volume</div>
-                </ul>
-            </div>
-        </div>
-
-        <div id="main">
-            <progress value="74" max="100"></progress>
-            <div class="pure-g">
-                <div class="content">
-                    <article id="texto">
-                        <h2>37. CROSS JOIN</h2>
-                        <div id="autor">
-                            <small>Escrito por Uianes Luiz Rockenbach Biondo. <br> Última atualização em 04 out. 2023</small>
-                        </div>
-                        <div class="code">
-                            <p>CROSS JOIN → Retorna todos os registros em das duas tabelas.</p>
-                            <p>Sintaxe:</p>
-                            <code><span>SELECT</span> coluna1, coluna2, ...</code><br>
-                            <code><span>FROM</span> nomeTabela1</code><br>
-                            <code><em>CROSS JOIN</em> nomeTabela2;</code><br>
-                            <p><span>Cuidado!</span> Um CROSS JOIN pode retornar MUITOS registros. Pois cada registro de uma tabela será relacionado com os registros de outra tabela.</p>
-                        </div>
-                        <div class="code">
-                            <p>Exemplo:</p>
-                            <p>CROSS JOIN entre o nome de um cliente e o id dos pedidos.</p>
-                            <code><span>SELECT</span> c.cliente_nome, p.pedido_id</code><br>
-                            <code><span>FROM</span> cliente </code><span>AS</span> c<br>
-                            <code><em>CROSS JOIN</em> pedido</code> <span>AS</span> p;<br>
-                            <p>Resultado:</p>
-                            <table id="table" class="pure-table-bordered">
-                                <tbody>
-                                    <tr>
-                                        <td>cliente_nome</td>
-                                        <td>pedido_id</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Uianes</td>
-                                        <td>4</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Uianes</td>
-                                        <td>2</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Uianes</td>
-                                        <td>1</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Uianes</td>
-                                        <td>3</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Ana</td>
-                                        <td>4</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Ana</td>
-                                        <td>2</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Ana</td>
-                                        <td>1</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Ana</td>
-                                        <td>3</td>
-                                    </tr>
-                                    <tr>
-                                        <td>José</td>
-                                        <td>4</td>
-                                    </tr>
-                                    <tr>
-                                        <td>José</td>
-                                        <td>2</td>
-                                    </tr>
-                                    <tr>
-                                        <td>José</td>
-                                        <td>1</td>
-                                    </tr>
-                                    <tr>
-                                        <td>José</td>
-                                        <td>3</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Bruno</td>
-                                        <td>4</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Bruno</td>
-                                        <td>2</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Bruno</td>
-                                        <td>1</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Bruno</td>
-                                        <td>3</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Saulo</td>
-                                        <td>4</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Saulo</td>
-                                        <td>2</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Saulo</td>
-                                        <td>1</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Saulo</td>
-                                        <td>3</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="code">
-                            <p>Perceba que nem todos os clientes realmente fizeram os pedidos que aparecem no resultado. Isso ocorre porque o CROSS JOIN retorna todos os registros, tendo relação ou não. Caso você adicione a cláusula WHERE, o CROSS JOIN torna-se um INNER JOIN.
-                            </p>
-                            <code><span>SELECT</span> c.cliente_nome, p.pedido_id</code><br>
-                            <code><span>FROM</span> cliente </code><span>AS</span> c<br>
-                            <code><em>CROSS JOIN</em> pedido</code> <span>AS</span> p<br>
-                            <code><span>WHERE</span> c.cliente_id = p.cliente_id;</code>
-                            <p>Resultado:</p>
-                            <table id="table" class="pure-table-bordered">
-                                <tbody>
-                                    <tr>
-                                        <td>cliente_nome</td>
-                                        <td>pedido_id</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Uianes</td>
-                                        <td>4</td>
-                                    </tr>
-                                    <tr>
-                                        <td>José</td>
-                                        <td>2</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Bruno</td>
-                                        <td>1</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Saulo</td>
-                                        <td>3</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                            <p>E se executarmos um INNER JOIN, o resultado será o mesmo:</p>
-                            <code><span>SELECT</span> c.cliente_nome, p.pedido_id</code><br>
-                            <code><span>FROM</span> cliente </code><span>AS</span> c<br>
-                            <code><em>INNER JOIN</em> pedido</code> <span>AS</span> p<br>
-                            <code><span>ON</span> c.cliente_id = p.cliente_id;</code>
-                            <p>Resultado:</p>
-                            <table id="table" class="pure-table-bordered">
-                                <tbody>
-                                    <tr>
-                                        <td>cliente_nome</td>
-                                        <td>pedido_id</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Uianes</td>
-                                        <td>4</td>
-                                    </tr>
-                                    <tr>
-                                        <td>José</td>
-                                        <td>2</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Bruno</td>
-                                        <td>1</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Saulo</td>
-                                        <td>3</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </article>
-                    <div vw class="enabled">
-                        <div vw-access-button class="active"></div>
-                        <div vw-plugin-wrapper>
-                          <div class="vw-plugin-top-wrapper"></div>
-                        </div>
-                      </div>
-                      <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-                      <script>
-                        new window.VLibras.Widget('https://vlibras.gov.br/app');
-                      </script>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <script src="../scripts/html2pdf.bundle.min.js"></script>
-    <script src="../scripts/pptxgen.bundle.js"></script>
-    <script src="../scripts/zoom+.js"></script>
-    <script src="../scripts/zoom-.js"></script>
-    <script src="../scripts/print.js"></script>
-    <script src="../scripts/pdf.js"></script>
-    <script src="../scripts/darkmode.js"></script>
-    <script src="../scripts/som.js"></script>
-    <script src="../scripts/pptx.js"></script>
-    <script src="../scripts/ui.js"></script>
-    <script src="../scripts/nav.js"></script>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">MySQL por Uianes</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+  <h1>37. CROSS JOIN</h1>
+  <div id="autor">
+    <small>Escrito por Uianes Luiz Rockenbach Biondo.<br>Revisado em 06 dez. 2026.</small>
+  </div>
+<p>O CROSS JOIN combina cada registro da primeira tabela com cada registro da segunda tabela, tendo relação ou não. Esse resultado é chamado de produto cartesiano. Sintaxe:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> coluna1, coluna2, ...
+<span class="k">FROM</span> nomeTabela1
+<span class="k">CROSS</span> <span class="k">JOIN</span> nomeTabela2;</code></pre></div>
+<p><span class="alerta">Cuidado</span> Um CROSS JOIN pode retornar MUITOS registros. Duas tabelas com 1.000 registros cada geram um resultado com 1.000.000 de registros.</p>
+<p>Exemplo: CROSS JOIN entre o nome dos clientes e o ID dos pedidos. São 5 clientes e 4 pedidos, então o resultado tem 5 × 4 = 20 registros:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> c.cliente_nome, p.pedido_id
+<span class="k">FROM</span> cliente <span class="k">AS</span> c
+<span class="k">CROSS</span> <span class="k">JOIN</span> pedido <span class="k">AS</span> p
+<span class="k">ORDER</span> <span class="k">BY</span> c.cliente_id, p.pedido_id;</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">cliente_nome</th><th scope="col">pedido_id</th></tr></thead><tbody><tr><td>Uianes</td><td>1</td></tr><tr><td>Uianes</td><td>2</td></tr><tr><td>Uianes</td><td>3</td></tr><tr><td>Uianes</td><td>4</td></tr><tr><td>Ana</td><td>1</td></tr><tr><td>Ana</td><td>2</td></tr><tr><td>Ana</td><td>3</td></tr><tr><td>Ana</td><td>4</td></tr><tr><td>José</td><td>1</td></tr><tr><td>José</td><td>2</td></tr><tr><td>José</td><td>3</td></tr><tr><td>José</td><td>4</td></tr><tr><td>Bruno</td><td>1</td></tr><tr><td>Bruno</td><td>2</td></tr><tr><td>Bruno</td><td>3</td></tr><tr><td>Bruno</td><td>4</td></tr><tr><td>Saulo</td><td>1</td></tr><tr><td>Saulo</td><td>2</td></tr><tr><td>Saulo</td><td>3</td></tr><tr><td>Saulo</td><td>4</td></tr></tbody></table></div>
+<p>Perceba que nem todos os clientes realmente fizeram os pedidos que aparecem no resultado. Isso ocorre porque o CROSS JOIN retorna todas as combinações. Se você adicionar uma cláusula WHERE que ligue as duas tabelas, o resultado fica igual ao de um INNER JOIN:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> c.cliente_nome, p.pedido_id
+<span class="k">FROM</span> cliente <span class="k">AS</span> c
+<span class="k">CROSS</span> <span class="k">JOIN</span> pedido <span class="k">AS</span> p
+<span class="k">WHERE</span> c.cliente_id = p.cliente_id
+<span class="k">ORDER</span> <span class="k">BY</span> p.pedido_id;</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">cliente_nome</th><th scope="col">pedido_id</th></tr></thead><tbody><tr><td>Bruno</td><td>1</td></tr><tr><td>José</td><td>2</td></tr><tr><td>Saulo</td><td>3</td></tr><tr><td>Uianes</td><td>4</td></tr></tbody></table></div>
+<p>E, se executarmos um INNER JOIN, o resultado é o mesmo:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> c.cliente_nome, p.pedido_id
+<span class="k">FROM</span> cliente <span class="k">AS</span> c
+<span class="k">INNER</span> <span class="k">JOIN</span> pedido <span class="k">AS</span> p
+<span class="k">ON</span> c.cliente_id = p.cliente_id
+<span class="k">ORDER</span> <span class="k">BY</span> p.pedido_id;</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">cliente_nome</th><th scope="col">pedido_id</th></tr></thead><tbody><tr><td>Bruno</td><td>1</td></tr><tr><td>José</td><td>2</td></tr><tr><td>Saulo</td><td>3</td></tr><tr><td>Uianes</td><td>4</td></tr></tbody></table></div>
+<p>Para deixar o código mais claro, prefira o INNER JOIN quando quiser apenas os registros relacionados.</p>
+</article>
+</main>
+<!-- paginacao -->
+<nav class="paginacao" aria-label="Navegação entre capítulos">
+    <a class="anterior" href="36.html" rel="prev"><small>Anterior</small>36. RIGHT JOIN</a>
+    <a class="proximo" href="38.html" rel="next"><small>Próximo</small>38. SELF JOIN</a>
+</nav>
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
 </body>
 </html>

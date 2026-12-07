@@ -1,113 +1,77 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELECBRA</title>
-    <link rel="icon" type="image/png" href="../assets/icons/icon.png">
-    <link rel="stylesheet" href="../assets/styles/style.css">
-    <link rel="stylesheet" href="../assets/styles/pure-min.css">
-    <link rel="stylesheet" href="../assets/styles/sidemenu.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Tipos de dados | MySQL por Uianes | ELECBRA</title>
+<meta name="description" content="Uma introdução ao MySQL, uma das linguagens SQL mais conhecidas do mundo.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<link rel="stylesheet" href="livro.css">
+<!-- navegacao -->
+<link rel="prev" href="5.html">
+<link rel="next" href="7.html">
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
 </head>
 <body>
-    <div id="layout">
-        <div id="menu">
-            <a href="#menu" id="menuLink" class="menu-link">
-                <span></span>
-            </a>
-            <div class="pure-menu">
-                <a class="pure-menu-heading" href="index.html">Início</a>
-        
-                <ul class="pure-menu-list" style="text-align: center;">
-                    <div class="pure-menu-item menu-item-divided" style="padding: 10px; color: white;">Menu:</div>
-        
-                    <div id="zoom+" class="pure-menu-link">+</div>
-                    <div id="zoom-" class="pure-menu-link">-</div>
-                    <div class="pure-menu-link"><a href="" id="ant">&lt;</a></div>
-                    <div class="pure-menu-link"><a href="" id="prox">&gt;</a></div>
-                    <hr>
-                    <div class="pure-menu-link" id="imprimir">Imprimir</div>
-                    <div class="pure-menu-link" id="pdf">PDF</div>
-                    <div class="pure-menu-link" id="pptx">Gerar <br> Apresentação</div>
-                    <div class="pure-menu-link" id="darkmode">Alto<br>Contraste</div>
-                    <hr>
-                    <div class="pure-menu-link" id="ouvir">Ouvir o texto</div>
-                    <div class="pure-menu-link" id="pausar">Pausar</div>
-                    <div class="pure-menu-link" id="retomar">Retomar</div>
-                    <div class="pure-menu-link" id="velocidademais">Aumentar a <br> velocidade</div>
-                    <div class="pure-menu-link" id="velocidademenos">Diminuir a <br> velocidade</div>
-                    <div class="pure-menu-link" id="volumemais">Aumentar o <br> volume</div>
-                    <div class="pure-menu-link" id="volumemenos">Diminuir o <br> volume</div>
-                </ul>
-            </div>
-        </div>
-
-        <div id="main">
-            <progress value="12" max="100"></progress>
-            <div class="pure-g">
-                <div class="content">
-        <article id="texto">
-            <h2>6. Tipos de dados</h2>
-            <div id="autor">
-                <small>Escrito por Uianes Luiz Rockenbach Biondo. <br> Última atualização em 04 out. 2023</small>
-            </div>
-            <p>Cada atributo deve possuir um tipo. Os tipos são textuais, numéricos ou de data e hora.
-            </p>
-            <p>Tipos mais comuns para textos:</p>
-            <ul>
-                <li>CHAR(tamanho): Uma sequência de caracteres com tamanho fixo. Pode receber de 0 até 255 caracteres.
-                </li>
-                <li>VARCHAR(tamanho): Uma sequência de caracteres com tamanho variável. Pode receber de 0 até 65535 caracteres.</li>
-                <li>TEXT(tamanho): Recebe um texto com até 65.535 bytes.</li>
-                <li>BLOB(tamanho): Recebe uma sequência chamada de BLOB (Binary Large Objects). Pode receber uma sequência de até 65.535 bytes. Geralmente, os DBAs utilizam o formato BLOB para salvar arquivos de imagem na base de dados.</li>
-                <li>LONGTEXT: Recebe um texto com até 4.294.967.295 caracteres.</li>
-                <li>LONGBLOB: Recebe uma sequência de até 4.294.967.295 bytes.</li>
-                <li>ENUM(valor1, valor2, valor3, ...): Um objeto que pode ter apenas um valor escolhido na lista de valores possíveis. Cada ENUM pode receber até 65.535 valores nesta lista.</li>
-                <li>SET(valor1, valor2, valor3, ...): Um objeto que pode ter um ou mais valores escolhidos em uma lista de valores possíveis. Cada SET pode receber até 64 valores.</li>
-            </ul>
-            <p>Tipos mais comuns para números:</p>
-            <ul>
-                <li>BOOL ou BOOLEAN: Receberá um valor, se o valor for 0, será considerado como FALSO; se o valor for diferente de 0, será considerado como VERDADEIRO.</li>
-                <li>SMALLINT(tamanho): Aceita números inteiros no intervalo de -32.768 a 32.767. Sem o sinal, os valores aceitos vão de 0 a 65.535.</li>
-                <li>INT(tamanho) ou INTEGER(tamanho): Receberá um valor inteiro no intervalo de -2.147.483.648 a 2.147.483.647. Sem o sinal, os valores aceitos vão de 0 a 4.294.967.295.</li>
-                <li>BIGINT(tamanho): Receberá um valor inteiro no intervalo de -9.223.372.036.854.775.808 a 9.223.372.036.854.775.807. Sem o sinal, os valores aceitos vão de 0 a 18.446.744.073.709.551.615.
-                </li>
-                <li>DECIMAL: Receberá um valor decimal entre 0 e 9.9.</li>
-                <li>FLOAT(tamanho): Receberá um valor decimal, sendo que o tamanho determina até quantos números poderão existir após o ".".</li>
-            </ul>
-            <p>Tipos mais comuns para data e hora:</p>
-            <ul>
-                <li>DATE: Armazena uma data no formato YYYY-MM-DD, ou seja, Ano-Mês-Dia. Aceita datas entre 1000-01-01 até 9999-12-31.</li>
-                <li>DATETIME: Combinação de data e hora no formato YYYY-MM-DD hh:mm:ss. Se adicionar uma cláusula DEFAULT, o valor a ser registrado é a data e hora do momento em que o SGBD inserir o valor na base de dados.</li>
-                <li>TIME: Armazena uma hora no formato hh:mm:ss. Suporta valores entre '-838:59:59' e '838:59:59'.</li>
-                <li>YEAR: Armazena um ano em formato de 4 dígitos. Os valores aceitos estão entre 1901 e 2155. O valor 0000 também é aceito.</li>
-            </ul>
-        </article>
-        <div vw class="enabled">
-            <div vw-access-button class="active"></div>
-            <div vw-plugin-wrapper>
-                <div class="vw-plugin-top-wrapper"></div>
-            </div>
-        </div>
-        <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-        <script>
-            new window.VLibras.Widget('https://vlibras.gov.br/app');
-        </script>
-    </div>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">MySQL por Uianes</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+  <h1>6. Tipos de dados</h1>
+  <div id="autor">
+    <small>Escrito por Uianes Luiz Rockenbach Biondo.<br>Revisado em 06 dez. 2026.</small>
+  </div>
+<p>Cada atributo deve possuir um tipo. Os tipos são textuais, numéricos ou de data e hora.</p>
+<h2>Tipos mais comuns para textos</h2>
+<ul><li><strong>CHAR(tamanho):</strong> uma sequência de caracteres com tamanho fixo. Pode receber de 0 até 255 caracteres.</li><li><strong>VARCHAR(tamanho):</strong> uma sequência de caracteres com tamanho variável. O limite teórico é de 65.535 bytes, mas esse limite é dividido com as outras colunas da tabela. Com o conjunto de caracteres utf8mb4 (o padrão atual), cada caractere pode ocupar até 4 bytes, o que dá cerca de 16.383 caracteres.</li><li><strong>TEXT:</strong> recebe um texto com até 65.535 bytes.</li><li><strong>BLOB:</strong> recebe uma sequência binária (Binary Large Object) de até 65.535 bytes. Pode ser usado para salvar arquivos, como imagens, na base de dados; na prática, porém, é mais comum salvar o arquivo em uma pasta e guardar na tabela apenas o caminho até ele.</li><li><strong>LONGTEXT:</strong> recebe um texto com até 4.294.967.295 bytes (4 GB).</li><li><strong>LONGBLOB:</strong> recebe uma sequência binária de até 4.294.967.295 bytes (4 GB).</li><li><strong>ENUM(valor1, valor2, valor3, ...):</strong> um objeto que pode ter apenas um valor escolhido na lista de valores possíveis. Cada ENUM pode ter até 65.535 valores nesta lista.</li><li><strong>SET(valor1, valor2, valor3, ...):</strong> um objeto que pode ter um ou mais valores escolhidos em uma lista de valores possíveis. Cada SET pode ter até 64 valores.</li></ul>
+<h2>Tipos mais comuns para números</h2>
+<ul><li><strong>BOOL ou BOOLEAN:</strong> se o valor for 0, será considerado FALSO; se o valor for diferente de 0, será considerado VERDADEIRO. No MySQL, é um apelido para TINYINT(1).</li><li><strong>SMALLINT:</strong> aceita números inteiros no intervalo de -32.768 a 32.767. Sem o sinal (UNSIGNED), os valores aceitos vão de 0 a 65.535.</li><li><strong>INT ou INTEGER:</strong> aceita números inteiros no intervalo de -2.147.483.648 a 2.147.483.647. Sem o sinal (UNSIGNED), os valores aceitos vão de 0 a 4.294.967.295.</li><li><strong>BIGINT:</strong> aceita números inteiros no intervalo de -9.223.372.036.854.775.808 a 9.223.372.036.854.775.807. Sem o sinal (UNSIGNED), os valores aceitos vão de 0 a 18.446.744.073.709.551.615.</li><li><strong>DECIMAL(tamanho, d):</strong> número decimal exato. O tamanho é o total de dígitos (até 65) e d é a quantidade de casas decimais (até 30). Por exemplo, DECIMAL(10,2) aceita valores como 12345678.90. É o tipo indicado para valores em dinheiro.</li><li><strong>FLOAT e DOUBLE:</strong> números decimais aproximados (ponto flutuante). São úteis para medidas e cálculos científicos, mas podem gerar pequenos erros de arredondamento, por isso não são indicados para valores em dinheiro.</li></ul>
+<p><span class="alerta">Atenção</span> Em versões antigas, era comum escrever INT(4) ou INT(11). Esse número <strong>não limita</strong> a quantidade de dígitos que a coluna aceita; ele apenas indicava uma largura de exibição. A partir do MySQL 8.0.17 esse recurso é considerado obsoleto, por isso, neste livro, escrevemos apenas INT.</p>
+<h2>Tipos mais comuns para data e hora</h2>
+<ul><li><strong>DATE:</strong> armazena uma data no formato YYYY-MM-DD, ou seja, Ano-Mês-Dia. Aceita datas entre 1000-01-01 e 9999-12-31.</li><li><strong>DATETIME:</strong> combinação de data e hora no formato YYYY-MM-DD hh:mm:ss. Para que a data e a hora do momento da gravação sejam registradas automaticamente, use <code>DEFAULT CURRENT_TIMESTAMP</code>.</li><li><strong>TIME:</strong> armazena uma hora no formato hh:mm:ss. Aceita valores entre '-838:59:59' e '838:59:59'.</li><li><strong>YEAR:</strong> armazena um ano com 4 dígitos. Os valores aceitos estão entre 1901 e 2155. O valor 0000 também é aceito.</li></ul>
+<p>Exemplo de tabela usando vários tipos:</p>
+<div class="code"><pre><code><span class="k">CREATE</span> <span class="k">TABLE</span> Produto(
+  produto_id <span class="k">INT</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">AUTO_INCREMENT</span>,
+  nome <span class="k">VARCHAR</span>(100) <span class="k">NOT</span> <span class="k">NULL</span>,
+  tamanho ENUM(<span class="s">'P'</span>, <span class="s">'M'</span>, <span class="s">'G'</span>) <span class="k">NOT</span> <span class="k">NULL</span>,
+  preco <span class="k">DECIMAL</span>(10,2) <span class="k">NOT</span> <span class="k">NULL</span>,
+  disponivel BOOLEAN <span class="k">DEFAULT</span> 1,
+  cadastrado_em <span class="k">DATETIME</span> <span class="k">DEFAULT</span> <span class="k">CURRENT_TIMESTAMP</span>,
+  <span class="k">PRIMARY</span> <span class="k">KEY</span>(produto_id)
+);</code></pre></div>
+</article>
+</main>
+<!-- paginacao -->
+<nav class="paginacao" aria-label="Navegação entre capítulos">
+    <a class="anterior" href="5.html" rel="prev"><small>Anterior</small>5. Criando a primeira tabela</a>
+    <a class="proximo" href="7.html" rel="next"><small>Próximo</small>7. Chaves Primária e Estrangeira</a>
+</nav>
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
 </div>
-</div>
-</div>
-    <script src="../scripts/html2pdf.bundle.min.js"></script>
-    <script src="../scripts/pptxgen.bundle.js"></script>
-    <script src="../scripts/zoom+.js"></script>
-    <script src="../scripts/zoom-.js"></script>
-    <script src="../scripts/print.js"></script>
-    <script src="../scripts/pdf.js"></script>
-    <script src="../scripts/darkmode.js"></script>
-    <script src="../scripts/som.js"></script>
-    <script src="../scripts/pptx.js"></script>
-    <script src="../scripts/ui.js"></script>
-    <script src="../scripts/nav.js"></script>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
 </body>
-
 </html>

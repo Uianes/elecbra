@@ -1,167 +1,143 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELECBRA</title>
-    <link rel="icon" type="image/png" href="../assets/icons/icon.png">
-    <link rel="stylesheet" href="../assets/styles/style.css">
-    <link rel="stylesheet" href="../assets/styles/pure-min.css">
-    <link rel="stylesheet" href="../assets/styles/sidemenu.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Questões: O que são proposições? | Lições de Lógica Booleana | ELECBRA</title>
+<meta name="description" content="Lições de lógica matemática (Álgebra Booleana) aplicadas em Computação.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<!-- navegacao -->
+<link rel="prev" href="1.html">
+<link rel="next" href="2.html">
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
 </head>
 <body>
-    <div id="layout">
-        <div id="menu">
-            <a href="#menu" id="menuLink" class="menu-link">
-                <span></span>
-            </a>
-            <div class="pure-menu">
-                <a class="pure-menu-heading" href="index.html">Início</a>
-        
-                <ul class="pure-menu-list" style="text-align: center;">
-                    <div class="pure-menu-item menu-item-divided" style="padding: 10px; color: white;">Menu:</div>
-        
-                    <div id="zoom+" class="pure-menu-link">+</div>
-                    <div id="zoom-" class="pure-menu-link">-</div>
-                    <div class="pure-menu-link"><a href="" id="ant">&lt;</a></div>
-                    <div class="pure-menu-link"><a href="" id="prox">&gt;</a></div>
-                    <hr>
-                    <div class="pure-menu-link" id="imprimir">Imprimir</div>
-                    <div class="pure-menu-link" id="pdf">PDF</div>
-                    <div class="pure-menu-link" id="pptx">Gerar <br> Apresentação</div>
-                    <div class="pure-menu-link" id="darkmode">Alto<br>Contraste</div>
-                    <hr>
-                    <div class="pure-menu-link" id="ouvir">Ouvir o texto</div>
-                    <div class="pure-menu-link" id="pausar">Pausar</div>
-                    <div class="pure-menu-link" id="retomar">Retomar</div>
-                    <div class="pure-menu-link" id="velocidademais">Aumentar a <br> velocidade</div>
-                    <div class="pure-menu-link" id="velocidademenos">Diminuir a <br> velocidade</div>
-                    <div class="pure-menu-link" id="volumemais">Aumentar o <br> volume</div>
-                    <div class="pure-menu-link" id="volumemenos">Diminuir o <br> volume</div>
-                </ul>
-            </div>
-        </div>
-        <div id="main">
-            <div class="pure-g">
-                <div class="content">
-                    <article id="texto">
-                        <h2>1. Questões: O que são proposições?</h2>
-                        <div id="autor">
-                            <small>Escrito por Uianes Luiz Rockenbach Biondo. <br> Última atualização em 19 mai. 2024</small>
-                        </div>
-                        <div class="code">
-                           <h3>1. Classifique as sentenças como proposição ou não.</h3>
-                            <p>a. O Brasil é o maior país da América do Sul em área.</p>
-                            <div class="pure-button-group" style="text-align: center;" role="group" aria-label="Abaixo estão dois botões: O primeiro com o valor 'É uma proposição' e o segundo com o valor 'Não é uma proposição'. Ambos estão centralizados na tela e um ao lado do outro.">
-                                <button class="pure-button pure-button-success" onclick="verifica('q1atrue')">É uma proposição</button>
-                                <button class="pure-button pure-button-error" onclick="verifica('q1afalse')">Não é uma proposição</button>
-                            </div>
-                            <p id="feedback1a"></p>
-                            <p>b. A fórmula química da água é H3O.</p>
-                            <div class="pure-button-group" style="text-align: center;" role="group" aria-label="Abaixo estão dois botões: O primeiro com o valor 'É uma proposição' e o segundo com o valor 'Não é uma proposição'. Ambos estão centralizados na tela e um ao lado do outro.">
-                                <button class="pure-button pure-button-success" onclick="verifica('q1btrue')">É uma proposição</button>
-                                <button class="pure-button pure-button-error" onclick="verifica('q1bfalse')">Não é uma proposição</button>
-                            </div>
-                            <p id="feedback1b"></p>
-                            <p>c. √81 = 7</p>
-                            <div class="pure-button-group" style="text-align: center;" role="group" aria-label="Abaixo estão dois botões: O primeiro com o valor 'É uma proposição' e o segundo com o valor 'Não é uma proposição'. Ambos estão centralizados na tela e um ao lado do outro.">
-                                <button class="pure-button pure-button-success" onclick="verifica('q1ctrue')">É uma proposição</button>
-                                <button class="pure-button pure-button-error" onclick="verifica('q1cfalse')">Não é uma proposição</button>
-                            </div>
-                            <p id="feedback1c"></p>
-                            <p>d. 12 + 5</p>
-                            <div class="pure-button-group" style="text-align: center;" role="group" aria-label="Abaixo estão dois botões: O primeiro com o valor 'É uma proposição' e o segundo com o valor 'Não é uma proposição'. Ambos estão centralizados na tela e um ao lado do outro.">
-                                <button class="pure-button pure-button-success" onclick="verifica('q1dtrue')">É uma proposição</button>
-                                <button class="pure-button pure-button-error" onclick="verifica('q1dfalse')">Não é uma proposição</button>
-                            </div>
-                            <p id="feedback1d"></p>
-                            <p>e. 2x + 6 = 10</p>
-                            <div class="pure-button-group" style="text-align: center;" role="group" aria-label="Abaixo estão dois botões: O primeiro com o valor 'É uma proposição' e o segundo com o valor 'Não é uma proposição'. Ambos estão centralizados na tela e um ao lado do outro.">
-                                <button class="pure-button pure-button-success" onclick="verifica('q1etrue')">É uma proposição</button>
-                                <button class="pure-button pure-button-error" onclick="verifica('q1efalse')">Não é uma proposição</button>
-                            </div>
-                            <p id="feedback1e"></p>
-                            <p>f. 2 + 2 sempre será 4?</p>
-                            <div class="pure-button-group" style="text-align: center;" role="group" aria-label="Abaixo estão dois botões: O primeiro com o valor 'É uma proposição' e o segundo com o valor 'Não é uma proposição'. Ambos estão centralizados na tela e um ao lado do outro.">
-                                <button class="pure-button pure-button-success" onclick="verifica('q1ftrue')">É uma proposição</button>
-                                <button class="pure-button pure-button-error" onclick="verifica('q1ffalse')">Não é uma proposição</button>
-                            </div>
-                            <p id="feedback1f"></p>
-                            <p>g. Esta frase é falsa.</p>
-                            <div class="pure-button-group" style="text-align: center;" role="group" aria-label="Abaixo estão dois botões: O primeiro com o valor 'É uma proposição' e o segundo com o valor 'Não é uma proposição'. Ambos estão centralizados na tela e um ao lado do outro.">
-                                <button class="pure-button pure-button-success" onclick="verifica('q1gtrue')">É uma proposição</button>
-                                <button class="pure-button pure-button-error" onclick="verifica('q1gfalse')">Não é uma proposição</button>
-                            </div>
-                            <p id="feedback1g"></p>
-                        </div>
-                        <div class="code">
-                            <h3>2. Classifique em verdadeira ou falsa as seguintes proposições.</h3>
-                            <p>a. 10 = 11</p>
-                            <div class="pure-button-group" style="text-align: center;" role="group" aria-label="Abaixo estão dois botões: O primeiro com o valor 'É uma proposição' e o segundo com o valor 'Não é uma proposição'. Ambos estão centralizados na tela e um ao lado do outro.">
-                                <button class="pure-button pure-button-success" onclick="verifica('q2atrue')">Verdadeiro</button>
-                                <button class="pure-button pure-button-error" onclick="verifica('q2afalse')">Falso</button>
-                            </div>
-                            <p id="feedback2a"></p>
-                            <p>b. 10 ≠ 11</p>
-                            <div class="pure-button-group" style="text-align: center;" role="group" aria-label="Abaixo estão dois botões: O primeiro com o valor 'É uma proposição' e o segundo com o valor 'Não é uma proposição'. Ambos estão centralizados na tela e um ao lado do outro.">
-                                <button class="pure-button pure-button-success" onclick="verifica('q2btrue')">Verdadeiro</button>
-                                <button class="pure-button pure-button-error" onclick="verifica('q2bfalse')">Falso</button>
-                            </div>
-                            <p id="feedback2b"></p>
-                            <p>c. 5 > 2</p>
-                            <div class="pure-button-group" style="text-align: center;" role="group" aria-label="Abaixo estão dois botões: O primeiro com o valor 'É uma proposição' e o segundo com o valor 'Não é uma proposição'. Ambos estão centralizados na tela e um ao lado do outro.">
-                                <button class="pure-button pure-button-success" onclick="verifica('q2ctrue')">Verdadeiro</button>
-                                <button class="pure-button pure-button-error" onclick="verifica('q2cfalse')">Falso</button>
-                            </div>
-                            <p id="feedback2c"></p>
-                            <p>d. 3 < 4</p>
-                            <div class="pure-button-group" style="text-align: center;" role="group" aria-label="Abaixo estão dois botões: O primeiro com o valor 'É uma proposição' e o segundo com o valor 'Não é uma proposição'. Ambos estão centralizados na tela e um ao lado do outro.">
-                                <button class="pure-button pure-button-success" onclick="verifica('q2dtrue')">Verdadeiro</button>
-                                <button class="pure-button pure-button-error" onclick="verifica('q2dfalse')">Falso</button>
-                            </div>
-                            <p id="feedback2d"></p>
-                            <p>e. Brasília é a capital do Brasil</p>
-                            <div class="pure-button-group" style="text-align: center;" role="group" aria-label="Abaixo estão dois botões: O primeiro com o valor 'É uma proposição' e o segundo com o valor 'Não é uma proposição'. Ambos estão centralizados na tela e um ao lado do outro.">
-                                <button class="pure-button pure-button-success" onclick="verifica('q2etrue')">Verdadeiro</button>
-                                <button class="pure-button pure-button-error" onclick="verifica('q2efalse')">Falso</button>
-                            </div>
-                            <p id="feedback2e"></p>
-                            <p>f. 2 * 6 = 12</p>
-                            <div class="pure-button-group" style="text-align: center;" role="group" aria-label="Abaixo estão dois botões: O primeiro com o valor 'É uma proposição' e o segundo com o valor 'Não é uma proposição'. Ambos estão centralizados na tela e um ao lado do outro.">
-                                <button class="pure-button pure-button-success" onclick="verifica('q2ftrue')">Verdadeiro</button>
-                                <button class="pure-button pure-button-error" onclick="verifica('q2ffalse')">Falso</button>
-                            </div>
-                            <p id="feedback2f"></p>
-                        </div>
-                    </article>
-                    <hr>
-                    <a class="pure-button pure-button-primary" href="2.html">Próximo capítulo</a>    
-                <div vw class="enabled">
-                    <div vw-access-button class="active"></div>
-                    <div vw-plugin-wrapper>
-                        <div class="vw-plugin-top-wrapper"></div>
-                    </div>
-                </div>
-        <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-        <script>
-            new window.VLibras.Widget('https://vlibras.gov.br/app');
-        </script>
-    </div>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">Lições de Lógica Booleana</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+  <h1>1. Questões: O que são proposições?</h1>
+  <div id="autor">
+  <small>Escrito por Uianes Luiz Rockenbach Biondo. <br> Última atualização em 19 mai. 2024</small>
+  </div>
+  <div class="code">
+  <h3>1. Classifique as sentenças como proposição ou não.</h3>
+  <p>a. O Brasil é o maior país da América do Sul em área.</p>
+  <div aria-label="Opções de resposta" class="pure-button-group" role="group">
+  <button class="pure-button pure-button-success" onclick="verifica('q1atrue')">É uma proposição</button>
+  <button class="pure-button pure-button-error" onclick="verifica('q1afalse')">Não é uma proposição</button>
+  </div>
+  <p aria-live="polite" id="feedback1a" role="status"></p>
+  <p>b. A fórmula química da água é H3O.</p>
+  <div aria-label="Opções de resposta" class="pure-button-group" role="group">
+  <button class="pure-button pure-button-success" onclick="verifica('q1btrue')">É uma proposição</button>
+  <button class="pure-button pure-button-error" onclick="verifica('q1bfalse')">Não é uma proposição</button>
+  </div>
+  <p aria-live="polite" id="feedback1b" role="status"></p>
+  <p>c. √81 = 7</p>
+  <div aria-label="Opções de resposta" class="pure-button-group" role="group">
+  <button class="pure-button pure-button-success" onclick="verifica('q1ctrue')">É uma proposição</button>
+  <button class="pure-button pure-button-error" onclick="verifica('q1cfalse')">Não é uma proposição</button>
+  </div>
+  <p aria-live="polite" id="feedback1c" role="status"></p>
+  <p>d. 12 + 5</p>
+  <div aria-label="Opções de resposta" class="pure-button-group" role="group">
+  <button class="pure-button pure-button-success" onclick="verifica('q1dtrue')">É uma proposição</button>
+  <button class="pure-button pure-button-error" onclick="verifica('q1dfalse')">Não é uma proposição</button>
+  </div>
+  <p aria-live="polite" id="feedback1d" role="status"></p>
+  <p>e. 2x + 6 = 10</p>
+  <div aria-label="Opções de resposta" class="pure-button-group" role="group">
+  <button class="pure-button pure-button-success" onclick="verifica('q1etrue')">É uma proposição</button>
+  <button class="pure-button pure-button-error" onclick="verifica('q1efalse')">Não é uma proposição</button>
+  </div>
+  <p aria-live="polite" id="feedback1e" role="status"></p>
+  <p>f. 2 + 2 sempre será 4?</p>
+  <div aria-label="Opções de resposta" class="pure-button-group" role="group">
+  <button class="pure-button pure-button-success" onclick="verifica('q1ftrue')">É uma proposição</button>
+  <button class="pure-button pure-button-error" onclick="verifica('q1ffalse')">Não é uma proposição</button>
+  </div>
+  <p aria-live="polite" id="feedback1f" role="status"></p>
+  <p>g. Esta frase é falsa.</p>
+  <div aria-label="Opções de resposta" class="pure-button-group" role="group">
+  <button class="pure-button pure-button-success" onclick="verifica('q1gtrue')">É uma proposição</button>
+  <button class="pure-button pure-button-error" onclick="verifica('q1gfalse')">Não é uma proposição</button>
+  </div>
+  <p aria-live="polite" id="feedback1g" role="status"></p>
+  </div>
+  <div class="code">
+  <h3>2. Classifique em verdadeira ou falsa as seguintes proposições.</h3>
+  <p>a. 10 = 11</p>
+  <div aria-label="Opções de resposta" class="pure-button-group" role="group">
+  <button class="pure-button pure-button-success" onclick="verifica('q2atrue')">Verdadeiro</button>
+  <button class="pure-button pure-button-error" onclick="verifica('q2afalse')">Falso</button>
+  </div>
+  <p aria-live="polite" id="feedback2a" role="status"></p>
+  <p>b. 10 ≠ 11</p>
+  <div aria-label="Opções de resposta" class="pure-button-group" role="group">
+  <button class="pure-button pure-button-success" onclick="verifica('q2btrue')">Verdadeiro</button>
+  <button class="pure-button pure-button-error" onclick="verifica('q2bfalse')">Falso</button>
+  </div>
+  <p aria-live="polite" id="feedback2b" role="status"></p>
+  <p>c. 5 &gt; 2</p>
+  <div aria-label="Opções de resposta" class="pure-button-group" role="group">
+  <button class="pure-button pure-button-success" onclick="verifica('q2ctrue')">Verdadeiro</button>
+  <button class="pure-button pure-button-error" onclick="verifica('q2cfalse')">Falso</button>
+  </div>
+  <p aria-live="polite" id="feedback2c" role="status"></p>
+  <p>d. 3 &lt; 4</p>
+  <div aria-label="Opções de resposta" class="pure-button-group" role="group">
+  <button class="pure-button pure-button-success" onclick="verifica('q2dtrue')">Verdadeiro</button>
+  <button class="pure-button pure-button-error" onclick="verifica('q2dfalse')">Falso</button>
+  </div>
+  <p aria-live="polite" id="feedback2d" role="status"></p>
+  <p>e. Brasília é a capital do Brasil</p>
+  <div aria-label="Opções de resposta" class="pure-button-group" role="group">
+  <button class="pure-button pure-button-success" onclick="verifica('q2etrue')">Verdadeiro</button>
+  <button class="pure-button pure-button-error" onclick="verifica('q2efalse')">Falso</button>
+  </div>
+  <p aria-live="polite" id="feedback2e" role="status"></p>
+  <p>f. 2 * 6 = 12</p>
+  <div aria-label="Opções de resposta" class="pure-button-group" role="group">
+  <button class="pure-button pure-button-success" onclick="verifica('q2ftrue')">Verdadeiro</button>
+  <button class="pure-button pure-button-error" onclick="verifica('q2ffalse')">Falso</button>
+  </div>
+  <p aria-live="polite" id="feedback2f" role="status"></p>
+  </div>
+</article>
+</main>
+<!-- paginacao -->
+<nav class="paginacao" aria-label="Navegação entre capítulos">
+    <a class="anterior" href="1.html" rel="prev"><small>Anterior</small>1. O que são proposições?</a>
+    <a class="proximo" href="2.html" rel="next"><small>Próximo</small>2. Negação de proposição simples</a>
+</nav>
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
 </div>
-</div>
-</div>
-    <script src="scripts/ex1.js"></script>
-    <script src="../scripts/html2pdf.bundle.min.js"></script>
-    <script src="../scripts/pptxgen.bundle.js"></script>
-    <script src="../scripts/zoom+.js"></script>
-    <script src="../scripts/zoom-.js"></script>
-    <script src="../scripts/print.js"></script>
-    <script src="../scripts/pdf.js"></script>
-    <script src="../scripts/darkmode.js"></script>
-    <script src="../scripts/som.js"></script>
-    <script src="../scripts/pptx.js"></script>
-    <script src="../scripts/ui.js"></script>
-    <script src="../scripts/nav.js"></script>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
+<script src="scripts/ex1.js"></script>
 </body>
-
 </html>

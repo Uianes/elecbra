@@ -1,152 +1,93 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELECBRA</title>
-    <link rel="icon" type="image/png" href="../assets/icons/icon.png">
-    <link rel="stylesheet" href="../assets/styles/style.css">
-    <link rel="stylesheet" href="../assets/styles/pure-min.css">
-    <link rel="stylesheet" href="../assets/styles/sidemenu.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>31. BETWEEN | MySQL por Uianes | ELECBRA</title>
+<meta name="description" content="Uma introdução ao MySQL, uma das linguagens SQL mais conhecidas do mundo.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<link rel="stylesheet" href="livro.css">
+<!-- navegacao -->
+<link rel="prev" href="30.html">
+<link rel="next" href="32.html">
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
 </head>
 <body>
-    <div id="layout">
-        <div id="menu">
-            <a href="#menu" id="menuLink" class="menu-link">
-                <span></span>
-            </a>
-            <div class="pure-menu">
-                <a class="pure-menu-heading" href="index.html">Início</a>
-        
-                <ul class="pure-menu-list" style="text-align: center;">
-                    <div class="pure-menu-item menu-item-divided" style="padding: 10px; color: white;">Menu:</div>
-        
-                    <div id="zoom+" class="pure-menu-link">+</div>
-                    <div id="zoom-" class="pure-menu-link">-</div>
-                    <div class="pure-menu-link"><a href="" id="ant">&lt;</a></div>
-                    <div class="pure-menu-link"><a href="" id="prox">&gt;</a></div>
-                    <hr>
-                    <div class="pure-menu-link" id="imprimir">Imprimir</div>
-                    <div class="pure-menu-link" id="pdf">PDF</div>
-                    <div class="pure-menu-link" id="pptx">Gerar <br> Apresentação</div>
-                    <div class="pure-menu-link" id="darkmode">Alto<br>Contraste</div>
-                    <hr>
-                    <div class="pure-menu-link" id="ouvir">Ouvir o texto</div>
-                    <div class="pure-menu-link" id="pausar">Pausar</div>
-                    <div class="pure-menu-link" id="retomar">Retomar</div>
-                    <div class="pure-menu-link" id="velocidademais">Aumentar a <br> velocidade</div>
-                    <div class="pure-menu-link" id="velocidademenos">Diminuir a <br> velocidade</div>
-                    <div class="pure-menu-link" id="volumemais">Aumentar o <br> volume</div>
-                    <div class="pure-menu-link" id="volumemenos">Diminuir o <br> volume</div>
-                </ul>
-            </div>
-        </div>
-
-        <div id="main">
-            <progress value="62" max="100"></progress>
-            <div class="pure-g">
-                <div class="content">
-                    <article id="texto">
-                        <h2>31. BETWEEN</h2>
-                        <div id="autor">
-                            <small>Escrito por Uianes Luiz Rockenbach Biondo. <br> Última atualização em 11 mai. 2024</small>
-                        </div>
-                        <div class="code">
-                            <p>O operador BETWEEN permite retornar valores de um intervalo (numérico, textual ou data) em um comando WHERE. Sintaxe:</p>
-                            <code><span>SELECT</span> coluna1, coluna2, ...</code><br>
-                            <code><span>FROM</span> nomeTabela</code><br>
-                            <code><span>WHERE</span> coluna <em>BETWEEN</em> valor1 <em>AND</em> valor2;</code>
-                        </div>
-                        <div class="code">
-                            <p>Por exemplo, caso você queira listar somente os nomes dos produtos com o preço entre 10 e 20:</p>
-                            <p><b>Tabela Produto</b></p>
-                            <table id="table" class="pure-table-bordered">
-                                <tbody>
-                                    <tr>
-                                        <td>id_produto</td>
-                                        <td>nome_produto</td>
-                                        <td>preço_produto</td>
-                                    </tr>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Caneta</td>
-                                        <td>5.00</td>
-                                    </tr>
-                                    <tr>
-                                        <td>2</td>
-                                        <td>Caderno</td>
-                                        <td>18.00</td>
-                                    </tr>
-                                    <tr>
-                                        <td>3</td>
-                                        <td>Borracha</td>
-                                        <td>3.00</td>
-                                    </tr>
-                                    <tr>
-                                        <td>4</td>
-                                        <td>Lápis</td>
-                                        <td>1.50</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                            <code><span>SELECT</span> nome_produto</code><br>
-                            <code><span>FROM</span> Produto</code><br>
-                            <code><span>WHERE</span> preço_produto <em>BETWEEN</em> 10 <em>AND</em> 20;</code>
-                        </div>
-                        <div class="code">
-                            <p>É possível utilizar NOT junto com BETWEEN, ou seja, os valores a serem retornados não deverão estar contidos no intervalo.</p>
-                            <code><span>SELECT</span> nome_produto</code><br>
-                            <code><span>FROM</span> Produto</code><br>
-                            <code><span>WHERE</span> preço_produto <em>NOT BETWEEN</em> 10 <em>AND</em> 20;</code>
-                            <p>Neste caso o resultado retornado será qualquer valor, menos os números que estiverem entre 10 e 20.</p>
-                        </div>
-                        <div class="code">
-                            <p>Outra possibilidade é utilizar o IN conjuntamente com o BETWEEN.</p>
-                            <code><span>SELECT</span> *</code><br>
-                            <code><span>FROM</span> Produto</code><br>
-                            <code><span>WHERE</span> preço_produto <em>BETWEEN</em> 1 <em>AND</em> 10 <em>AND</em> id_produto <em>IN</em> (1, 2, 3);</code>
-                            <p>Perceba que neste caso serão retornados somente as informações dos Produtos com preço entre 1 e 10, e que tenham ID entre 1 e 3.</p>                            
-                        </div>
-                        <div class="code">
-                            <p>Observação: Também é possível utilizar intervalos textuais e de data. No caso de textos, o resultado ficará entre a primeira e a segunda palavra.</p>
-                            <p>Exemplo com data:</p>
-                            <code><span>SELECT</span> coluna1, coluna2, ...</code><br>
-                            <code><span>FROM</span> nomeTabela</code><br>
-                            <code><span>WHERE</span> coluna <em>BETWEEN</em> "YYYY-MM-DD" <em>AND</em> "YYYY-MM-DD";</code>
-                        </div>
-                        <div class="code">
-                            <p>Exemplo com texto:</p>
-                            <code><span>SELECT</span> nome_produto</code><br>
-                            <code><span>FROM</span> Produto</code><br>
-                            <code><span>WHERE</span> nome_produto <em>BETWEEN</em> "Caneta" <em>AND</em> "Borracha";</code>
-                            <p>Resultado: Caneta, Caderno, Borracha.</p>
-                        </div>
-                    </article>
-                    <div vw class="enabled">
-                        <div vw-access-button class="active"></div>
-                        <div vw-plugin-wrapper>
-                          <div class="vw-plugin-top-wrapper"></div>
-                        </div>
-                      </div>
-                      <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-                      <script>
-                        new window.VLibras.Widget('https://vlibras.gov.br/app');
-                      </script>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <script src="../scripts/html2pdf.bundle.min.js"></script>
-    <script src="../scripts/pptxgen.bundle.js"></script>
-    <script src="../scripts/zoom+.js"></script>
-    <script src="../scripts/zoom-.js"></script>
-    <script src="../scripts/print.js"></script>
-    <script src="../scripts/pdf.js"></script>
-    <script src="../scripts/darkmode.js"></script>
-    <script src="../scripts/som.js"></script>
-    <script src="../scripts/pptx.js"></script>
-    <script src="../scripts/ui.js"></script>
-    <script src="../scripts/nav.js"></script>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">MySQL por Uianes</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+  <h1>31. BETWEEN</h1>
+  <div id="autor">
+    <small>Escrito por Uianes Luiz Rockenbach Biondo.<br>Revisado em 06 dez. 2026.</small>
+  </div>
+<p>O operador BETWEEN permite verificar se um valor está dentro de um intervalo (numérico, de texto ou de data), dentro de um WHERE. Sintaxe:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> coluna1, coluna2, ...
+<span class="k">FROM</span> nomeTabela
+<span class="k">WHERE</span> coluna <span class="k">BETWEEN</span> valor1 <span class="k">AND</span> valor2;</code></pre></div>
+<p>O intervalo inclui as duas extremidades. Ou seja, <code>BETWEEN 10 AND 20</code> é o mesmo que <code>&gt;= 10 AND &lt;= 20</code>. O menor valor deve vir primeiro.</p>
+<div class="tabela-sql"><table><caption>Tabela Produto</caption><thead><tr><th scope="col">id_produto</th><th scope="col">nome_produto</th><th scope="col">preco_produto</th></tr></thead><tbody><tr><td>1</td><td>Caneta</td><td>5.00</td></tr><tr><td>2</td><td>Caderno</td><td>18.00</td></tr><tr><td>3</td><td>Borracha</td><td>3.00</td></tr><tr><td>4</td><td>Lápis</td><td>1.50</td></tr></tbody></table></div>
+<p>Por exemplo, caso você queira listar somente os nomes dos produtos com o preço entre 10 e 20:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> nome_produto
+<span class="k">FROM</span> Produto
+<span class="k">WHERE</span> preco_produto <span class="k">BETWEEN</span> 10 <span class="k">AND</span> 20;</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">nome_produto</th></tr></thead><tbody><tr><td>Caderno</td></tr></tbody></table></div>
+<p>É possível utilizar NOT junto com BETWEEN, ou seja, os valores retornados não poderão estar no intervalo:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> nome_produto
+<span class="k">FROM</span> Produto
+<span class="k">WHERE</span> preco_produto <span class="k">NOT</span> <span class="k">BETWEEN</span> 10 <span class="k">AND</span> 20;</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">nome_produto</th></tr></thead><tbody><tr><td>Caneta</td></tr><tr><td>Borracha</td></tr><tr><td>Lápis</td></tr></tbody></table></div>
+<p>Outra possibilidade é utilizar o IN junto com o BETWEEN:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> *
+<span class="k">FROM</span> Produto
+<span class="k">WHERE</span> preco_produto <span class="k">BETWEEN</span> 1 <span class="k">AND</span> 10
+  <span class="k">AND</span> id_produto <span class="k">IN</span> (1, 2, 3);</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">id_produto</th><th scope="col">nome_produto</th><th scope="col">preco_produto</th></tr></thead><tbody><tr><td>1</td><td>Caneta</td><td>5.00</td></tr><tr><td>3</td><td>Borracha</td><td>3.00</td></tr></tbody></table></div>
+<p>Neste caso, são retornados somente os produtos com preço entre 1 e 10 e com ID 1, 2 ou 3.</p>
+<h2>Intervalos de datas e de textos</h2>
+<p>Também é possível utilizar intervalos de data e de texto. Sintaxe com datas:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> coluna1, coluna2, ...
+<span class="k">FROM</span> nomeTabela
+<span class="k">WHERE</span> coluna <span class="k">BETWEEN</span> <span class="s">'AAAA-MM-DD'</span> <span class="k">AND</span> <span class="s">'AAAA-MM-DD'</span>;</code></pre></div>
+<p>No caso de textos, a comparação segue a ordem alfabética, e o primeiro valor deve ser o que vem antes no alfabeto. Exemplo:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> nome_produto
+<span class="k">FROM</span> Produto
+<span class="k">WHERE</span> nome_produto <span class="k">BETWEEN</span> <span class="s">'Borracha'</span> <span class="k">AND</span> <span class="s">'Caneta'</span>;</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">nome_produto</th></tr></thead><tbody><tr><td>Caneta</td></tr><tr><td>Caderno</td></tr><tr><td>Borracha</td></tr></tbody></table></div>
+<p>Resultado: Borracha, Caderno e Caneta. Se os valores fossem invertidos (<code>BETWEEN 'Caneta' AND 'Borracha'</code>), nenhum produto seria retornado.</p>
+</article>
+</main>
+<!-- paginacao -->
+<nav class="paginacao" aria-label="Navegação entre capítulos">
+    <a class="anterior" href="30.html" rel="prev"><small>Anterior</small>30. IN</a>
+    <a class="proximo" href="32.html" rel="next"><small>Próximo</small>32. Apelidos (aliases)</a>
+</nav>
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
 </body>
 </html>

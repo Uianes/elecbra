@@ -1,0 +1,565 @@
+# 37. CROSS JOIN
+O CROSS JOIN combina cada registro da primeira tabela com cada registro da segunda tabela, tendo relação ou não. Esse resultado é chamado de produto cartesiano. Sintaxe:
+
+```sql sintaxe
+SELECT coluna1, coluna2, ...
+FROM nomeTabela1
+CROSS JOIN nomeTabela2;
+```
+
+!Cuidado!  Um CROSS JOIN pode retornar MUITOS registros. Duas tabelas com 1.000 registros cada geram um resultado com 1.000.000 de registros.
+
+::: preparo loja
+:::
+
+Exemplo: CROSS JOIN entre o nome dos clientes e o ID dos pedidos. São 5 clientes e 4 pedidos, então o resultado tem 5 × 4 = 20 registros:
+
+```sql resultado
+SELECT c.cliente_nome, p.pedido_id
+FROM cliente AS c
+CROSS JOIN pedido AS p
+ORDER BY c.cliente_id, p.pedido_id;
+```
+
+Perceba que nem todos os clientes realmente fizeram os pedidos que aparecem no resultado. Isso ocorre porque o CROSS JOIN retorna todas as combinações. Se você adicionar uma cláusula WHERE que ligue as duas tabelas, o resultado fica igual ao de um INNER JOIN:
+
+```sql resultado
+SELECT c.cliente_nome, p.pedido_id
+FROM cliente AS c
+CROSS JOIN pedido AS p
+WHERE c.cliente_id = p.cliente_id
+ORDER BY p.pedido_id;
+```
+
+E, se executarmos um INNER JOIN, o resultado é o mesmo:
+
+```sql resultado
+SELECT c.cliente_nome, p.pedido_id
+FROM cliente AS c
+INNER JOIN pedido AS p
+ON c.cliente_id = p.cliente_id
+ORDER BY p.pedido_id;
+```
+
+Para deixar o código mais claro, prefira o INNER JOIN quando quiser apenas os registros relacionados.
+
+# 38. SELF JOIN
+O SELF JOIN une uma tabela com ela mesma. Não existe um comando chamado SELF JOIN: usamos um JOIN comum (ou uma vírgula no FROM), dando dois apelidos diferentes para a mesma tabela. Sintaxe:
+
+```sql sintaxe
+SELECT a.coluna1 AS nome1, b.coluna1 AS nome2
+FROM nomeTabela AS a, nomeTabela AS b
+WHERE condição;
+```
+
+::: preparo loja
+:::
+
+Exemplo de uma lista com as possíveis duplas de clientes, sem formar dupla de uma pessoa com ela mesma:
+
+```sql resultado
+SELECT a.cliente_nome AS Nome1, b.cliente_nome AS Nome2
+FROM cliente AS a, cliente AS b
+WHERE a.cliente_id <> b.cliente_id
+ORDER BY a.cliente_id, b.cliente_id;
+```
+
+Repare que o resultado tem 20 registros, porque cada dupla aparece duas vezes: "Uianes e Ana" e "Ana e Uianes". Para que cada dupla apareça uma única vez, basta trocar o `<>` por `<`. Assim, só entram as combinações em que o primeiro ID é menor que o segundo:
+
+```sql resultado
+SELECT a.cliente_nome AS Nome1, b.cliente_nome AS Nome2
+FROM cliente AS a, cliente AS b
+WHERE a.cliente_id < b.cliente_id
+ORDER BY a.cliente_id, b.cliente_id;
+```
+
+Agora são 10 duplas, sem repetição.
+
+# 39. UNION
+A instrução UNION é usada para juntar os resultados de duas ou mais consultas em uma única tabela de resultados. Para isso:
+- as consultas devem ter o mesmo número de colunas;
+- as colunas correspondentes devem ter tipos compatíveis (por exemplo, texto com texto);
+- o título das colunas do resultado vem da primeira consulta.
+
+Sintaxe:
+
+```sql sintaxe
+SELECT coluna1 FROM nomeTabela1
+UNION
+SELECT coluna1 FROM nomeTabela2;
+```
+
+::: preparo loja
+:::
+
+Exemplo, com as tabelas "cidade" e "cliente":
+
+::: tabela cidade
+:::
+
+::: tabela cliente
+:::
+
+Para criar uma lista de todas as cidades presentes nas duas tabelas:
+
+```sql resultado
+SELECT cliente_cidade FROM cliente
+UNION
+SELECT cidade_nome FROM cidade;
+```
+
+Perceba que nenhuma cidade é repetida, pois o UNION elimina os valores repetidos, mostrando-os somente uma vez. Para manter os valores repetidos, é necessário utilizar o UNION ALL:
+
+```sql resultado
+SELECT cliente_cidade FROM cliente
+UNION ALL
+SELECT cidade_nome FROM cidade;
+```
+
+Para ordenar o resultado de um UNION, o ORDER BY vai no final e vale para o resultado inteiro:
+
+```sql resultado
+SELECT cliente_cidade AS cidades FROM cliente
+UNION
+SELECT cidade_nome FROM cidade
+ORDER BY cidades;
+```
+
+# 40. GROUP BY
+A instrução GROUP BY agrupa os registros que têm o mesmo valor em uma coluna. Ela é usada com as funções de agregação, como COUNT(), MAX(), MIN(), SUM() e AVG(), para calcular um resultado para cada grupo. Imagine que você queira exibir a quantidade de alunos por cidade: sem o GROUP BY, seria preciso fazer um COUNT para cada cidade. Com o GROUP BY, basta uma consulta. Sintaxe:
+
+```sql sintaxe
+SELECT coluna1, função(coluna2)
+FROM nomeTabela
+WHERE condição
+GROUP BY coluna1
+ORDER BY coluna1;
+```
+
+::: preparo alunos nota
+:::
+
+Exemplo:
+
+```sql resultado
+SELECT COUNT(id_aluno), cidade_aluno
+FROM Alunos
+GROUP BY cidade_aluno;
+```
+
+Sem ORDER BY, a ordem dos grupos pode variar de um SGBD para outro.
+
+!Atenção!  No SELECT, só devem aparecer as colunas usadas no GROUP BY e funções de agregação. Observe a consulta abaixo, que pede o nome do aluno, mas agrupa por cidade:
+
+```sql erro_mysql
+SELECT nome_aluno, cidade_aluno
+FROM Alunos
+GROUP BY cidade_aluno;
+```
+
+O MySQL 8, na configuração padrão, recusa a consulta. Já o MariaDB do XAMPP a executa, mas mostra o nome de um aluno qualquer de cada cidade, pois Santo Augusto tem três alunos e só cabe um nome no resultado. Um resultado assim não tem sentido, mesmo que nenhum erro apareça.
+
+É possível utilizar a instrução ORDER BY em conjunto com o GROUP BY, mas o ORDER BY deve aparecer por último. Veja o exemplo anterior, com o resultado em ordem alfabética crescente:
+
+```sql resultado
+SELECT COUNT(id_aluno), cidade_aluno
+FROM Alunos
+GROUP BY cidade_aluno
+ORDER BY cidade_aluno ASC;
+```
+
+## GROUP BY com JOIN
+Observe as tabelas:
+
+::: tabela Alunos
+:::
+
+::: tabela Nota
+:::
+
+Para mostrar quantas notas cada aluno tem:
+
+```sql resultado
+SELECT Alunos.nome_aluno, COUNT(Nota.id_aluno) AS "Quantidade de notas"
+FROM Alunos
+LEFT JOIN Nota ON Alunos.id_aluno = Nota.id_aluno
+GROUP BY Alunos.id_aluno, Alunos.nome_aluno;
+```
+
+O LEFT JOIN faz com que os alunos sem nota também apareçam, com a contagem 0. Agrupamos também pelo id_aluno para que dois alunos com o mesmo nome não sejam somados juntos.
+
+!Atenção!  No Windows, o nome das tabelas não diferencia maiúsculas e minúsculas, mas no Linux (onde muitos servidores de hospedagem funcionam), `Alunos` e `alunos` são tabelas diferentes. Por isso, escreva o nome das tabelas sempre do mesmo jeito.
+
+# 41. HAVING
+A cláusula HAVING foi adicionada à linguagem SQL para criar condições com funções de agregação, como COUNT(), MAX(), MIN(), SUM() e AVG(). A cláusula WHERE não pode ser usada com essas funções, porque ela filtra os registros **antes** do agrupamento. O HAVING filtra os grupos **depois** do agrupamento. Sintaxe:
+
+```sql sintaxe
+SELECT coluna1, função(coluna2)
+FROM nomeTabela
+WHERE condição
+GROUP BY coluna1
+HAVING condição
+ORDER BY coluna1;
+```
+
+::: preparo alunos
+:::
+
+Exemplo, para mostrar somente as cidades com mais de dois alunos cadastrados:
+
+```sql resultado
+SELECT cidade_aluno, COUNT(id_aluno) AS "Quantidade de alunos por cidade"
+FROM Alunos
+GROUP BY cidade_aluno
+HAVING COUNT(id_aluno) > 2;
+```
+
+Se tentarmos usar o WHERE com a função, o SGBD recusa:
+
+```sql erro
+SELECT cidade_aluno, COUNT(id_aluno)
+FROM Alunos
+WHERE COUNT(id_aluno) > 2
+GROUP BY cidade_aluno;
+```
+
+# 42. EXISTS
+O operador EXISTS verifica se uma subconsulta retorna algum registro. Se retornar pelo menos um, a condição é verdadeira. Sintaxe:
+
+```sql sintaxe
+SELECT coluna1, coluna2, ...
+FROM nomeTabela
+WHERE EXISTS
+  (SELECT coluna FROM nomeTabela WHERE condição);
+```
+
+::: preparo alunos nota
+:::
+
+Exemplo, com as tabelas "Alunos" e "Nota":
+
+::: tabela Alunos
+:::
+
+::: tabela Nota
+:::
+
+Para mostrar o nome dos alunos que têm alguma nota menor que 7:
+
+```sql resultado
+SELECT nome_aluno
+FROM Alunos
+WHERE EXISTS
+  (SELECT nota FROM Nota
+   WHERE Alunos.id_aluno = Nota.id_aluno AND nota < 7);
+```
+
+Para cada aluno, a subconsulta procura uma nota dele menor que 7. Somente João tem uma (6, em Programação Web).
+
+Com NOT EXISTS, obtemos o contrário. Por exemplo, os alunos que não têm nenhuma nota cadastrada:
+
+```sql resultado
+SELECT nome_aluno
+FROM Alunos
+WHERE NOT EXISTS
+  (SELECT nota FROM Nota WHERE Alunos.id_aluno = Nota.id_aluno);
+```
+
+# 43. ANY e ALL
+Os operadores ANY e ALL comparam um valor com a lista de valores retornada por uma subconsulta. Eles são usados junto com um operador de comparação (=, <>, >, >=, <, <=). A subconsulta deve retornar uma única coluna.
+- **ANY** (ou SOME): a condição é verdadeira se a comparação for verdadeira para **pelo menos um** valor da lista.
+- **ALL:** a condição é verdadeira se a comparação for verdadeira para **todos** os valores da lista.
+
+Sintaxe:
+
+```sql sintaxe
+SELECT coluna1, coluna2, ...
+FROM nomeTabela
+WHERE coluna operador ANY
+  (SELECT coluna FROM nomeTabela WHERE condição);
+```
+
+::: preparo loja
+:::
+
+Exemplo, com as tabelas "produto" e "pedido":
+
+::: tabela produto
+:::
+
+::: tabela pedido
+:::
+
+## ANY
+Para mostrar os nomes dos produtos que aparecem em algum pedido com quantidade maior que 3:
+
+```sql resultado
+SELECT produto_nome
+FROM produto
+WHERE produto_id = ANY
+  (SELECT produto_id
+   FROM pedido
+   WHERE pedido_quantidade > 3);
+```
+
+A subconsulta retorna os produtos 2 (10 unidades) e 3 (5 unidades). Por isso, aparecem o Lápis e o Apontador. O `= ANY` tem o mesmo efeito do IN (capítulo 30).
+
+## ALL
+Para mostrar os produtos que não aparecem em nenhum pedido, comparamos o produto_id com todos os produtos dos pedidos: ele precisa ser diferente de todos.
+
+```sql resultado
+SELECT produto_nome
+FROM produto
+WHERE produto_id <> ALL
+  (SELECT produto_id FROM pedido);
+```
+
+!Atenção!  A palavra ALL também aparece em `SELECT ALL coluna FROM tabela`, mas com outro sentido: ali ela significa "todos os registros, inclusive os repetidos", que já é o comportamento padrão do SELECT. É o contrário do SELECT DISTINCT (capítulo 20). Não confunda com o operador ALL de comparação.
+
+# 44. INSERT SELECT
+A instrução INSERT INTO ... SELECT copia registros de uma tabela para outra. A tabela de destino precisa existir, e as colunas devem estar na mesma quantidade e ordem, com tipos compatíveis. Sintaxe:
+
+```sql sintaxe
+INSERT INTO nomeTabela2 (coluna1, coluna2, ...)
+SELECT coluna1, coluna2, ...
+FROM nomeTabela1
+WHERE condição;
+```
+
+::: preparo loja
+:::
+
+Exemplo, com a tabela "produto" e uma nova tabela "produto2", ainda vazia:
+
+```sql
+CREATE TABLE produto2(
+  produto2_id INT NOT NULL,
+  produto2_nome VARCHAR(100),
+  PRIMARY KEY(produto2_id)
+);
+```
+
+::: tabela produto
+:::
+
+Comando:
+
+```sql
+INSERT INTO produto2 (produto2_id, produto2_nome)
+SELECT produto_id, produto_nome
+FROM produto;
+```
+
+Resultado:
+
+::: tabela produto2
+:::
+
+Também é possível copiar só uma parte dos registros, usando WHERE. Repare que as colunas não precisam ter o mesmo nome, apenas tipos compatíveis.
+
+# 45. CASE
+A expressão CASE verifica uma lista de condições e retorna um valor conforme a primeira condição verdadeira. Se nenhuma for verdadeira, retorna o valor do ELSE (ou NULL, se não houver ELSE). Sintaxe:
+
+```sql sintaxe
+CASE
+  WHEN condição1 THEN resultado1
+  WHEN condição2 THEN resultado2
+  WHEN condição3 THEN resultado3
+  ...
+  ELSE resultadoX
+END
+```
+
+Dentro de um SELECT, o CASE é uma parte do comando, por isso não leva ponto e vírgula depois do END.
+
+::: preparo loja
+:::
+
+Exemplo, classificando os pedidos pela quantidade de unidades:
+
+```sql resultado
+SELECT pedido.pedido_id, produto.produto_nome, pedido.pedido_quantidade,
+  CASE
+    WHEN pedido.pedido_quantidade >= 10 THEN '10 unidades ou mais'
+    WHEN pedido.pedido_quantidade > 1 THEN 'Mais de uma unidade'
+    ELSE 'Uma unidade'
+  END AS "Situação do pedido"
+FROM pedido
+INNER JOIN produto
+ON pedido.produto_id = produto.produto_id
+ORDER BY pedido.pedido_id;
+```
+
+As condições são verificadas em ordem. Por isso, a condição `>= 10` vem antes da `> 1`: se a ordem fosse invertida, o pedido de 10 unidades cairia em "Mais de uma unidade".
+
+# 46. Funções para valores nulos
+As funções IFNULL() e COALESCE() são utilizadas para lidar com valores nulos em consultas e expressões. As duas retornam um valor alternativo quando o valor original é NULL.
+
+::: preparo loja produto_nulo
+:::
+
+Exemplo, com a tabela "produto", que tem um produto sem nome:
+
+::: tabela produto
+:::
+
+Para mostrar o texto "Nome não cadastrado" no lugar do valor NULL:
+
+```sql resultado
+SELECT IFNULL(produto_nome, 'Nome não cadastrado') AS produto
+FROM produto;
+```
+
+Alternativa:
+
+```sql resultado
+SELECT COALESCE(produto_nome, 'Nome não cadastrado') AS produto
+FROM produto;
+```
+
+O resultado produzido é o mesmo. As diferenças entre elas são:
+- IFNULL recebe exatamente dois valores e existe no MySQL e no MariaDB.
+- COALESCE faz parte do padrão SQL, funciona em quase todos os SGBDs e aceita vários valores: retorna o primeiro que não for NULL.
+
+```sql resultado
+SELECT COALESCE(NULL, NULL, 'terceiro', 'quarto');
+```
+
+As funções também são úteis em cálculos: como qualquer conta com NULL resulta em NULL, `IFNULL(desconto, 0)` troca o desconto vazio por 0 antes de calcular.
+
+# 47. Comentários
+Comentários são úteis para criarmos anotações no código. O SGBD ignora os trechos comentados e não executa o que estiver neles.
+
+Um comentário de uma linha começa com dois hifens seguidos de um espaço (`-- `). O MySQL também aceita o `#`:
+
+```sql
+-- Isso é um comentário de uma linha
+# Isso também é um comentário de uma linha
+SELECT 'O comentário foi ignorado';
+```
+
+!Atenção!  No MySQL, o espaço depois dos dois hifens é obrigatório. Ao copiar um código de um editor de texto, cuidado com o traço longo (–), que às vezes substitui o hífen e não funciona.
+
+Um comentário de várias linhas começa com `/*` e termina com `*/`:
+
+```sql
+/* Isso é um comentário
+de várias linhas */
+SELECT 'O comentário foi ignorado';
+```
+
+Também é possível comentar só o fim de uma linha:
+
+```sql
+SELECT 'Ana' AS nome; -- este trecho é ignorado
+```
+
+# 48. CREATE INDEX
+CREATE INDEX é uma instrução utilizada para criar um índice em uma tabela. Um índice é uma estrutura que torna mais rápida a busca de informações na tabela, funcionando de forma semelhante ao índice remissivo de um livro, em que você localiza rapidamente a página de um assunto. As chaves primárias e as colunas UNIQUE já ganham um índice automaticamente.
+
+Sintaxe:
+
+```sql sintaxe
+CREATE INDEX nomeIndice
+ON nomeTabela(coluna1, coluna2, ...);
+```
+
+::: preparo loja
+:::
+
+Exemplo:
+
+```sql
+CREATE INDEX produtoIndice
+ON produto(produto_nome);
+```
+
+Cada índice precisa ter um nome diferente na mesma tabela. Se o comando acima fosse executado novamente, apareceria um erro:
+
+```sql erro
+CREATE INDEX produtoIndice
+ON produto(produto_nome);
+```
+
+Para apagar um índice, basta utilizar um DROP:
+
+```sql
+ALTER TABLE produto
+DROP INDEX produtoIndice;
+```
+
+Também é possível criar um índice único, com a palavra UNIQUE. Além de acelerar as buscas, ele impede que a coluna receba valores repetidos:
+
+```sql
+CREATE UNIQUE INDEX produtoIndiceUnico
+ON produto(produto_nome);
+```
+
+Agora, tentar cadastrar um produto com um nome que já existe gera um erro:
+
+```sql erro
+INSERT INTO produto (produto_nome) VALUES ('Caneta');
+```
+
+!Atenção!  Os índices aceleram as consultas, mas deixam as gravações (INSERT, UPDATE e DELETE) um pouco mais lentas, pois o índice também precisa ser atualizado. Crie índices para as colunas mais usadas em buscas (WHERE) e junções (JOIN).
+
+# 49. VIEWS
+Toda vez que você deseja fazer uma consulta, é necessário executar um SELECT. Mas e se for necessário realizar a mesma consulta várias vezes? Para facilitar, existe a VIEW (visão): uma consulta salva com um nome, que pode ser usada como se fosse uma tabela.
+
+Sintaxe:
+
+```sql sintaxe
+CREATE VIEW nomeView AS
+SELECT coluna1, coluna2, ...
+FROM nomeTabela;
+```
+
+::: preparo alunos
+:::
+
+Exemplo:
+
+```sql
+CREATE VIEW nomesAlunos AS
+SELECT nome_aluno
+FROM Alunos;
+```
+
+Para usar a VIEW, basta fazer um SELECT nela:
+
+```sql resultado
+SELECT * FROM nomesAlunos;
+```
+
+No phpMyAdmin, a VIEW aparece na lista da base de dados, junto das tabelas. Ela não guarda uma cópia dos dados: toda vez que é usada, executa o SELECT salvo. Por isso, se um aluno novo for cadastrado, ele aparece automaticamente na VIEW.
+
+Para alterar uma VIEW salva, utilizamos a seguinte sintaxe:
+
+```sql sintaxe
+CREATE OR REPLACE VIEW nomeView AS
+SELECT coluna1, coluna2, ...
+FROM nomeTabela;
+```
+
+Exemplo:
+
+```sql
+CREATE OR REPLACE VIEW nomesAlunos AS
+SELECT nome_aluno, cidade_aluno
+FROM Alunos
+WHERE cidade_aluno = 'Santo Augusto';
+```
+
+```sql resultado
+SELECT * FROM nomesAlunos;
+```
+
+Para apagar uma VIEW salva, utilizamos a seguinte sintaxe:
+
+```sql sintaxe
+DROP VIEW nomeView;
+```
+
+```sql
+DROP VIEW nomesAlunos;
+```

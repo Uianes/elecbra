@@ -1,123 +1,95 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELECBRA</title>
-    <link rel="icon" type="image/png" href="../assets/icons/icon.png">
-    <link rel="stylesheet" href="../assets/styles/style.css">
-    <link rel="stylesheet" href="../assets/styles/pure-min.css">
-    <link rel="stylesheet" href="../assets/styles/sidemenu.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10. Valores únicos | MySQL por Uianes | ELECBRA</title>
+<meta name="description" content="Uma introdução ao MySQL, uma das linguagens SQL mais conhecidas do mundo.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<link rel="stylesheet" href="livro.css">
+<!-- navegacao -->
+<link rel="prev" href="9.html">
+<link rel="next" href="11.html">
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
 </head>
-
 <body>
-    <div id="layout">
-        <div id="menu">
-            <a href="#menu" id="menuLink" class="menu-link">
-                <span></span>
-            </a>
-            <div class="pure-menu">
-                <a class="pure-menu-heading" href="index.html">Início</a>
-        
-                <ul class="pure-menu-list" style="text-align: center;">
-                    <div class="pure-menu-item menu-item-divided" style="padding: 10px; color: white;">Menu:</div>
-        
-                    <div id="zoom+" class="pure-menu-link">+</div>
-                    <div id="zoom-" class="pure-menu-link">-</div>
-                    <div class="pure-menu-link"><a href="" id="ant">&lt;</a></div>
-                    <div class="pure-menu-link"><a href="" id="prox">&gt;</a></div>
-                    <hr>
-                    <div class="pure-menu-link" id="imprimir">Imprimir</div>
-                    <div class="pure-menu-link" id="pdf">PDF</div>
-                    <div class="pure-menu-link" id="pptx">Gerar <br> Apresentação</div>
-                    <div class="pure-menu-link" id="darkmode">Alto<br>Contraste</div>
-                    <hr>
-                    <div class="pure-menu-link" id="ouvir">Ouvir o texto</div>
-                    <div class="pure-menu-link" id="pausar">Pausar</div>
-                    <div class="pure-menu-link" id="retomar">Retomar</div>
-                    <div class="pure-menu-link" id="velocidademais">Aumentar a <br> velocidade</div>
-                    <div class="pure-menu-link" id="velocidademenos">Diminuir a <br> velocidade</div>
-                    <div class="pure-menu-link" id="volumemais">Aumentar o <br> volume</div>
-                    <div class="pure-menu-link" id="volumemenos">Diminuir o <br> volume</div>
-                </ul>
-            </div>
-        </div>
-
-        <div id="main">
-            <progress value="20" max="100"></progress>
-            <div class="pure-g">
-                <div class="content">
-        <article id="texto">
-            <h2>10. Valores únicos</h2>
-            <div id="autor">
-                <small>Escrito por Uianes Luiz Rockenbach Biondo. <br> Última atualização em 04 out. 2023</small>
-            </div>
-            <p>Existem momentos em que é necessário que um valor, de determinada coluna, nunca seja repetido, como uma chave primária, um número de documento ou um endereço de e-mail, entre outras possibilidades. A instrução PRIMARY KEY faz isso automaticamente com a coluna em que é adicionada. Nas demais colunas, é possível utilizar uma restrição de valor único, chamada de <span>UNIQUE</span>. Para adicionar essa restrição utilizamos a seguinte sintaxe:
-            </p>
-            <div class="code"> 
-                <code><span>CREATE TABLE</span> nomeTabela(</code> <br>
-                <code style="padding-left: 20px;">id<span> INT(4) NOT NULL</span>,</code> <br>
-                <code style="padding-left: 20px;">atributo<span> VARCHAR(100) NOT NULL</span>,</code> <br>
-                <code style="padding-left: 20px;"><span>PRIMARY KEY</span> (id),</code> <br>
-                <code style="padding-left: 20px;"><em>UNIQUE</em> (atributo)</code> <br>
-                <code>);</code>
-            </div>
-            <div class="code"> 
-                <p>Para adicionar a restrição em vários atributos utilizamos a seguinte sintaxe:</p>
-                <code><span>CREATE TABLE</span> nomeTabela(</code> <br>
-                <code style="padding-left: 20px;">id<span> INT(4) NOT NULL</span>,</code> <br>
-                <code style="padding-left: 20px;">atributo1<span> VARCHAR(100) NOT NULL</span>,</code> <br>
-                <code style="padding-left: 20px;">atributo2<span> VARCHAR(100) NOT NULL</span>,</code> <br>
-                <code style="padding-left: 20px;"><span>PRIMARY KEY</span> (id),</code> <br>
-                <code style="padding-left: 20px;"><em>CONSTRAINT</em> uniqueNome <em>UNIQUE</em> (atributo1, atributo2)</code> <br>
-                <code>);</code>
-            </div>
-            <div class="code"> 
-                <p>E para adicionar uma restrição em uma tabela já existe:</p>
-                <code><span>ALTER TABLE</span> nomeTabela</code> <br>
-                <code><span>ADD </span><em>UNIQUE</em> (atributo);</code> <br>
-            </div>
-            <div class="code"> 
-                <p>E para adicionar várias restrições em uma tabela já existe:</p>
-                <code><span>ALTER TABLE</span> nomeTabela</code> <br>
-                <code><span>ADD </span><em>CONSTRAINT </em>uniqueNome <em>UNIQUE</em> (atributo1, atributo2);</code> <br>
-            </div>
-            <div class="code"> 
-                <p>Para apagar a restrição de único é necessário que a restrição seja declarada através de CONSTRAINT com nome próprio, mesmo que seja somente para um atributo. <br>Exemplo de criação:</p>
-                <code><span>ALTER TABLE</span> nomeTabela</code> <br>
-                <code><span>ADD </span><em>CONSTRAINT </em>uniqueNome <em>UNIQUE</em> (atributo);</code> <br>
-            </div>
-            <div class="code"> 
-                <p>E para apagar:</p>
-                <code><span>ALTER TABLE</span> nomeTabela</code> <br>
-                <code><span>DROP </span><em>INDEX </em>uniqueNome;</code> <br>
-            </div>
-        </article>
-        <div vw class="enabled">
-            <div vw-access-button class="active"></div>
-            <div vw-plugin-wrapper>
-                <div class="vw-plugin-top-wrapper"></div>
-            </div>
-        </div>
-        <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-        <script>
-            new window.VLibras.Widget('https://vlibras.gov.br/app');
-        </script>
-    </div>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">MySQL por Uianes</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+  <h1>10. Valores únicos</h1>
+  <div id="autor">
+    <small>Escrito por Uianes Luiz Rockenbach Biondo.<br>Revisado em 06 dez. 2026.</small>
+  </div>
+<p>Existem momentos em que é necessário que um valor de determinada coluna nunca seja repetido, como uma chave primária, um número de documento ou um endereço de e-mail, entre outras possibilidades. A instrução PRIMARY KEY faz isso automaticamente com a coluna em que é adicionada. Nas demais colunas, é possível utilizar uma restrição de valor único, chamada de UNIQUE. Para adicionar essa restrição, utilizamos a seguinte sintaxe:</p>
+<div class="code"><pre><code><span class="k">CREATE</span> <span class="k">TABLE</span> nomeTabela(
+  id <span class="k">INT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  atributo <span class="k">VARCHAR</span>(100) <span class="k">NOT</span> <span class="k">NULL</span>,
+  <span class="k">PRIMARY</span> <span class="k">KEY</span>(id),
+  <span class="k">UNIQUE</span>(atributo)
+);</code></pre></div>
+<p>Para que cada um de vários atributos não se repita, basta declarar um UNIQUE para cada um:</p>
+<div class="code"><pre><code><span class="k">CREATE</span> <span class="k">TABLE</span> nomeTabela(
+  id <span class="k">INT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  atributo1 <span class="k">VARCHAR</span>(100) <span class="k">NOT</span> <span class="k">NULL</span>,
+  atributo2 <span class="k">VARCHAR</span>(100) <span class="k">NOT</span> <span class="k">NULL</span>,
+  <span class="k">PRIMARY</span> <span class="k">KEY</span>(id),
+  <span class="k">UNIQUE</span>(atributo1),
+  <span class="k">UNIQUE</span>(atributo2)
+);</code></pre></div>
+<p>Também é possível criar uma restrição única <strong>composta</strong>, que impede que a <strong>combinação</strong> dos valores se repita. Nesse caso, cada coluna pode repetir valores sozinha, mas não a mesma dupla de valores:</p>
+<div class="code"><pre><code><span class="k">CREATE</span> <span class="k">TABLE</span> nomeTabela(
+  id <span class="k">INT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  atributo1 <span class="k">VARCHAR</span>(100) <span class="k">NOT</span> <span class="k">NULL</span>,
+  atributo2 <span class="k">VARCHAR</span>(100) <span class="k">NOT</span> <span class="k">NULL</span>,
+  <span class="k">PRIMARY</span> <span class="k">KEY</span>(id),
+  <span class="k">CONSTRAINT</span> uniqueNome <span class="k">UNIQUE</span>(atributo1, atributo2)
+);</code></pre></div>
+<p>Para adicionar a restrição em uma tabela já existente:</p>
+<div class="code"><pre><code><span class="k">ALTER</span> <span class="k">TABLE</span> nomeTabela
+<span class="k">ADD</span> <span class="k">UNIQUE</span>(atributo1);</code></pre></div>
+<p>E para adicionar uma restrição com nome próprio (simples ou composta) em uma tabela já existente:</p>
+<div class="code"><pre><code><span class="k">ALTER</span> <span class="k">TABLE</span> nomeTabela
+<span class="k">ADD</span> <span class="k">CONSTRAINT</span> uniqueNome <span class="k">UNIQUE</span>(atributo1, atributo2);</code></pre></div>
+<p>Para apagar uma restrição UNIQUE, usamos o nome dela. Por isso, é mais prático declarar a restrição com CONSTRAINT e um nome próprio, mesmo que seja para um único atributo:</p>
+<div class="code"><pre><code><span class="k">ALTER</span> <span class="k">TABLE</span> nomeTabela
+<span class="k">DROP</span> <span class="k">INDEX</span> uniqueNome;</code></pre></div>
+<p>Se a restrição foi criada sem nome, o MySQL usa como nome o da (primeira) coluna. No exemplo acima, a restrição <code>UNIQUE(atributo1)</code> se chama <code>atributo1</code>. Para conferir os nomes, use <code>SHOW INDEX FROM nomeTabela;</code>.</p>
+<div class="code"><pre><code><span class="k">ALTER</span> <span class="k">TABLE</span> nomeTabela
+<span class="k">DROP</span> <span class="k">INDEX</span> atributo1;</code></pre></div>
+</article>
+</main>
+<!-- paginacao -->
+<nav class="paginacao" aria-label="Navegação entre capítulos">
+    <a class="anterior" href="9.html" rel="prev"><small>Anterior</small>9. Declaração de Nulos</a>
+    <a class="proximo" href="11.html" rel="next"><small>Próximo</small>11. Apagar uma tabela criada</a>
+</nav>
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
 </div>
-</div>
-</div>
-    <script src="../scripts/html2pdf.bundle.min.js"></script>
-    <script src="../scripts/pptxgen.bundle.js"></script>
-    <script src="../scripts/zoom+.js"></script>
-    <script src="../scripts/zoom-.js"></script>
-    <script src="../scripts/print.js"></script>
-    <script src="../scripts/pdf.js"></script>
-    <script src="../scripts/darkmode.js"></script>
-    <script src="../scripts/som.js"></script>
-    <script src="../scripts/pptx.js"></script>
-    <script src="../scripts/ui.js"></script>
-    <script src="../scripts/nav.js"></script>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
 </body>
-
 </html>

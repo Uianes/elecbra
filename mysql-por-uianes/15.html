@@ -1,105 +1,67 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELECBRA</title>
-    <link rel="icon" type="image/png" href="../assets/icons/icon.png">
-    <link rel="stylesheet" href="../assets/styles/style.css">
-    <link rel="stylesheet" href="../assets/styles/pure-min.css">
-    <link rel="stylesheet" href="../assets/styles/sidemenu.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15. Restrições (CONSTRAINT) | MySQL por Uianes | ELECBRA</title>
+<meta name="description" content="Uma introdução ao MySQL, uma das linguagens SQL mais conhecidas do mundo.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<link rel="stylesheet" href="livro.css">
+<!-- navegacao -->
+<link rel="prev" href="14.html">
+<link rel="next" href="16.html">
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
 </head>
-
 <body>
-    <div id="layout">
-        <div id="menu">
-            <a href="#menu" id="menuLink" class="menu-link">
-                <span></span>
-            </a>
-            <div class="pure-menu">
-                <a class="pure-menu-heading" href="index.html">Início</a>
-        
-                <ul class="pure-menu-list" style="text-align: center;">
-                    <div class="pure-menu-item menu-item-divided" style="padding: 10px; color: white;">Menu:</div>
-        
-                    <div id="zoom+" class="pure-menu-link">+</div>
-                    <div id="zoom-" class="pure-menu-link">-</div>
-                    <div class="pure-menu-link"><a href="" id="ant">&lt;</a></div>
-                    <div class="pure-menu-link"><a href="" id="prox">&gt;</a></div>
-                    <hr>
-                    <div class="pure-menu-link" id="imprimir">Imprimir</div>
-                    <div class="pure-menu-link" id="pdf">PDF</div>
-                    <div class="pure-menu-link" id="pptx">Gerar <br> Apresentação</div>
-                    <div class="pure-menu-link" id="darkmode">Alto<br>Contraste</div>
-                    <hr>
-                    <div class="pure-menu-link" id="ouvir">Ouvir o texto</div>
-                    <div class="pure-menu-link" id="pausar">Pausar</div>
-                    <div class="pure-menu-link" id="retomar">Retomar</div>
-                    <div class="pure-menu-link" id="velocidademais">Aumentar a <br> velocidade</div>
-                    <div class="pure-menu-link" id="velocidademenos">Diminuir a <br> velocidade</div>
-                    <div class="pure-menu-link" id="volumemais">Aumentar o <br> volume</div>
-                    <div class="pure-menu-link" id="volumemenos">Diminuir o <br> volume</div>
-                </ul>
-            </div>
-        </div>
-
-        <div id="main">
-            <progress value="30" max="100"></progress>
-            <div class="pure-g">
-                <div class="content">
-        <article id="texto">
-            <h2>15. Restrições (CONSTRAINT)</h2>
-            <div id="autor">
-                <small>Escrito por Uianes Luiz Rockenbach Biondo. <br> Última atualização em 04 out. 2023</small>
-            </div>
-            <div class="code">
-                <p>As restrições definem certos limites para alguns campos/colunas/atributos. Podemos utilizá-las junto com a instrução <span>CREATE TABLE</span> ou com <span>ALTER TABLE</span>. Elas estabelecem regras específicas para os dados da tabela. A sintaxe de uma restrição é:
-                </p>
-                <code><span>CREATE TABLE </span>nomeTabela(</code><br>
-                <code style="padding-left: 20px;">nomeAtributo <span>Tipo(tamanho)</span><em> CONSTRAINT</em>,</code><br>
-                <code style="padding-left: 20px;">nomeAtributo <span>Tipo(tamanho)</span><em> CONSTRAINT</em></code><br>
-                <code>);</code>
-
-            </div>
-            <div class="code">
-                <code>
-                    <p>São exemplos de Constraint:</p>
-                    <code><span>NOT NULL</span></code><br>
-                    <code><span>UNIQUE</span></code><br>
-                    <code><span>PRIMARY KEY</span></code><br>
-                    <code><span>FOREIGN KEY</span></code><br>
-                    <code><span>CHECK</span></code><br>
-                    <code><span>DEFAULT</span></code><br>
-                    <code><span>CREATE INDEX</span></code><br>
-                </code>
-            </div>
-        </article>
-        <div vw class="enabled">
-            <div vw-access-button class="active"></div>
-            <div vw-plugin-wrapper>
-              <div class="vw-plugin-top-wrapper"></div>
-            </div>
-          </div>
-          <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-          <script>
-            new window.VLibras.Widget('https://vlibras.gov.br/app');
-          </script>
-        </div>
-    </div>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">MySQL por Uianes</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+  <h1>15. Restrições (CONSTRAINT)</h1>
+  <div id="autor">
+    <small>Escrito por Uianes Luiz Rockenbach Biondo.<br>Revisado em 06 dez. 2026.</small>
+  </div>
+<p>As restrições definem certos limites para os atributos (colunas). Podemos utilizá-las junto com a instrução CREATE TABLE ou com ALTER TABLE. Elas estabelecem regras específicas para os dados da tabela, e o SGBD recusa qualquer gravação que desrespeite essas regras. A sintaxe de uma restrição é:</p>
+<div class="code"><pre><code><span class="k">CREATE</span> <span class="k">TABLE</span> nomeTabela(
+  nomeAtributo tipo restrição,
+  nomeAtributo tipo restrição
+);</code></pre></div>
+<p>São exemplos de restrições:</p>
+<ul><li>NOT NULL: a coluna não aceita valores nulos (capítulo 9);</li><li>UNIQUE: os valores da coluna não podem se repetir (capítulo 10);</li><li>PRIMARY KEY: identifica cada registro; é NOT NULL e UNIQUE ao mesmo tempo (capítulo 7);</li><li>FOREIGN KEY: liga um registro a outro de outra tabela (capítulo 7);</li><li>CHECK: os valores precisam atender a uma condição (capítulo 16);</li><li>DEFAULT: define um valor padrão quando nenhum valor é informado (capítulo 17).</li></ul>
+<p>Os índices (CREATE INDEX, capítulo 48) costumam aparecer nessa lista. A rigor, um índice não é uma restrição, e sim uma estrutura que torna as consultas mais rápidas; somente o índice único (UNIQUE INDEX) também impede valores repetidos.</p>
+</article>
+</main>
+<!-- paginacao -->
+<nav class="paginacao" aria-label="Navegação entre capítulos">
+    <a class="anterior" href="14.html" rel="prev"><small>Anterior</small>14. Alterar a estrutura de uma tabela já criada</a>
+    <a class="proximo" href="16.html" rel="next"><small>Próximo</small>16. Verificações (CHECK)</a>
+</nav>
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
 </div>
-</div>
-</div>
-    <script src="../scripts/html2pdf.bundle.min.js"></script>
-    <script src="../scripts/pptxgen.bundle.js"></script>
-    <script src="../scripts/zoom+.js"></script>
-    <script src="../scripts/zoom-.js"></script>
-    <script src="../scripts/print.js"></script>
-    <script src="../scripts/pdf.js"></script>
-    <script src="../scripts/darkmode.js"></script>
-    <script src="../scripts/som.js"></script>
-    <script src="../scripts/pptx.js"></script>
-    <script src="../scripts/ui.js"></script>
-    <script src="../scripts/nav.js"></script>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
 </body>
-
 </html>

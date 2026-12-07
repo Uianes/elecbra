@@ -1,290 +1,95 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELECBRA</title>
-    <link rel="icon" type="image/png" href="../assets/icons/icon.png">
-    <link rel="stylesheet" href="../assets/styles/style.css">
-    <link rel="stylesheet" href="../assets/styles/pure-min.css">
-    <link rel="stylesheet" href="../assets/styles/sidemenu.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>40. GROUP BY | MySQL por Uianes | ELECBRA</title>
+<meta name="description" content="Uma introdução ao MySQL, uma das linguagens SQL mais conhecidas do mundo.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<link rel="stylesheet" href="livro.css">
+<!-- navegacao -->
+<link rel="prev" href="39.html">
+<link rel="next" href="41.html">
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
 </head>
 <body>
-    <div id="layout">
-        <div id="menu">
-            <a href="#menu" id="menuLink" class="menu-link">
-                <span></span>
-            </a>
-            <div class="pure-menu">
-                <a class="pure-menu-heading" href="index.html">Início</a>
-        
-                <ul class="pure-menu-list" style="text-align: center;">
-                    <div class="pure-menu-item menu-item-divided" style="padding: 10px; color: white;">Menu:</div>
-        
-                    <div id="zoom+" class="pure-menu-link">+</div>
-                    <div id="zoom-" class="pure-menu-link">-</div>
-                    <div class="pure-menu-link"><a href="" id="ant">&lt;</a></div>
-                    <div class="pure-menu-link"><a href="" id="prox">&gt;</a></div>
-                    <hr>
-                    <div class="pure-menu-link" id="imprimir">Imprimir</div>
-                    <div class="pure-menu-link" id="pdf">PDF</div>
-                    <div class="pure-menu-link" id="pptx">Gerar <br> Apresentação</div>
-                    <div class="pure-menu-link" id="darkmode">Alto<br>Contraste</div>
-                    <hr>
-                    <div class="pure-menu-link" id="ouvir">Ouvir o texto</div>
-                    <div class="pure-menu-link" id="pausar">Pausar</div>
-                    <div class="pure-menu-link" id="retomar">Retomar</div>
-                    <div class="pure-menu-link" id="velocidademais">Aumentar a <br> velocidade</div>
-                    <div class="pure-menu-link" id="velocidademenos">Diminuir a <br> velocidade</div>
-                    <div class="pure-menu-link" id="volumemais">Aumentar o <br> volume</div>
-                    <div class="pure-menu-link" id="volumemenos">Diminuir o <br> volume</div>
-                </ul>
-            </div>
-        </div>
-
-        <div id="main">
-            <progress value="80" max="100"></progress>
-            <div class="pure-g">
-                <div class="content">
-                    <article id="texto">
-                        <h2>40. GROUP BY</h2>
-                        <div id="autor">
-                            <small>Escrito por Uianes Luiz Rockenbach Biondo. <br> Última atualização em 04 out. 2023</small>
-                        </div>
-                        <div class="code">
-                            <p>A instrução GROUP BY é usada para agrupar os resultados de funções de agregação, como COUNT(), MAX(), MIN(), SUM() e AVG(). Imagine que você queira exibir a contagem de alunos por cidade; isso sempre foi possível, porém, envolveria utilizar a opção de COUNT para cada cidade registrada. Com o GROUP BY, é possível simplificar o processo. Sintaxe:
-                            </p>
-                            <code><span>SELECT</span> coluna1, coluna2, ... </code><br>
-                            <code><span>FROM</span> nomeTabela </code><br>
-                            <code><span>WHERE</span> condição</code><br>
-                            <code><em>GROUP BY</em> nomeColuna </code><br>
-                            <code><span>ORDER BY</span> nomeColuna; </code><br>
-                        </div>
-                        <div class="code">
-                            <p>Exemplo</p>
-                            <p><b>Tabela Alunos</b></p>
-                            <table id="table" class="pure-table-bordered">
-                                <tbody>
-                                    <tr>
-                                        <td>id_aluno</td>
-                                        <td>nome_aluno</td>
-                                        <td>cidade_aluno</td>
-                                    </tr>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Uianes</td>
-                                        <td>Santo Augusto</td>
-                                    </tr>
-                                    <tr>
-                                        <td>2</td>
-                                        <td>Maria</td>
-                                        <td>Três Passos</td>
-                                    </tr>
-                                    <tr>
-                                        <td>3</td>
-                                        <td>José</td>
-                                        <td>Santo Augusto</td>
-                                    </tr>
-                                    <tr>
-                                        <td>4</td>
-                                        <td>Antônio</td>
-                                        <td>Santo Augusto</td>
-                                    </tr>
-                                    <tr>
-                                        <td>5</td>
-                                        <td>João</td>
-                                        <td>Tenente Portela</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                            <code><span>SELECT COUNT</span>(cidade_aluno), cidade_aluno </code><br>
-                            <code><span>FROM</span> Alunos </code><br>
-                            <code><em>GROUP BY</em> cidade_aluno;</code><br>
-                            <p>Resultado:</p>
-                            <table id="table" class="pure-table-bordered">
-                                <tbody>
-                                    <tr>
-                                        <td>COUNT(nome_cidade)</td>
-                                        <td>nome_cidade</td>
-                                    </tr>
-                                    <tr>
-                                        <td>3</td>
-                                        <td>Santo Augusto</td>
-                                    </tr>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Três Passos</td>
-                                    </tr>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Tenente Portela</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="code">
-                            <p>É possível utilizar a instrução ORDER BY em conjunto com GROUP BY, porém, a ORDER BY deve aparecer por último. Veja o exemplo anterior, mas com o resultado em ordem alfabética ascendente (crescente).</p>
-                            <code><span>SELECT COUNT</span>(cidade_aluno), cidade_aluno </code><br>
-                            <code><span>FROM</span> Alunos </code><br>
-                            <code><em>GROUP BY</em> cidade_aluno</code><br>
-                            <code><span>ORDER BY</span> cidade_aluno <span>ASC</span>;</code><br>
-                            <p>Resultado:</p>
-                            <table id="table" class="pure-table-bordered">
-                                <tbody>
-                                    <tr>
-                                        <td>COUNT(nome_cidade)</td>
-                                        <td>nome_cidade</td>
-                                    </tr>
-                                    <tr>
-                                        <td>3</td>
-                                        <td>Santo Augusto</td>
-                                    </tr>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Tenente Portela</td>
-                                    </tr>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Três Passos</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="code">
-                            <p>Utilização do GROUP BY com JOIN:</p>
-                            <p>Observe as tabelas.</p>
-                            <p><b>Tabela Alunos</b></p>
-                            <table id="table" class="pure-table-bordered">
-                                <tbody>
-                                    <tr>
-                                        <td>id_aluno</td>
-                                        <td>nome_aluno</td>
-                                        <td>cidade_aluno</td>
-                                    </tr>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Uianes</td>
-                                        <td>Santo Augusto</td>
-                                    </tr>
-                                    <tr>
-                                        <td>2</td>
-                                        <td>Maria</td>
-                                        <td>Três Passos</td>
-                                    </tr>
-                                    <tr>
-                                        <td>3</td>
-                                        <td>José</td>
-                                        <td>Santo Augusto</td>
-                                    </tr>
-                                    <tr>
-                                        <td>4</td>
-                                        <td>Antônio</td>
-                                        <td>Santo Augusto</td>
-                                    </tr>
-                                    <tr>
-                                        <td>5</td>
-                                        <td>João</td>
-                                        <td>Tenente Portela</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                            <p><b>Tabela Nota</b></p>
-                            <table id="table" class="pure-table-bordered">
-                                <tbody>
-                                    <tr>
-                                        <td>nota_id</td>
-                                        <td>id_aluno</td>
-                                        <td>disciplina_nome</td>
-                                        <td>nota</td>
-                                    </tr>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>1</td>
-                                        <td>Programação WEB</td>
-                                        <td>10</td>
-                                    </tr>
-                                    <tr>
-                                        <td>2</td>
-                                        <td>5</td>
-                                        <td>História</td>
-                                        <td>9</td>
-                                    </tr>
-                                    <tr>
-                                        <td>3</td>
-                                        <td>2</td>
-                                        <td>Banco de Dados</td>
-                                        <td>7</td>
-                                    </tr>
-                                    <tr>
-                                        <td>4</td>
-                                        <td>5</td>
-                                        <td>Programação WEB</td>
-                                        <td>6</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                            <p>Comando:</p>
-                            <code><span>SELECT</span> <span id="alerta">alunos</span>.nome_aluno, <span>COUNT</span>(<span id="alerta">alunos</span>.id_aluno) <span>AS</span> "Quantidade de notas"</code><br>
-                            <code><span>FROM</span> Alunos </code><br>
-                            <code><span>LEFT JOIN</span> Nota</code><br>
-                            <code><span>ON</span> <span id="alerta">alunos</span>.id_aluno = <span id="alerta">alunos</span>.id_nota</code><br>
-                            <code><em>GROUP BY</em> <span id="alerta">alunos</span>.nome_aluno;</code><br>
-                            <p>Resultado:</p>
-                            <table id="table" class="pure-table-bordered">
-                                <tbody>
-                                    <tr>
-                                        <td>nome_aluno</td>
-                                        <td>Quantidade de notas</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Antônio</td>
-                                        <td>0</td>
-                                    </tr>
-                                    <tr>
-                                        <td>João</td>
-                                        <td>2</td>
-                                    </tr>
-                                    <tr>
-                                        <td>José</td>
-                                        <td>0</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Maria</td>
-                                        <td>1</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Uianes</td>
-                                        <td>1</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </article>
-                    <div vw class="enabled">
-                        <div vw-access-button class="active"></div>
-                        <div vw-plugin-wrapper>
-                          <div class="vw-plugin-top-wrapper"></div>
-                        </div>
-                      </div>
-                      <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-                      <script>
-                        new window.VLibras.Widget('https://vlibras.gov.br/app');
-                      </script>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <script src="../scripts/html2pdf.bundle.min.js"></script>
-    <script src="../scripts/pptxgen.bundle.js"></script>
-    <script src="../scripts/zoom+.js"></script>
-    <script src="../scripts/zoom-.js"></script>
-    <script src="../scripts/print.js"></script>
-    <script src="../scripts/pdf.js"></script>
-    <script src="../scripts/darkmode.js"></script>
-    <script src="../scripts/som.js"></script>
-    <script src="../scripts/pptx.js"></script>
-    <script src="../scripts/ui.js"></script>
-    <script src="../scripts/nav.js"></script>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">MySQL por Uianes</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+  <h1>40. GROUP BY</h1>
+  <div id="autor">
+    <small>Escrito por Uianes Luiz Rockenbach Biondo.<br>Revisado em 06 dez. 2026.</small>
+  </div>
+<p>A instrução GROUP BY agrupa os registros que têm o mesmo valor em uma coluna. Ela é usada com as funções de agregação, como COUNT(), MAX(), MIN(), SUM() e AVG(), para calcular um resultado para cada grupo. Imagine que você queira exibir a quantidade de alunos por cidade: sem o GROUP BY, seria preciso fazer um COUNT para cada cidade. Com o GROUP BY, basta uma consulta. Sintaxe:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> coluna1, função(coluna2)
+<span class="k">FROM</span> nomeTabela
+<span class="k">WHERE</span> condição
+<span class="k">GROUP</span> <span class="k">BY</span> coluna1
+<span class="k">ORDER</span> <span class="k">BY</span> coluna1;</code></pre></div>
+<p>Exemplo:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> <span class="k">COUNT</span>(id_aluno), cidade_aluno
+<span class="k">FROM</span> Alunos
+<span class="k">GROUP</span> <span class="k">BY</span> cidade_aluno;</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">COUNT(id_aluno)</th><th scope="col">cidade_aluno</th></tr></thead><tbody><tr><td>3</td><td>Santo Augusto</td></tr><tr><td>1</td><td>Três Passos</td></tr><tr><td>1</td><td>Tenente Portela</td></tr></tbody></table></div>
+<p>Sem ORDER BY, a ordem dos grupos pode variar de um SGBD para outro.</p>
+<p><span class="alerta">Atenção</span> No SELECT, só devem aparecer as colunas usadas no GROUP BY e funções de agregação. Observe a consulta abaixo, que pede o nome do aluno, mas agrupa por cidade:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> nome_aluno, cidade_aluno
+<span class="k">FROM</span> Alunos
+<span class="k">GROUP</span> <span class="k">BY</span> cidade_aluno;</code></pre></div>
+<p class="saida-erro" role="note"><span class="rot-saida">Mensagem do MySQL</span> <code>ERROR 1055: Expression #1 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'livro.Alunos.nome_aluno' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by</code></p>
+<p>O MySQL 8, na configuração padrão, recusa a consulta. Já o MariaDB do XAMPP a executa, mas mostra o nome de um aluno qualquer de cada cidade, pois Santo Augusto tem três alunos e só cabe um nome no resultado. Um resultado assim não tem sentido, mesmo que nenhum erro apareça.</p>
+<p>É possível utilizar a instrução ORDER BY em conjunto com o GROUP BY, mas o ORDER BY deve aparecer por último. Veja o exemplo anterior, com o resultado em ordem alfabética crescente:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> <span class="k">COUNT</span>(id_aluno), cidade_aluno
+<span class="k">FROM</span> Alunos
+<span class="k">GROUP</span> <span class="k">BY</span> cidade_aluno
+<span class="k">ORDER</span> <span class="k">BY</span> cidade_aluno <span class="k">ASC</span>;</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">COUNT(id_aluno)</th><th scope="col">cidade_aluno</th></tr></thead><tbody><tr><td>3</td><td>Santo Augusto</td></tr><tr><td>1</td><td>Tenente Portela</td></tr><tr><td>1</td><td>Três Passos</td></tr></tbody></table></div>
+<h2>GROUP BY com JOIN</h2>
+<p>Observe as tabelas:</p>
+<div class="tabela-sql"><table><caption>Tabela Alunos</caption><thead><tr><th scope="col">id_aluno</th><th scope="col">nome_aluno</th><th scope="col">cidade_aluno</th></tr></thead><tbody><tr><td>1</td><td>Uianes</td><td>Santo Augusto</td></tr><tr><td>2</td><td>Maria</td><td>Três Passos</td></tr><tr><td>3</td><td>José</td><td>Santo Augusto</td></tr><tr><td>4</td><td>Antônio</td><td>Santo Augusto</td></tr><tr><td>5</td><td>João</td><td>Tenente Portela</td></tr></tbody></table></div>
+<div class="tabela-sql"><table><caption>Tabela Nota</caption><thead><tr><th scope="col">nota_id</th><th scope="col">id_aluno</th><th scope="col">disciplina_nome</th><th scope="col">nota</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>Programação Web</td><td>10.00</td></tr><tr><td>2</td><td>5</td><td>História</td><td>9.00</td></tr><tr><td>3</td><td>2</td><td>Banco de Dados</td><td>7.00</td></tr><tr><td>4</td><td>5</td><td>Programação Web</td><td>6.00</td></tr></tbody></table></div>
+<p>Para mostrar quantas notas cada aluno tem:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> Alunos.nome_aluno, <span class="k">COUNT</span>(Nota.id_aluno) <span class="k">AS</span> <span class="s">"Quantidade de notas"</span>
+<span class="k">FROM</span> Alunos
+<span class="k">LEFT</span> <span class="k">JOIN</span> Nota <span class="k">ON</span> Alunos.id_aluno = Nota.id_aluno
+<span class="k">GROUP</span> <span class="k">BY</span> Alunos.id_aluno, Alunos.nome_aluno;</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">nome_aluno</th><th scope="col">Quantidade de notas</th></tr></thead><tbody><tr><td>Uianes</td><td>1</td></tr><tr><td>Maria</td><td>1</td></tr><tr><td>José</td><td>0</td></tr><tr><td>Antônio</td><td>0</td></tr><tr><td>João</td><td>2</td></tr></tbody></table></div>
+<p>O LEFT JOIN faz com que os alunos sem nota também apareçam, com a contagem 0. Agrupamos também pelo id_aluno para que dois alunos com o mesmo nome não sejam somados juntos.</p>
+<p><span class="alerta">Atenção</span> No Windows, o nome das tabelas não diferencia maiúsculas e minúsculas, mas no Linux (onde muitos servidores de hospedagem funcionam), <code>Alunos</code> e <code>alunos</code> são tabelas diferentes. Por isso, escreva o nome das tabelas sempre do mesmo jeito.</p>
+</article>
+</main>
+<!-- paginacao -->
+<nav class="paginacao" aria-label="Navegação entre capítulos">
+    <a class="anterior" href="39.html" rel="prev"><small>Anterior</small>39. UNION</a>
+    <a class="proximo" href="41.html" rel="next"><small>Próximo</small>41. HAVING</a>
+</nav>
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
 </body>
 </html>

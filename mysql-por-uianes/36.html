@@ -1,126 +1,77 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELECBRA</title>
-    <link rel="icon" type="image/png" href="../assets/icons/icon.png">
-    <link rel="stylesheet" href="../assets/styles/style.css">
-    <link rel="stylesheet" href="../assets/styles/pure-min.css">
-    <link rel="stylesheet" href="../assets/styles/sidemenu.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>36. RIGHT JOIN | MySQL por Uianes | ELECBRA</title>
+<meta name="description" content="Uma introdução ao MySQL, uma das linguagens SQL mais conhecidas do mundo.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<link rel="stylesheet" href="livro.css">
+<!-- navegacao -->
+<link rel="prev" href="35.html">
+<link rel="next" href="37.html">
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
 </head>
 <body>
-    <div id="layout">
-        <div id="menu">
-            <a href="#menu" id="menuLink" class="menu-link">
-                <span></span>
-            </a>
-            <div class="pure-menu">
-                <a class="pure-menu-heading" href="index.html">Início</a>
-        
-                <ul class="pure-menu-list" style="text-align: center;">
-                    <div class="pure-menu-item menu-item-divided" style="padding: 10px; color: white;">Menu:</div>
-        
-                    <div id="zoom+" class="pure-menu-link">+</div>
-                    <div id="zoom-" class="pure-menu-link">-</div>
-                    <div class="pure-menu-link"><a href="" id="ant">&lt;</a></div>
-                    <div class="pure-menu-link"><a href="" id="prox">&gt;</a></div>
-                    <hr>
-                    <div class="pure-menu-link" id="imprimir">Imprimir</div>
-                    <div class="pure-menu-link" id="pdf">PDF</div>
-                    <div class="pure-menu-link" id="pptx">Gerar <br> Apresentação</div>
-                    <div class="pure-menu-link" id="darkmode">Alto<br>Contraste</div>
-                    <hr>
-                    <div class="pure-menu-link" id="ouvir">Ouvir o texto</div>
-                    <div class="pure-menu-link" id="pausar">Pausar</div>
-                    <div class="pure-menu-link" id="retomar">Retomar</div>
-                    <div class="pure-menu-link" id="velocidademais">Aumentar a <br> velocidade</div>
-                    <div class="pure-menu-link" id="velocidademenos">Diminuir a <br> velocidade</div>
-                    <div class="pure-menu-link" id="volumemais">Aumentar o <br> volume</div>
-                    <div class="pure-menu-link" id="volumemenos">Diminuir o <br> volume</div>
-                </ul>
-            </div>
-        </div>
-
-        <div id="main">
-            <progress value="72" max="100"></progress>
-            <div class="pure-g">
-                <div class="content">
-                    <article id="texto">
-                        <h2>36. RIGHT JOIN</h2>
-                        <div id="autor">
-                            <small>Escrito por Uianes Luiz Rockenbach Biondo. <br> Última atualização em 04 out. 2023</small>
-                        </div>
-                        <div class="code">
-                            <p>RIGHT JOIN → Retorna todos os registros da segunda tabela (tabela da direita) e todos os registros em comum com a primeira tabela (tabela da esquerda).</p>
-                            <p>Sintaxe:</p>
-                            <code><span>SELECT</span> nomeTabela1.coluna, nomeTabela2.coluna, ...</code><br>
-                            <code><span>FROM</span> nomeTabela1</code><br>
-                            <code><em>RIGHT JOIN</em> nomeTabela2</code><br>
-                            <code><span>ON</span> nomeTabela1.FKTabela2 = nomeTabela2.PKTabela2;</code>
-                        </div>
-                        <div class="code">
-                            <p>Para demonstrar o ID do Pedido e o nome de todos os empregados, podemos realizar um RIGHT JOIN, mas perceba que caso algum empregado não tenha pedidos, ele também aparecerá na lista, pois o RIGHT JOIN mostrará o nome de todos os empregados (tabela da direita).</p>
-                            <code><span>SELECT</span> p.pedido_id, r.responsável_nome</code><br>
-                            <code><span>FROM</span> pedido </code><span>AS</span> p<br>
-                            <code><em>RIGHT JOIN</em> responsável</code> <span>AS</span> r<br>
-                            <code><span>ON</span> p.responsável_id = r.responsável_id;</code>
-                            <p>Resultado:</p>
-                            <table id="table" class="pure-table-bordered">
-                                <tbody>
-                                    <tr>
-                                        <td>pedido_id</td>
-                                        <td>responsável_nome</td>
-                                    </tr>
-                                    <tr>
-                                        <td>2</td>
-                                        <td>Pedro</td>
-                                    </tr>
-                                    <tr>
-                                        <td>3</td>
-                                        <td>William</td>
-                                    </tr>
-                                    <tr>
-                                        <td>NULL</td>
-                                        <td>Bernardo</td>
-                                    </tr>
-                                    <tr>
-                                        <td>4</td>
-                                        <td>Andressa</td>
-                                    </tr>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Isabella</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </article>
-                    <div vw class="enabled">
-                        <div vw-access-button class="active"></div>
-                        <div vw-plugin-wrapper>
-                          <div class="vw-plugin-top-wrapper"></div>
-                        </div>
-                      </div>
-                      <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-                      <script>
-                        new window.VLibras.Widget('https://vlibras.gov.br/app');
-                      </script>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <script src="../scripts/html2pdf.bundle.min.js"></script>
-    <script src="../scripts/pptxgen.bundle.js"></script>
-    <script src="../scripts/zoom+.js"></script>
-    <script src="../scripts/zoom-.js"></script>
-    <script src="../scripts/print.js"></script>
-    <script src="../scripts/pdf.js"></script>
-    <script src="../scripts/darkmode.js"></script>
-    <script src="../scripts/som.js"></script>
-    <script src="../scripts/pptx.js"></script>
-    <script src="../scripts/ui.js"></script>
-    <script src="../scripts/nav.js"></script>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">MySQL por Uianes</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+  <h1>36. RIGHT JOIN</h1>
+  <div id="autor">
+    <small>Escrito por Uianes Luiz Rockenbach Biondo.<br>Revisado em 06 dez. 2026.</small>
+  </div>
+<p>O RIGHT JOIN retorna todos os registros da segunda tabela (a da direita) e, da primeira tabela (a da esquerda), somente os que têm correspondência. Sintaxe:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> nomeTabela1.coluna, nomeTabela2.coluna
+<span class="k">FROM</span> nomeTabela1
+<span class="k">RIGHT</span> <span class="k">JOIN</span> nomeTabela2
+<span class="k">ON</span> nomeTabela1.FKTabela2 = nomeTabela2.PKTabela2;</code></pre></div>
+<p>Para mostrar o ID dos pedidos e o nome de todos os responsáveis, podemos fazer um RIGHT JOIN. Perceba que, se algum responsável não tiver pedidos, ele também aparecerá na lista, pois o RIGHT JOIN mostra todos os responsáveis (tabela da direita):</p>
+<div class="code"><pre><code><span class="k">SELECT</span> p.pedido_id, r.responsavel_nome
+<span class="k">FROM</span> pedido <span class="k">AS</span> p
+<span class="k">RIGHT</span> <span class="k">JOIN</span> responsavel <span class="k">AS</span> r
+<span class="k">ON</span> p.responsavel_id = r.responsavel_id;</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">pedido_id</th><th scope="col">responsavel_nome</th></tr></thead><tbody><tr><td>2</td><td>Pedro</td></tr><tr><td>3</td><td>William</td></tr><tr><td><i>NULL</i></td><td>Bernardo</td></tr><tr><td>4</td><td>Andressa</td></tr><tr><td>1</td><td>Isabella</td></tr></tbody></table></div>
+<p>O responsável Bernardo não atendeu nenhum pedido, por isso o pedido_id dele aparece como NULL.</p>
+<p>O mesmo resultado pode ser obtido com um LEFT JOIN, trocando a ordem das tabelas. Por isso, na prática, o LEFT JOIN é mais usado:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> p.pedido_id, r.responsavel_nome
+<span class="k">FROM</span> responsavel <span class="k">AS</span> r
+<span class="k">LEFT</span> <span class="k">JOIN</span> pedido <span class="k">AS</span> p
+<span class="k">ON</span> p.responsavel_id = r.responsavel_id;</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">pedido_id</th><th scope="col">responsavel_nome</th></tr></thead><tbody><tr><td>2</td><td>Pedro</td></tr><tr><td>3</td><td>William</td></tr><tr><td><i>NULL</i></td><td>Bernardo</td></tr><tr><td>4</td><td>Andressa</td></tr><tr><td>1</td><td>Isabella</td></tr></tbody></table></div>
+</article>
+</main>
+<!-- paginacao -->
+<nav class="paginacao" aria-label="Navegação entre capítulos">
+    <a class="anterior" href="35.html" rel="prev"><small>Anterior</small>35. LEFT JOIN</a>
+    <a class="proximo" href="37.html" rel="next"><small>Próximo</small>37. CROSS JOIN</a>
+</nav>
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
 </body>
 </html>

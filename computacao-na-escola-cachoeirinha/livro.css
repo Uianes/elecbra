@@ -1,0 +1,208 @@
+/* Computação na Escola – Cachoeirinha/RS
+   Complemento ao elecbra.css: cartões de habilidade, pares, fichas e quadros. */
+
+:root {
+  --md: #3f7d4e;
+  --cd: #9c4f1e;
+  --pc: #2e5c8a;
+  --u-verbo: #a3324f;
+  --u-compl: #2f6e73;
+  --u-modif: #6b5596;
+  --cinza: #6d675e;
+  --fundo-nota: #f5f1ea;
+}
+html.contraste {
+  --md: #9dff7a;
+  --cd: #ffb347;
+  --pc: #7fd4ff;
+  --u-verbo: #ff8fb1;
+  --u-compl: #7fffe0;
+  --u-modif: #d9b8ff;
+  --cinza: #ffffff;
+  --fundo-nota: #000000;
+}
+
+/* O elecbra.css colore spans e ênfases dos livros de programação; aqui não. */
+#texto span { color: inherit; }
+#texto em { color: inherit; font-weight: normal; font-style: italic; }
+
+.lead { font-size: 1.08rem; color: var(--suave); }
+
+/* ---------- Eixos ---------- */
+.e-md { color: var(--md); }
+.e-cd { color: var(--cd); }
+.e-pc { color: var(--pc); }
+#texto .tag { font-size: 0.75rem; font-weight: bold; white-space: nowrap; }
+#texto .tag:before {
+  content: ""; display: inline-block; width: 0.6em; height: 0.6em;
+  margin-right: 0.35em; background: currentColor; vertical-align: 0.05em;
+}
+#texto .tag-md { color: var(--md); }
+#texto .tag-cd { color: var(--cd); }
+#texto .tag-pc { color: var(--pc); }
+
+.eixo { border-left: 4px solid var(--linha); padding-left: 1rem; margin: 2rem 0; }
+.eixo-md { border-left-color: var(--md); }
+.eixo-cd { border-left-color: var(--cd); }
+.eixo-pc { border-left-color: var(--pc); }
+#texto .eixo-tit { margin-top: 0; }
+
+/* ---------- Partes da habilidade (sublinhados) ---------- */
+#texto .verbo { border-bottom: 2px solid var(--u-verbo); }
+#texto .compl { border-bottom: 2px solid var(--u-compl); }
+#texto .modif { border-bottom: 2px dotted var(--u-modif); }
+
+/* ---------- Rótulos ---------- */
+#texto .rot, #texto h3.rotulo, .grupo {
+  font-size: 0.72rem; font-weight: bold; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--cinza);
+}
+#texto h3.rotulo { margin: 1.6rem 0 0.5rem; line-height: 1.4; }
+#texto .rot { margin-right: 0.35em; }
+
+/* ---------- Caixas ---------- */
+aside.destaque { border-left: 4px solid var(--tinta); padding: 0.2rem 0 0.2rem 1rem; margin: 1.5rem 0; }
+aside.nota { background: var(--fundo-nota); border: 1px solid var(--linha); border-radius: 0.4rem; padding: 0.9rem 1rem; margin: 1.2rem 0 1.5rem; }
+aside > :last-child { margin-bottom: 0 !important; }
+
+/* ---------- Índice interno ---------- */
+nav.indice ul { list-style: none; padding: 0; margin: 1rem 0 2rem; }
+nav.indice li { display: inline-block; margin: 0 0.4rem 0.5rem 0; }
+#texto nav.indice li { margin: 0 0.4rem 0.5rem 0; }
+nav.indice a {
+  display: inline-block; padding: 0.3rem 0.7rem; font-size: 0.85rem;
+  border: 2px solid var(--linha); border-radius: 2rem; text-decoration: none;
+}
+nav.indice a:hover { border-color: var(--violeta); }
+
+/* ---------- Cartão de habilidade (cap. 5) ---------- */
+.hab { border-top: 1px solid var(--linha); padding: 1.1rem 0 0.4rem; }
+#texto .hab-cod { font-size: 1rem; margin: 0 0 0.5rem; }
+#texto .hab-cod .tag { margin-left: 0.5rem; }
+#texto .hab-texto { font-size: 1.05rem; line-height: 1.85; margin-bottom: 0.7rem; }
+dl.partes { margin: 0 0 0.9rem; font-size: 0.88rem; line-height: 1.5; }
+dl.partes dt {
+  float: left; clear: left; width: 7.5rem; font-size: 0.7rem; font-weight: bold;
+  letter-spacing: 0.06em; text-transform: uppercase; padding-top: 0.15em;
+}
+dl.partes dt.verbo, dl.partes dt.compl, dl.partes dt.modif { border-bottom: 0 !important; }
+dl.partes dt.verbo { color: var(--u-verbo); }
+dl.partes dt.compl { color: var(--u-compl); }
+dl.partes dt.modif { color: var(--u-modif); }
+dl.partes dd { margin: 0 0 0.3rem 7.5rem; }
+dl.partes:after { content: ""; display: table; clear: both; }
+.hab p { font-size: 0.95rem; }
+#texto .obs { font-size: 0.82rem; color: var(--cinza); font-style: italic; }
+.legenda-partes { font-size: 0.9rem; }
+.legenda-partes .tag { margin-right: 0.6rem; }
+
+/* ---------- Pares (cap. 7 e 10) ---------- */
+.par { border-top: 1px solid var(--linha); padding: 1rem 0 0.3rem; }
+#texto .grupo { margin: 0 0 0.6rem; }
+.par-cols { margin-bottom: 0.4rem; }
+.par-hab { font-size: 0.92rem; line-height: 1.55; margin-bottom: 0.6rem; }
+#texto .par-hab p { margin: 0 0 0.4rem; }
+.par-cod .comp, .par-cod .retomada { font-size: 0.75rem; color: var(--cinza); }
+.par-cod .retomada { display: block; }
+.par-co { border-left: 3px solid var(--linha); padding-left: 0.9rem; }
+#texto .nota { font-size: 0.92rem; line-height: 1.6; margin: 0 0 0.6rem; }
+@media (min-width: 42em) {
+  .par-cols {
+    display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-justify-content: space-between; justify-content: space-between;
+  }
+  .par-hab { width: 48%; }
+}
+
+/* ---------- Quadros ---------- */
+#texto table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+#texto th, #texto td { border: 0; border-bottom: 1px solid var(--linha); padding: 0.55rem 0.5rem 0.55rem 0; }
+#texto thead th {
+  background: none; border-bottom: 2px solid var(--tinta);
+  font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cinza);
+}
+#texto tbody th { font-weight: bold; }
+#texto td.equiv a { display: inline-block; margin: 0 0.4rem 0.2rem 0; font-size: 0.82rem; }
+#texto table.etapa th[scope="row"] { width: 9.5rem; }
+#texto table.etapa td.equiv { width: 6.5rem; }
+
+/* Fichas de registro */
+.ficha-campos { font-size: 0.85rem; color: var(--cinza); }
+.ficha-campos span { display: inline-block; min-width: 30%; margin-right: 2%; border-bottom: 1px solid var(--linha); padding-bottom: 0.3rem; }
+#texto table.registro { min-width: 34rem; table-layout: fixed; }
+#texto table.registro thead th:nth-child(1) { width: 8.5rem; }
+#texto table.registro thead th:nth-child(3), #texto table.registro thead th:nth-child(4), #texto table.registro thead th:nth-child(5) { width: 2.2rem; padding-right: 0; }
+#texto table.registro thead th:nth-child(6) { width: 26%; padding-left: 0.5rem; }
+#texto table.registro .tag { white-space: normal; }
+#texto table.registro th[scope="rowgroup"] { vertical-align: top; padding-right: 0.6rem; }
+#texto table.registro td { vertical-align: top; }
+#texto table.registro td.m { border-left: 1px solid var(--linha); }
+#texto table.registro td.o { border-left: 1px solid var(--linha); }
+#texto table.registro td.q { padding-right: 0.6rem; }
+#texto table.registro thead th:nth-child(n+3) { text-align: center; }
+.tabela-rolagem { overflow-x: auto; }
+
+/* ---------- Linha do tempo e passos ---------- */
+dl.linha-tempo { margin: 1rem 0 1.5rem; }
+dl.linha-tempo dt { font-weight: bold; font-size: 0.85rem; color: var(--cinza); }
+dl.linha-tempo dd { margin: 0 0 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--linha); }
+@media (min-width: 36em) {
+  dl.linha-tempo dt { float: left; clear: left; width: 6.5rem; padding-top: 0.15rem; }
+  dl.linha-tempo dd { margin-left: 7rem; }
+  dl.linha-tempo:after { content: ""; display: table; clear: both; }
+}
+ol.passos li { margin-bottom: 0.7rem; padding-left: 0.3rem; }
+
+/* ---------- Os três eixos (cap. 3) ---------- */
+ol.trio { list-style: none; padding: 0 !important; margin: 1.5rem 0; }
+ol.trio li {
+  background: var(--fundo-nota); border-top: 4px solid; padding: 0.9rem 1rem; margin-bottom: 0.6rem;
+  font-size: 0.92rem; line-height: 1.5;
+}
+ol.trio .trio-md { border-color: var(--md); }
+ol.trio .trio-cd { border-color: var(--cd); }
+ol.trio .trio-pc { border-color: var(--pc); }
+ol.trio strong, ol.trio em, ol.trio span { display: block; }
+#texto ol.trio .trio-n { color: var(--cinza); font-size: 1.3rem; }
+#texto ol.trio em { color: var(--cinza); margin-bottom: 0.4rem; }
+@media (min-width: 40em) {
+  ol.trio { display: -webkit-box; display: -webkit-flex; display: flex; }
+  ol.trio li { width: 32%; margin-right: 2%; }
+  ol.trio li:last-child { margin-right: 0; }
+}
+
+/* ---------- O código (cap. 4) ---------- */
+dl.codigo { margin: 1.2rem 0 1.5rem; border: 2px solid var(--tinta); }
+dl.codigo div { padding: 0.7rem 0.8rem; border-bottom: 1px solid var(--tinta); }
+dl.codigo div:last-child { border-bottom: 0; }
+dl.codigo dt { font-size: 1.7rem; font-weight: bold; line-height: 1.2; }
+dl.codigo dd { margin: 0.3rem 0 0; font-size: 0.78rem; line-height: 1.45; color: var(--cinza); }
+@media (min-width: 36em) {
+  dl.codigo { display: -webkit-box; display: -webkit-flex; display: flex; }
+  dl.codigo div { width: 25%; border-bottom: 0; border-right: 1px solid var(--tinta); }
+  dl.codigo div:last-child { border-right: 0; }
+}
+.exemplo-hab {
+  font-size: 1.05rem; line-height: 1.9;
+  border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); padding: 0.8rem 0;
+}
+
+/* ---------- Autor ---------- */
+.foto-autor { margin: 0 0 1rem; }
+.foto-autor img { width: 11rem; height: auto; border-radius: 0.3rem; margin: 0 !important; }
+@media (min-width: 36em) {
+  .foto-autor { float: left; margin: 0.3rem 1.5rem 1rem 0; }
+}
+#texto h2#uianes-luiz-rockenbach-biondo { margin-top: 0; }
+
+/* ---------- Referências ---------- */
+#texto p.ref { padding-left: 0; text-align: left; word-wrap: break-word; }
+
+/* ---------- Impressão ---------- */
+@media print {
+  .indice { display: none; }
+  .hab, .par, ol.trio li, tr { page-break-inside: avoid; }
+  #texto table.registro td { height: 2.2em; }
+  .ficha-tit { page-break-before: always; }
+  .tabela-rolagem { overflow: visible; }
+}

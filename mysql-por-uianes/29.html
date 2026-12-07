@@ -1,163 +1,84 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELECBRA</title>
-    <link rel="icon" type="image/png" href="../assets/icons/icon.png">
-    <link rel="stylesheet" href="../assets/styles/style.css">
-    <link rel="stylesheet" href="../assets/styles/pure-min.css">
-    <link rel="stylesheet" href="../assets/styles/sidemenu.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>29. LIKE e caracteres curinga | MySQL por Uianes | ELECBRA</title>
+<meta name="description" content="Uma introdução ao MySQL, uma das linguagens SQL mais conhecidas do mundo.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<link rel="stylesheet" href="livro.css">
+<!-- navegacao -->
+<link rel="prev" href="28.html">
+<link rel="next" href="30.html">
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
 </head>
 <body>
-    <div id="layout">
-        <div id="menu">
-            <a href="#menu" id="menuLink" class="menu-link">
-                <span></span>
-            </a>
-            <div class="pure-menu">
-                <a class="pure-menu-heading" href="index.html">Início</a>
-        
-                <ul class="pure-menu-list" style="text-align: center;">
-                    <div class="pure-menu-item menu-item-divided" style="padding: 10px; color: white;">Menu:</div>
-        
-                    <div id="zoom+" class="pure-menu-link">+</div>
-                    <div id="zoom-" class="pure-menu-link">-</div>
-                    <div class="pure-menu-link"><a href="" id="ant">&lt;</a></div>
-                    <div class="pure-menu-link"><a href="" id="prox">&gt;</a></div>
-                    <hr>
-                    <div class="pure-menu-link" id="imprimir">Imprimir</div>
-                    <div class="pure-menu-link" id="pdf">PDF</div>
-                    <div class="pure-menu-link" id="pptx">Gerar <br> Apresentação</div>
-                    <div class="pure-menu-link" id="darkmode">Alto<br>Contraste</div>
-                    <hr>
-                    <div class="pure-menu-link" id="ouvir">Ouvir o texto</div>
-                    <div class="pure-menu-link" id="pausar">Pausar</div>
-                    <div class="pure-menu-link" id="retomar">Retomar</div>
-                    <div class="pure-menu-link" id="velocidademais">Aumentar a <br> velocidade</div>
-                    <div class="pure-menu-link" id="velocidademenos">Diminuir a <br> velocidade</div>
-                    <div class="pure-menu-link" id="volumemais">Aumentar o <br> volume</div>
-                    <div class="pure-menu-link" id="volumemenos">Diminuir o <br> volume</div>
-                </ul>
-            </div>
-        </div>
-
-        <div id="main">
-            <progress value="58" max="100"></progress>
-            <div class="pure-g">
-                <div class="content">
-                    <article id="texto">
-                        <h2>29. LIKE e Wildcards</h2>
-                        <div id="autor">
-                            <small>Escrito por Uianes Luiz Rockenbach Biondo. <br> Última atualização em 04 out. 2023</small>
-                        </div>
-                        <p>O operador LIKE é utilizado em conjunto com a cláusula Wildcards. Ambas instruções são utilizadas junto com o WHERE.
-                        </p>
-                        <p>Quando utilizamos a seguinte sintaxe: WHERE cidade_aluno = "Santo Augusto", estamos definindo que somente os valores iguais a "Santo Augusto" serão retornados. E assim surge uma questão: E se você quiser somente as cidades que tenham a letra "s" no nome?
-                        </p>
-                        <p>Para fazer essa busca específica, podemos utilizar o operador LIKE e um Wildcard.
-                        </p>
-                        <p>Wildcards são representados por dois caracteres especiais: "%" e "_".
-                        </p>
-                        <ul>
-                            <li>O símbolo "%" representa 0, 1 ou muitos caracteres textuais ou numéricos.
-                            </li>
-                            <li>
-                                O símbolo "_" representa exatamente 1 caractere, podendo ser qualquer caractere textual ou numérico.
-                            </li>
-                        </ul>
-                        <p>Esses wildcards são usados em conjunto com o operador LIKE para criar padrões de busca mais abrangentes e flexíveis em consultas SQL.
-                        </p>
-                        <div class="code">
-                            <p>Sintaxe:</p>
-                            <code><span>SELECT</span> coluna1, coluna2, ...</code><br>
-                            <code><span>FROM</span> nomeTabela</code><br>
-                            <code><span>WHERE</span> coluna <em>LIKE</em> padrão;</code><br>
-                            <p>Para selecionar somente cidades com "s" no nome, por exemplo:</p>
-                            <p><b>Tabela Alunos</b></p>
-                            <table id="table" class="pure-table-bordered">
-                                <tbody>
-                                    <tr>
-                                        <td>id_aluno</td>
-                                        <td>nome_aluno</td>
-                                        <td>cidade_aluno</td>
-                                    </tr>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Uianes</td>
-                                        <td>Santo Augusto</td>
-                                    </tr>
-                                    <tr>
-                                        <td>2</td>
-                                        <td>Maria</td>
-                                        <td>Três Passos</td>
-                                    </tr>
-                                    <tr>
-                                        <td>3</td>
-                                        <td>José</td>
-                                        <td>Santo Augusto</td>
-                                    </tr>
-                                    <tr>
-                                        <td>4</td>
-                                        <td>Antônio</td>
-                                        <td>Santo Augusto</td>
-                                    </tr>
-                                    <tr>
-                                        <td>5</td>
-                                        <td>João</td>
-                                        <td>Tenente Portela</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                            <code><span>SELECT </span>cidade_aluno</code><br>
-                            <code><span>FROM</span> Alunos</code><br>
-                            <code><span>WHERE</span> cidade_aluno <em>LIKE</em> '%s%';</code><br>
-                        </div>
-                        <p>Tipos de padrões:</p>
-                        <ul>
-                            <li>WHERE cidade_aluno <em>LIKE 's%':</em> Vai mostrar qualquer valor que comece com "s".</li>
-                            <li>WHERE cidade_aluno <em>LIKE '%s':</em> Vai mostrar qualquer valor que termine com "s".</li>
-                            <li>WHERE cidade_aluno <em>LIKE '%s%':</em> Vai mostrar qualquer valor que tenha "s" em qualquer lugar.</li>
-                            <li>WHERE cidade_aluno <em>LIKE '_s%':</em> Vai mostrar qualquer valor que tenha a letra "s" como segunda letra da palavra ou frase.</li>
-                            <li>WHERE cidade_aluno <em>LIKE 's_%':</em> Vai mostrar qualquer valor que comece com "s" e que tenha pelo menos 2 caracteres de comprimento.</li>
-                            <li>WHERE cidade_aluno <em>LIKE 's__%':</em> Vai mostrar qualquer valor que comece com "s" e que tenha pelo menos 3 caracteres de comprimento.</li>
-                            <li>WHERE cidade_aluno <em>LIKE 's_n_o%':</em> Vai mostrar qualquer valor que comece com "s", tenha um caractere qualquer, seguido de "n", após um caractere qualquer e que termine com "o".</li>
-                            <li>WHERE cidade_aluno <em>LIKE 's%o':</em> Vai mostrar qualquer valor que comece com "s" e termine com "o".</li>
-                        </ul>
-                        <p>É possível combinar o operador LIKE com NOT.</p>
-                        <div class="code">
-                            <p>Para demonstrar todos os valores que NÃO tenham um "s":
-                            </p>
-                            <code><span>SELECT</span> cidade_aluno</code><br>
-                            <code><span>FROM</span> Alunos</code><br>
-                            <code><span>WHERE</span> cidade_aluno <em>NOT LIKE</em> '%s%';</code><br>
-                        </div>
-                    </article>
-                    <div vw class="enabled">
-                        <div vw-access-button class="active"></div>
-                        <div vw-plugin-wrapper>
-                          <div class="vw-plugin-top-wrapper"></div>
-                        </div>
-                      </div>
-                      <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-                      <script>
-                        new window.VLibras.Widget('https://vlibras.gov.br/app');
-                      </script>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <script src="../scripts/html2pdf.bundle.min.js"></script>
-    <script src="../scripts/pptxgen.bundle.js"></script>
-    <script src="../scripts/zoom+.js"></script>
-    <script src="../scripts/zoom-.js"></script>
-    <script src="../scripts/print.js"></script>
-    <script src="../scripts/pdf.js"></script>
-    <script src="../scripts/darkmode.js"></script>
-    <script src="../scripts/som.js"></script>
-    <script src="../scripts/pptx.js"></script>
-    <script src="../scripts/ui.js"></script>
-    <script src="../scripts/nav.js"></script>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">MySQL por Uianes</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+  <h1>29. LIKE e caracteres curinga</h1>
+  <div id="autor">
+    <small>Escrito por Uianes Luiz Rockenbach Biondo.<br>Revisado em 06 dez. 2026.</small>
+  </div>
+<p>O operador LIKE é utilizado junto com os caracteres curinga (em inglês, wildcards), dentro da cláusula WHERE.</p>
+<p>Quando escrevemos <code>WHERE cidade_aluno = 'Santo Augusto'</code>, somente os valores exatamente iguais a "Santo Augusto" são retornados. E assim surge uma questão: e se você quiser somente as cidades que tenham a letra "s" no nome? Para fazer essa busca, usamos o operador LIKE e um caractere curinga.</p>
+<p>Os caracteres curinga são dois:</p>
+<ul><li><code>%</code> representa nenhum, um ou vários caracteres;</li><li><code>_</code> representa exatamente um caractere, qualquer que seja.</li></ul>
+<p>Sintaxe:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> coluna1, coluna2, ...
+<span class="k">FROM</span> nomeTabela
+<span class="k">WHERE</span> coluna <span class="k">LIKE</span> padrão;</code></pre></div>
+<p>Para selecionar somente as cidades com "s" no nome, por exemplo:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> <span class="k">DISTINCT</span> cidade_aluno
+<span class="k">FROM</span> Alunos
+<span class="k">WHERE</span> cidade_aluno <span class="k">LIKE</span> <span class="s">'%s%'</span>;</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">cidade_aluno</th></tr></thead><tbody><tr><td>Santo Augusto</td></tr><tr><td>Três Passos</td></tr></tbody></table></div>
+<p>Tipos de padrões:</p>
+<ul><li><code>LIKE 's%'</code>: valores que começam com "s".</li><li><code>LIKE '%s'</code>: valores que terminam com "s".</li><li><code>LIKE '%s%'</code>: valores que têm "s" em qualquer posição.</li><li><code>LIKE '_s%'</code>: valores que têm "s" como segunda letra.</li><li><code>LIKE 's_%'</code>: valores que começam com "s" e têm pelo menos 2 caracteres.</li><li><code>LIKE 's__%'</code>: valores que começam com "s" e têm pelo menos 3 caracteres.</li><li><code>LIKE 's_n_o%'</code>: valores que começam com "s", seguidos de um caractere qualquer, de um "n", de mais um caractere qualquer e de um "o"; depois disso, pode vir qualquer coisa (como em "Santo Augusto").</li><li><code>LIKE 's%o'</code>: valores que começam com "s" e terminam com "o".</li></ul>
+<div class="code"><pre><code><span class="k">SELECT</span> <span class="k">DISTINCT</span> cidade_aluno
+<span class="k">FROM</span> Alunos
+<span class="k">WHERE</span> cidade_aluno <span class="k">LIKE</span> <span class="s">'s_n_o%'</span>;</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">cidade_aluno</th></tr></thead><tbody><tr><td>Santo Augusto</td></tr></tbody></table></div>
+<p><span class="alerta">Atenção</span> Com as configurações mais comuns, o LIKE não diferencia letras maiúsculas e minúsculas. Por isso, <code>'s%'</code> também encontra "Santo Augusto". Na configuração padrão do MySQL 8 e do MariaDB do XAMPP, ele também ignora a maioria dos acentos: <code>'%e%'</code> encontra "Três Passos". Isso depende da colação (collation) da tabela, que define as regras de comparação de textos.</p>
+<p>É possível combinar o operador LIKE com NOT. Para mostrar todos os valores que NÃO têm um "s":</p>
+<div class="code"><pre><code><span class="k">SELECT</span> <span class="k">DISTINCT</span> cidade_aluno
+<span class="k">FROM</span> Alunos
+<span class="k">WHERE</span> cidade_aluno <span class="k">NOT</span> <span class="k">LIKE</span> <span class="s">'%s%'</span>;</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">cidade_aluno</th></tr></thead><tbody><tr><td>Tenente Portela</td></tr></tbody></table></div>
+</article>
+</main>
+<!-- paginacao -->
+<nav class="paginacao" aria-label="Navegação entre capítulos">
+    <a class="anterior" href="28.html" rel="prev"><small>Anterior</small>28. COUNT, AVG e SUM</a>
+    <a class="proximo" href="30.html" rel="next"><small>Próximo</small>30. IN</a>
+</nav>
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
 </body>
 </html>

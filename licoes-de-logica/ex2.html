@@ -1,116 +1,92 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELECBRA</title>
-    <link rel="icon" type="image/png" href="../assets/icons/icon.png">
-    <link rel="stylesheet" href="../assets/styles/style.css">
-    <link rel="stylesheet" href="../assets/styles/pure-min.css">
-    <link rel="stylesheet" href="../assets/styles/sidemenu.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Questões: Negação de proposição simples. | Lições de Lógica Booleana | ELECBRA</title>
+<meta name="description" content="Lições de lógica matemática (Álgebra Booleana) aplicadas em Computação.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<!-- navegacao -->
+<link rel="prev" href="2.html">
+<link rel="next" href="index.html">
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
 </head>
 <body>
-    <div id="layout">
-        <div id="menu">
-            <a href="#menu" id="menuLink" class="menu-link">
-                <span></span>
-            </a>
-            <div class="pure-menu">
-                <a class="pure-menu-heading" href="index.html">Início</a>
-        
-                <ul class="pure-menu-list" style="text-align: center;">
-                    <div class="pure-menu-item menu-item-divided" style="padding: 10px; color: white;">Menu:</div>
-        
-                    <div id="zoom+" class="pure-menu-link">+</div>
-                    <div id="zoom-" class="pure-menu-link">-</div>
-                    <div class="pure-menu-link"><a href="" id="ant">&lt;</a></div>
-                    <div class="pure-menu-link"><a href="" id="prox">&gt;</a></div>
-                    <hr>
-                    <div class="pure-menu-link" id="imprimir">Imprimir</div>
-                    <div class="pure-menu-link" id="pdf">PDF</div>
-                    <div class="pure-menu-link" id="pptx">Gerar <br> Apresentação</div>
-                    <div class="pure-menu-link" id="darkmode">Alto<br>Contraste</div>
-                    <hr>
-                    <div class="pure-menu-link" id="ouvir">Ouvir o texto</div>
-                    <div class="pure-menu-link" id="pausar">Pausar</div>
-                    <div class="pure-menu-link" id="retomar">Retomar</div>
-                    <div class="pure-menu-link" id="velocidademais">Aumentar a <br> velocidade</div>
-                    <div class="pure-menu-link" id="velocidademenos">Diminuir a <br> velocidade</div>
-                    <div class="pure-menu-link" id="volumemais">Aumentar o <br> volume</div>
-                    <div class="pure-menu-link" id="volumemenos">Diminuir o <br> volume</div>
-                </ul>
-            </div>
-        </div>
-        <div id="main">
-            <div class="pure-g">
-                <div class="content">
-                    <article id="texto">
-                        <h2>2. Questões: Negação de proposição simples.</h2>
-                        <div id="autor">
-                            <small>Escrito por Uianes Luiz Rockenbach Biondo. <br> Última atualização em 26 mai. 2024</small>
-                        </div>
-                        <div class="code">
-                           <h3>1. Selecione a negação das proposições.</h3>
-                            <p>a. O céu está azul.</p>
-                            <div class="pure-button-group" style="text-align: center;" role="group" aria-label="Abaixo estão dois botões: O primeiro com o valor 'É uma proposição' e o segundo com o valor 'Não é uma proposição'. Ambos estão centralizados na tela e um ao lado do outro.">
-                                <button class="pure-button pure-button-primary" onclick="verifica('q1atrue')">O céu não está azul.</button>
-                                <button class="pure-button pure-button-secondary" onclick="verifica('q1afalse')">O céu está vermelho.</button>
-                            </div>
-                            <p id="feedback1a"></p>
-                            <p>b. 2 é um número par.</p>
-                            <div class="pure-button-group" style="text-align: center;" role="group" aria-label="Abaixo estão dois botões: O primeiro com o valor 'É uma proposição' e o segundo com o valor 'Não é uma proposição'. Ambos estão centralizados na tela e um ao lado do outro.">
-                                <button class="pure-button pure-button-primary" onclick="verifica('q1btrue')">2 não é um número par.</button>
-                                <button class="pure-button pure-button-secondary" onclick="verifica('q1bfalse')">2 é um número ímpar.</button>
-                            </div>
-                            <p id="feedback1b"></p>
-                            <p>c. 10 > 7</p>
-                            <div class="pure-button-group" style="text-align: center;" role="group" aria-label="Abaixo estão dois botões: O primeiro com o valor 'É uma proposição' e o segundo com o valor 'Não é uma proposição'. Ambos estão centralizados na tela e um ao lado do outro.">
-                                <button class="pure-button pure-button-primary" onclick="verifica('q1ctrue')">10 < 7</button>
-                                <button class="pure-button pure-button-secondary" onclick="verifica('q1cfalse')">10 ≤ 7</button>
-                            </div>
-                            <p id="feedback1c"></p>
-                            <p>d. 0 ∈ ℤ</p>
-                            <div class="pure-button-group" style="text-align: center;" role="group" aria-label="Abaixo estão dois botões: O primeiro com o valor 'É uma proposição' e o segundo com o valor 'Não é uma proposição'. Ambos estão centralizados na tela e um ao lado do outro.">
-                                <button class="pure-button pure-button-primary" onclick="verifica('q1dtrue')">0 ∉ ℤ</button>
-                                <button class="pure-button pure-button-secondary" onclick="verifica('q1dfalse')">0 ∈ ℕ</button>
-                            </div>
-                            <p id="feedback1d"></p>
-                            <p>e. 2 + 2 = 5</p>
-                            <div class="pure-button-group" style="text-align: center;" role="group" aria-label="Abaixo estão dois botões: O primeiro com o valor 'É uma proposição' e o segundo com o valor 'Não é uma proposição'. Ambos estão centralizados na tela e um ao lado do outro.">
-                                <button class="pure-button pure-button-primary" onclick="verifica('q1etrue')">2 + 2 = 4</button>
-                                <button class="pure-button pure-button-secondary" onclick="verifica('q1efalse')">2 + 2 ≠ 5</button>
-                            </div>
-                            <p id="feedback1e"></p>
-                        </div>
-                    </article>
-                    <hr>
-                    <a class="pure-button pure-button-primary" href="3.html">Próximo capítulo</a>    
-                <div vw class="enabled">
-                    <div vw-access-button class="active"></div>
-                    <div vw-plugin-wrapper>
-                        <div class="vw-plugin-top-wrapper"></div>
-                    </div>
-                </div>
-        <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-        <script>
-            new window.VLibras.Widget('https://vlibras.gov.br/app');
-        </script>
-    </div>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">Lições de Lógica Booleana</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+  <h1>2. Questões: Negação de proposição simples.</h1>
+  <div id="autor">
+  <small>Escrito por Uianes Luiz Rockenbach Biondo. <br> Última atualização em 26 mai. 2024</small>
+  </div>
+  <div class="code">
+  <h3>1. Selecione a negação das proposições.</h3>
+  <p>a. O céu está azul.</p>
+  <div aria-label="Opções de resposta" class="pure-button-group" role="group">
+  <button class="pure-button pure-button-primary" onclick="verifica('q1atrue')">O céu não está azul.</button>
+  <button class="pure-button pure-button-secondary" onclick="verifica('q1afalse')">O céu está vermelho.</button>
+  </div>
+  <p aria-live="polite" id="feedback1a" role="status"></p>
+  <p>b. 2 é um número par.</p>
+  <div aria-label="Opções de resposta" class="pure-button-group" role="group">
+  <button class="pure-button pure-button-primary" onclick="verifica('q1btrue')">2 não é um número par.</button>
+  <button class="pure-button pure-button-secondary" onclick="verifica('q1bfalse')">2 é um número ímpar.</button>
+  </div>
+  <p aria-live="polite" id="feedback1b" role="status"></p>
+  <p>c. 10 &gt; 7</p>
+  <div aria-label="Opções de resposta" class="pure-button-group" role="group">
+  <button class="pure-button pure-button-primary" onclick="verifica('q1ctrue')">10 &lt; 7</button>
+  <button class="pure-button pure-button-secondary" onclick="verifica('q1cfalse')">10 ≤ 7</button>
+  </div>
+  <p aria-live="polite" id="feedback1c" role="status"></p>
+  <p>d. 0 ∈ ℤ</p>
+  <div aria-label="Opções de resposta" class="pure-button-group" role="group">
+  <button class="pure-button pure-button-primary" onclick="verifica('q1dtrue')">0 ∉ ℤ</button>
+  <button class="pure-button pure-button-secondary" onclick="verifica('q1dfalse')">0 ∈ ℕ</button>
+  </div>
+  <p aria-live="polite" id="feedback1d" role="status"></p>
+  <p>e. 2 + 2 = 5</p>
+  <div aria-label="Opções de resposta" class="pure-button-group" role="group">
+  <button class="pure-button pure-button-primary" onclick="verifica('q1etrue')">2 + 2 = 4</button>
+  <button class="pure-button pure-button-secondary" onclick="verifica('q1efalse')">2 + 2 ≠ 5</button>
+  </div>
+  <p aria-live="polite" id="feedback1e" role="status"></p>
+  </div>
+</article>
+</main>
+<!-- paginacao -->
+<nav class="paginacao" aria-label="Navegação entre capítulos">
+    <a class="anterior" href="2.html" rel="prev"><small>Anterior</small>2. Negação de proposição simples</a>
+    <a class="proximo" href="index.html" rel="next"><small>Fim</small>Voltar ao sumário</a>
+</nav>
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
 </div>
-</div>
-</div>
-    <script src="scripts/ex2.js"></script>
-    <script src="../scripts/html2pdf.bundle.min.js"></script>
-    <script src="../scripts/pptxgen.bundle.js"></script>
-    <script src="../scripts/zoom+.js"></script>
-    <script src="../scripts/zoom-.js"></script>
-    <script src="../scripts/print.js"></script>
-    <script src="../scripts/pdf.js"></script>
-    <script src="../scripts/darkmode.js"></script>
-    <script src="../scripts/som.js"></script>
-    <script src="../scripts/pptx.js"></script>
-    <script src="../scripts/ui.js"></script>
-    <script src="../scripts/nav.js"></script>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
+<script src="scripts/ex2.js"></script>
 </body>
-
 </html>

@@ -1,105 +1,80 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELECBRA</title>
-    <link rel="icon" type="image/png" href="../assets/icons/icon.png">
-    <link rel="stylesheet" href="../assets/styles/style.css">
-    <link rel="stylesheet" href="../assets/styles/pure-min.css">
-    <link rel="stylesheet" href="../assets/styles/sidemenu.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>48. CREATE INDEX | MySQL por Uianes | ELECBRA</title>
+<meta name="description" content="Uma introdução ao MySQL, uma das linguagens SQL mais conhecidas do mundo.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<link rel="stylesheet" href="livro.css">
+<!-- navegacao -->
+<link rel="prev" href="47.html">
+<link rel="next" href="49.html">
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
 </head>
 <body>
-    <div id="layout">
-        <div id="menu">
-            <a href="#menu" id="menuLink" class="menu-link">
-                <span></span>
-            </a>
-            <div class="pure-menu">
-                <a class="pure-menu-heading" href="index.html">Início</a>
-        
-                <ul class="pure-menu-list" style="text-align: center;">
-                    <div class="pure-menu-item menu-item-divided" style="padding: 10px; color: white;">Menu:</div>
-        
-                    <div id="zoom+" class="pure-menu-link">+</div>
-                    <div id="zoom-" class="pure-menu-link">-</div>
-                    <div class="pure-menu-link"><a href="" id="ant">&lt;</a></div>
-                    <div class="pure-menu-link"><a href="" id="prox">&gt;</a></div>
-                    <hr>
-                    <div class="pure-menu-link" id="imprimir">Imprimir</div>
-                    <div class="pure-menu-link" id="pdf">PDF</div>
-                    <div class="pure-menu-link" id="pptx">Gerar <br> Apresentação</div>
-                    <div class="pure-menu-link" id="darkmode">Alto<br>Contraste</div>
-                    <hr>
-                    <div class="pure-menu-link" id="ouvir">Ouvir o texto</div>
-                    <div class="pure-menu-link" id="pausar">Pausar</div>
-                    <div class="pure-menu-link" id="retomar">Retomar</div>
-                    <div class="pure-menu-link" id="velocidademais">Aumentar a <br> velocidade</div>
-                    <div class="pure-menu-link" id="velocidademenos">Diminuir a <br> velocidade</div>
-                    <div class="pure-menu-link" id="volumemais">Aumentar o <br> volume</div>
-                    <div class="pure-menu-link" id="volumemenos">Diminuir o <br> volume</div>
-                </ul>
-            </div>
-        </div>
-
-        <div id="main">
-            <progress value="96" max="100"></progress>
-            <div class="pure-g">
-                <div class="content">
-                    <article id="texto">
-                        <h2>48. MySQL CREATE INDEX</h2>
-                        <div id="autor">
-                            <small>Escrito por Uianes Luiz Rockenbach Biondo. <br> Última atualização em 12 mai. 2024</small>
-                        </div>
-                        <p>CREATE INDEX é uma instrução SQL utilizada para criar um índice em uma tabela de um banco de dados. Um índice é uma estrutura de dados que melhora a velocidade de busca e recuperação de informações em uma tabela, funcionando de forma semelhante a um índice em um livro, onde você pode localizar rapidamente uma página específica com base nas palavras-chave.</p>
-                        <div class="code">
-                            <p>Sintaxe:</p>
-                            <code><em>CREATE INDEX</em> nomeIndex</code><br>
-                            <code><span>ON</span> nomeTabela(coluna1, coluna2, ...); </code><br>
-                        </div>
-                        <div class="code">
-                            <p>Exemplo:</p>
-                            <code><em>CREATE INDEX</em> produtoIndex</code><br>
-                            <code><span>ON</span> produto(produto_nome); </code><br>
-                        </div>
-                        <div class="code">
-                            <p>Para evitar que outro Index seja criado para uma mesma coluna, é possível usar a cláusula UNIQUE.</p>
-                            <p>Exemplo:</p>
-                            <code><em>CREATE <span>UNIQUE</span> INDEX</em> produtoIndex</code><br>
-                            <code><span>ON</span> produto(produto_nome); </code><br>
-                        </div>
-                        <div class="code">
-                            <p>Para apagar um Index, basta utilizar um DROP.</p>
-                            <p>Exemplo:</p>
-                            <code><span>ALTER TABLE</span> produto</code><br>
-                            <code><span>DROP INDEX</span> produtoIndex;</code><br>
-                        </div>
-                    </article>
-                    <div vw class="enabled">
-                        <div vw-access-button class="active"></div>
-                        <div vw-plugin-wrapper>
-                          <div class="vw-plugin-top-wrapper"></div>
-                        </div>
-                      </div>
-                      <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-                      <script>
-                        new window.VLibras.Widget('https://vlibras.gov.br/app');
-                      </script>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <script src="../scripts/html2pdf.bundle.min.js"></script>
-    <script src="../scripts/pptxgen.bundle.js"></script>
-    <script src="../scripts/zoom+.js"></script>
-    <script src="../scripts/zoom-.js"></script>
-    <script src="../scripts/print.js"></script>
-    <script src="../scripts/pdf.js"></script>
-    <script src="../scripts/darkmode.js"></script>
-    <script src="../scripts/som.js"></script>
-    <script src="../scripts/pptx.js"></script>
-    <script src="../scripts/ui.js"></script>
-    <script src="../scripts/nav.js"></script>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">MySQL por Uianes</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+  <h1>48. CREATE INDEX</h1>
+  <div id="autor">
+    <small>Escrito por Uianes Luiz Rockenbach Biondo.<br>Revisado em 06 dez. 2026.</small>
+  </div>
+<p>CREATE INDEX é uma instrução utilizada para criar um índice em uma tabela. Um índice é uma estrutura que torna mais rápida a busca de informações na tabela, funcionando de forma semelhante ao índice remissivo de um livro, em que você localiza rapidamente a página de um assunto. As chaves primárias e as colunas UNIQUE já ganham um índice automaticamente.</p>
+<p>Sintaxe:</p>
+<div class="code"><pre><code><span class="k">CREATE</span> <span class="k">INDEX</span> nomeIndice
+<span class="k">ON</span> nomeTabela(coluna1, coluna2, ...);</code></pre></div>
+<p>Exemplo:</p>
+<div class="code"><pre><code><span class="k">CREATE</span> <span class="k">INDEX</span> produtoIndice
+<span class="k">ON</span> produto(produto_nome);</code></pre></div>
+<p>Cada índice precisa ter um nome diferente na mesma tabela. Se o comando acima fosse executado novamente, apareceria um erro:</p>
+<div class="code"><pre><code><span class="k">CREATE</span> <span class="k">INDEX</span> produtoIndice
+<span class="k">ON</span> produto(produto_nome);</code></pre></div>
+<p class="saida-erro" role="note"><span class="rot-saida">Mensagem do MySQL</span> <code>ERROR 1061: Duplicate key name 'produtoIndice'</code></p>
+<p>Para apagar um índice, basta utilizar um DROP:</p>
+<div class="code"><pre><code><span class="k">ALTER</span> <span class="k">TABLE</span> produto
+<span class="k">DROP</span> <span class="k">INDEX</span> produtoIndice;</code></pre></div>
+<p>Também é possível criar um índice único, com a palavra UNIQUE. Além de acelerar as buscas, ele impede que a coluna receba valores repetidos:</p>
+<div class="code"><pre><code><span class="k">CREATE</span> <span class="k">UNIQUE</span> <span class="k">INDEX</span> produtoIndiceUnico
+<span class="k">ON</span> produto(produto_nome);</code></pre></div>
+<p>Agora, tentar cadastrar um produto com um nome que já existe gera um erro:</p>
+<div class="code"><pre><code><span class="k">INSERT</span> <span class="k">INTO</span> produto (produto_nome) <span class="k">VALUES</span> (<span class="s">'Caneta'</span>);</code></pre></div>
+<p class="saida-erro" role="note"><span class="rot-saida">Mensagem do MySQL</span> <code>ERROR 1062: Duplicate entry 'Caneta' for key 'produto.produtoIndiceUnico'</code></p>
+<p><span class="alerta">Atenção</span> Os índices aceleram as consultas, mas deixam as gravações (INSERT, UPDATE e DELETE) um pouco mais lentas, pois o índice também precisa ser atualizado. Crie índices para as colunas mais usadas em buscas (WHERE) e junções (JOIN).</p>
+</article>
+</main>
+<!-- paginacao -->
+<nav class="paginacao" aria-label="Navegação entre capítulos">
+    <a class="anterior" href="47.html" rel="prev"><small>Anterior</small>47. Comentários</a>
+    <a class="proximo" href="49.html" rel="next"><small>Próximo</small>49. VIEWS</a>
+</nav>
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
 </body>
 </html>

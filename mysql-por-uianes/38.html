@@ -1,184 +1,76 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELECBRA</title>
-    <link rel="icon" type="image/png" href="../assets/icons/icon.png">
-    <link rel="stylesheet" href="../assets/styles/style.css">
-    <link rel="stylesheet" href="../assets/styles/pure-min.css">
-    <link rel="stylesheet" href="../assets/styles/sidemenu.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>38. SELF JOIN | MySQL por Uianes | ELECBRA</title>
+<meta name="description" content="Uma introdução ao MySQL, uma das linguagens SQL mais conhecidas do mundo.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<link rel="stylesheet" href="livro.css">
+<!-- navegacao -->
+<link rel="prev" href="37.html">
+<link rel="next" href="39.html">
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
 </head>
 <body>
-    <div id="layout">
-        <div id="menu">
-            <a href="#menu" id="menuLink" class="menu-link">
-                <span></span>
-            </a>
-            <div class="pure-menu">
-                <a class="pure-menu-heading" href="index.html">Início</a>
-        
-                <ul class="pure-menu-list" style="text-align: center;">
-                    <div class="pure-menu-item menu-item-divided" style="padding: 10px; color: white;">Menu:</div>
-        
-                    <div id="zoom+" class="pure-menu-link">+</div>
-                    <div id="zoom-" class="pure-menu-link">-</div>
-                    <div class="pure-menu-link"><a href="" id="ant">&lt;</a></div>
-                    <div class="pure-menu-link"><a href="" id="prox">&gt;</a></div>
-                    <hr>
-                    <div class="pure-menu-link" id="imprimir">Imprimir</div>
-                    <div class="pure-menu-link" id="pdf">PDF</div>
-                    <div class="pure-menu-link" id="pptx">Gerar <br> Apresentação</div>
-                    <div class="pure-menu-link" id="darkmode">Alto<br>Contraste</div>
-                    <hr>
-                    <div class="pure-menu-link" id="ouvir">Ouvir o texto</div>
-                    <div class="pure-menu-link" id="pausar">Pausar</div>
-                    <div class="pure-menu-link" id="retomar">Retomar</div>
-                    <div class="pure-menu-link" id="velocidademais">Aumentar a <br> velocidade</div>
-                    <div class="pure-menu-link" id="velocidademenos">Diminuir a <br> velocidade</div>
-                    <div class="pure-menu-link" id="volumemais">Aumentar o <br> volume</div>
-                    <div class="pure-menu-link" id="volumemenos">Diminuir o <br> volume</div>
-                </ul>
-            </div>
-        </div>
-
-        <div id="main">
-            <progress value="76" max="100"></progress>
-            <div class="pure-g">
-                <div class="content">
-                    <article id="texto">
-                        <h2>38. SELF JOIN</h2>
-                        <div id="autor">
-                            <small>Escrito por Uianes Luiz Rockenbach Biondo. <br> Última atualização em 04 out. 2023</small>
-                        </div>
-                        <div class="code">
-                            <p>SELF JOIN une os elementos de uma tabela com outros elementos da própria tabela.</p>
-                            <p>Sintaxe:</p>
-                            <code><span>SELECT</span> coluna1 <span>AS</span> nome1, coluna2 <span>AS</span> nome2</code><br>
-                            <code><span>FROM</span> nomeTabela <span>AS</span> nomeTabela1, nomeTabela <span>AS</span> nomeTabela2</code><br>
-                            <code><em>WHERE</em> condição;</code><br>
-                        </div>
-                        <div class="code">
-                            <p>Exemplo de uma lista que relaciona possíveis duplas de clientes sem repetir os nomes:</p>
-                            <code><span>SELECT</span> a.cliente_nome <span>AS</span> Nomes1, b.cliente_nome <span>AS</span> Nomes2</code><br>
-                            <code><span>FROM</span> cliente <span>AS</span> a, cliente <span>AS</span> b</code><br>
-                            <code><em>WHERE</em> a.cliente_nome <> b.cliente_nome;</code><br>
-                            <p>Resultado:</p>
-                            <table id="table" class="pure-table-bordered">
-                                <tbody>
-                                    <tr>
-                                        <td>Nomes1</td>
-                                        <td>Nomes2</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Ana</td>
-                                        <td>Uianes</td>
-                                    </tr>
-                                    <tr>
-                                        <td>José</td>
-                                        <td>Uianes</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Bruno</td>
-                                        <td>Uianes</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Saulo</td>
-                                        <td>Uianes</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Uianes</td>
-                                        <td>Ana</td>
-                                    </tr>
-                                    <tr>
-                                        <td>José</td>
-                                        <td>Ana</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Bruno</td>
-                                        <td>Ana</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Saulo</td>
-                                        <td>Ana</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Uianes</td>
-                                        <td>José</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Ana</td>
-                                        <td>José</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Bruno</td>
-                                        <td>José</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Saulo</td>
-                                        <td>José</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Uianes</td>
-                                        <td>Bruno</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Ana</td>
-                                        <td>Bruno</td>
-                                    </tr>
-                                    <tr>
-                                        <td>José</td>
-                                        <td>Bruno</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Saulo</td>
-                                        <td>Bruno</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Uianes</td>
-                                        <td>Saulo</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Ana</td>
-                                        <td>Saulo</td>
-                                    </tr>
-                                    <tr>
-                                        <td>José</td>
-                                        <td>Saulo</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Bruno</td>
-                                        <td>Saulo</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </article>
-                    <div vw class="enabled">
-                        <div vw-access-button class="active"></div>
-                        <div vw-plugin-wrapper>
-                          <div class="vw-plugin-top-wrapper"></div>
-                        </div>
-                      </div>
-                      <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-                      <script>
-                        new window.VLibras.Widget('https://vlibras.gov.br/app');
-                      </script>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <script src="../scripts/html2pdf.bundle.min.js"></script>
-    <script src="../scripts/pptxgen.bundle.js"></script>
-    <script src="../scripts/zoom+.js"></script>
-    <script src="../scripts/zoom-.js"></script>
-    <script src="../scripts/print.js"></script>
-    <script src="../scripts/pdf.js"></script>
-    <script src="../scripts/darkmode.js"></script>
-    <script src="../scripts/som.js"></script>
-    <script src="../scripts/pptx.js"></script>
-    <script src="../scripts/ui.js"></script>
-    <script src="../scripts/nav.js"></script>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">MySQL por Uianes</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+  <h1>38. SELF JOIN</h1>
+  <div id="autor">
+    <small>Escrito por Uianes Luiz Rockenbach Biondo.<br>Revisado em 06 dez. 2026.</small>
+  </div>
+<p>O SELF JOIN une uma tabela com ela mesma. Não existe um comando chamado SELF JOIN: usamos um JOIN comum (ou uma vírgula no FROM), dando dois apelidos diferentes para a mesma tabela. Sintaxe:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> a.coluna1 <span class="k">AS</span> nome1, b.coluna1 <span class="k">AS</span> nome2
+<span class="k">FROM</span> nomeTabela <span class="k">AS</span> a, nomeTabela <span class="k">AS</span> b
+<span class="k">WHERE</span> condição;</code></pre></div>
+<p>Exemplo de uma lista com as possíveis duplas de clientes, sem formar dupla de uma pessoa com ela mesma:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> a.cliente_nome <span class="k">AS</span> Nome1, b.cliente_nome <span class="k">AS</span> Nome2
+<span class="k">FROM</span> cliente <span class="k">AS</span> a, cliente <span class="k">AS</span> b
+<span class="k">WHERE</span> a.cliente_id &lt;&gt; b.cliente_id
+<span class="k">ORDER</span> <span class="k">BY</span> a.cliente_id, b.cliente_id;</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">Nome1</th><th scope="col">Nome2</th></tr></thead><tbody><tr><td>Uianes</td><td>Ana</td></tr><tr><td>Uianes</td><td>José</td></tr><tr><td>Uianes</td><td>Bruno</td></tr><tr><td>Uianes</td><td>Saulo</td></tr><tr><td>Ana</td><td>Uianes</td></tr><tr><td>Ana</td><td>José</td></tr><tr><td>Ana</td><td>Bruno</td></tr><tr><td>Ana</td><td>Saulo</td></tr><tr><td>José</td><td>Uianes</td></tr><tr><td>José</td><td>Ana</td></tr><tr><td>José</td><td>Bruno</td></tr><tr><td>José</td><td>Saulo</td></tr><tr><td>Bruno</td><td>Uianes</td></tr><tr><td>Bruno</td><td>Ana</td></tr><tr><td>Bruno</td><td>José</td></tr><tr><td>Bruno</td><td>Saulo</td></tr><tr><td>Saulo</td><td>Uianes</td></tr><tr><td>Saulo</td><td>Ana</td></tr><tr><td>Saulo</td><td>José</td></tr><tr><td>Saulo</td><td>Bruno</td></tr></tbody></table></div>
+<p>Repare que o resultado tem 20 registros, porque cada dupla aparece duas vezes: "Uianes e Ana" e "Ana e Uianes". Para que cada dupla apareça uma única vez, basta trocar o <code>&lt;&gt;</code> por <code>&lt;</code>. Assim, só entram as combinações em que o primeiro ID é menor que o segundo:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> a.cliente_nome <span class="k">AS</span> Nome1, b.cliente_nome <span class="k">AS</span> Nome2
+<span class="k">FROM</span> cliente <span class="k">AS</span> a, cliente <span class="k">AS</span> b
+<span class="k">WHERE</span> a.cliente_id &lt; b.cliente_id
+<span class="k">ORDER</span> <span class="k">BY</span> a.cliente_id, b.cliente_id;</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">Nome1</th><th scope="col">Nome2</th></tr></thead><tbody><tr><td>Uianes</td><td>Ana</td></tr><tr><td>Uianes</td><td>José</td></tr><tr><td>Uianes</td><td>Bruno</td></tr><tr><td>Uianes</td><td>Saulo</td></tr><tr><td>Ana</td><td>José</td></tr><tr><td>Ana</td><td>Bruno</td></tr><tr><td>Ana</td><td>Saulo</td></tr><tr><td>José</td><td>Bruno</td></tr><tr><td>José</td><td>Saulo</td></tr><tr><td>Bruno</td><td>Saulo</td></tr></tbody></table></div>
+<p>Agora são 10 duplas, sem repetição.</p>
+</article>
+</main>
+<!-- paginacao -->
+<nav class="paginacao" aria-label="Navegação entre capítulos">
+    <a class="anterior" href="37.html" rel="prev"><small>Anterior</small>37. CROSS JOIN</a>
+    <a class="proximo" href="39.html" rel="next"><small>Próximo</small>39. UNION</a>
+</nav>
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
 </body>
 </html>

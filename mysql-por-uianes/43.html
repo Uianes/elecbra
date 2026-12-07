@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>43. ANY e ALL | MySQL por Uianes | ELECBRA</title>
+<meta name="description" content="Uma introdução ao MySQL, uma das linguagens SQL mais conhecidas do mundo.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<link rel="stylesheet" href="livro.css">
+<!-- navegacao -->
+<link rel="prev" href="42.html">
+<link rel="next" href="44.html">
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
+</head>
+<body>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">MySQL por Uianes</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+  <h1>43. ANY e ALL</h1>
+  <div id="autor">
+    <small>Escrito por Uianes Luiz Rockenbach Biondo.<br>Revisado em 06 dez. 2026.</small>
+  </div>
+<p>Os operadores ANY e ALL comparam um valor com a lista de valores retornada por uma subconsulta. Eles são usados junto com um operador de comparação (=, &lt;&gt;, &gt;, &gt;=, &lt;, &lt;=). A subconsulta deve retornar uma única coluna.</p>
+<ul><li><strong>ANY</strong> (ou SOME): a condição é verdadeira se a comparação for verdadeira para <strong>pelo menos um</strong> valor da lista.</li><li><strong>ALL:</strong> a condição é verdadeira se a comparação for verdadeira para <strong>todos</strong> os valores da lista.</li></ul>
+<p>Sintaxe:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> coluna1, coluna2, ...
+<span class="k">FROM</span> nomeTabela
+<span class="k">WHERE</span> coluna operador <span class="k">ANY</span>
+  (<span class="k">SELECT</span> coluna <span class="k">FROM</span> nomeTabela <span class="k">WHERE</span> condição);</code></pre></div>
+<p>Exemplo, com as tabelas "produto" e "pedido":</p>
+<div class="tabela-sql"><table><caption>Tabela produto</caption><thead><tr><th scope="col">produto_id</th><th scope="col">produto_nome</th></tr></thead><tbody><tr><td>1</td><td>Caneta</td></tr><tr><td>2</td><td>Lápis</td></tr><tr><td>3</td><td>Apontador</td></tr><tr><td>4</td><td>Borracha</td></tr><tr><td>5</td><td>Caderno</td></tr></tbody></table></div>
+<div class="tabela-sql"><table><caption>Tabela pedido</caption><thead><tr><th scope="col">pedido_id</th><th scope="col">cliente_id</th><th scope="col">responsavel_id</th><th scope="col">pedido_data</th><th scope="col">transportadora_id</th><th scope="col">produto_id</th><th scope="col">pedido_quantidade</th></tr></thead><tbody><tr><td>1</td><td>4</td><td>5</td><td>2023-07-26</td><td>1</td><td>1</td><td>1</td></tr><tr><td>2</td><td>3</td><td>1</td><td>2023-07-26</td><td>2</td><td>2</td><td>10</td></tr><tr><td>3</td><td>5</td><td>2</td><td>2023-07-26</td><td>3</td><td>3</td><td>5</td></tr><tr><td>4</td><td>1</td><td>4</td><td>2023-07-26</td><td>1</td><td>2</td><td>2</td></tr></tbody></table></div>
+<h2>ANY</h2>
+<p>Para mostrar os nomes dos produtos que aparecem em algum pedido com quantidade maior que 3:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> produto_nome
+<span class="k">FROM</span> produto
+<span class="k">WHERE</span> produto_id = <span class="k">ANY</span>
+  (<span class="k">SELECT</span> produto_id
+   <span class="k">FROM</span> pedido
+   <span class="k">WHERE</span> pedido_quantidade &gt; 3);</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">produto_nome</th></tr></thead><tbody><tr><td>Lápis</td></tr><tr><td>Apontador</td></tr></tbody></table></div>
+<p>A subconsulta retorna os produtos 2 (10 unidades) e 3 (5 unidades). Por isso, aparecem o Lápis e o Apontador. O <code>= ANY</code> tem o mesmo efeito do IN (capítulo 30).</p>
+<h2>ALL</h2>
+<p>Para mostrar os produtos que não aparecem em nenhum pedido, comparamos o produto_id com todos os produtos dos pedidos: ele precisa ser diferente de todos.</p>
+<div class="code"><pre><code><span class="k">SELECT</span> produto_nome
+<span class="k">FROM</span> produto
+<span class="k">WHERE</span> produto_id &lt;&gt; <span class="k">ALL</span>
+  (<span class="k">SELECT</span> produto_id <span class="k">FROM</span> pedido);</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">produto_nome</th></tr></thead><tbody><tr><td>Borracha</td></tr><tr><td>Caderno</td></tr></tbody></table></div>
+<p><span class="alerta">Atenção</span> A palavra ALL também aparece em <code>SELECT ALL coluna FROM tabela</code>, mas com outro sentido: ali ela significa "todos os registros, inclusive os repetidos", que já é o comportamento padrão do SELECT. É o contrário do SELECT DISTINCT (capítulo 20). Não confunda com o operador ALL de comparação.</p>
+</article>
+</main>
+<!-- paginacao -->
+<nav class="paginacao" aria-label="Navegação entre capítulos">
+    <a class="anterior" href="42.html" rel="prev"><small>Anterior</small>42. EXISTS</a>
+    <a class="proximo" href="44.html" rel="next"><small>Próximo</small>44. INSERT SELECT</a>
+</nav>
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
+</body>
+</html>

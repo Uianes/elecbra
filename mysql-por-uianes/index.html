@@ -1,132 +1,107 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Elecbra é um portal para aprender Ciência da Computação, aberto, livre e gratuito. Criado pelo professor Uianes Luiz Rockenbach Biondo. O objetivo é criar um ambiente com acessibilidade e disponível para todo tipo de tecnologia da forma mais leve.">
-    <title>ELECBRA</title>
-    <link rel="icon" type="image/png" href="../assets/images/img.svg">
-    <link rel="stylesheet" href="../assets/styles/pure-min.css">
-    <link rel="stylesheet" href="../assets/styles/base-min.css">
-    <link rel="stylesheet" href="../assets/styles/grids-min.css">
-    <link rel="stylesheet" href="../assets/styles/grids-responsive-min.css">
-    <link rel="stylesheet" href="../assets/styles/sidebartemplate.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MySQL por Uianes | ELECBRA</title>
+<meta name="description" content="Uma introdução ao MySQL, uma das linguagens SQL mais conhecidas do mundo.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<link rel="stylesheet" href="livro.css">
+<script src="../assets/elecbra.js"></script>
 </head>
-
 <body>
-    <div id="layout" class="pure-g">
-        <a class="pure-button" href="../index.html" style="margin: 5px;"> &lt; Voltar</a>
-        <div class="pure-u-1" style="padding-left: 30px;">
-            <h1 style="text-align: center;">MySQL por Uianes</h1>
-            <p>
-                Material didático gratuito. <br>
-                <br>
-                Ficha catalográfica: <br>
-                Uianes. <b>MYSQL por Uianes</b>. Livro eletrônico. 1ª edição, 2023. ISBN 978-65-00-82430-8
-                <br>
-                Índices para catálogo sistemático: <br>
-                1. Programação de computadores 005.1
-                <br>
-                Bibliotecária: Tábata Alves da Silva - CRB-8/9253
-            </p>
-            <h2>Sumário</h2>
-            <a href="1.html">Capítulo 1 - O que é SQL?</a>
-            <br>
-            <a href="2.html">Capítulo 2 - Instalação das ferramentas necessárias</a>
-            <br>
-            <a href="3.html">Capítulo 3 - Iniciando o servidor de Banco de Dados</a>
-            <br>
-            <a href="4.html">Capítulo 4 - Criando a primeira base de dados</a>
-            <br>
-            <a href="5.html">Capítulo 5 - Criando a primeira tabela</a>
-            <br>
-            <a href="6.html">Capítulo 6 - Tipos de dados</a>
-            <br>
-            <a href="7.html">Capítulo 7 - Chaves Primária e Estrangeira</a>
-            <br>
-            <a href="8.html">Capítulo 8 - Auto incremento</a>
-            <br>
-            <a href="9.html">Capítulo 9 - Declaração de Nulos</a>
-            <br>
-            <a href="10.html">Capítulo 10 - Valores únicos</a>
-            <br>
-            <a href="11.html">Capítulo 11 - Apagar uma tabela criada</a>
-            <br>
-            <a href="12.html">Capítulo 12 - Inserir valores em uma tabela</a>
-            <br>
-            <a href="13.html">Capítulo 13 - Apagar todos os valores inseridos em uma tabela</a>
-            <br>
-            <a href="14.html">Capítulo 14 - Alterar a estrutura de uma tabela já criada</a>
-            <br>
-            <a href="15.html">Capítulo 15 - Restrições (CONSTRAINT)</a>
-            <br>
-            <a href="16.html">Capítulo 16 - Verificações (CHECK)</a>
-            <br>
-            <a href="17.html">Capítulo 17 - Valor Padrão (DEFAULT)</a>
-            <br>
-            <a href="18.html">Capítulo 18 - Atualizar valores gravados (UPDATE)</a>
-            <br>
-            <a href="19.html">Capítulo 19 - Deletar um valor registrado (DELETE)</a>
-            <br>
-            <a href="20.html">Capítulo 20 - Consultar valores de uma tabela (SELECT)</a>
-            <br>
-            <a href="21.html">Capítulo 21 - Operadores em SQL (MySQL Operators)</a>
-            <br>
-            <a href="22.html">Capítulo 22 - WHERE</a>
-            <br>
-            <a href="23.html">Capítulo 23 - AND, OR e NOT</a>
-            <br>
-            <a href="24.html">Capítulo 24 - ORDER BY</a>
-            <br>
-            <a href="25.html">Capítulo 25 - NULL VALUES</a>
-            <br>
-            <a href="26.html">Capítulo 26 - LIMIT</a>
-            <br>
-            <a href="27.html">Capítulo 27 - MIN e MAX</a>
-            <br>
-            <a href="28.html">Capítulo 28 - COUNT, AVG e SUM</a>
-            <br>
-            <a href="29.html">Capítulo 29 - LIKE e Wildcards</a>
-            <br>
-            <a href="30.html">Capítulo 30 - IN</a>
-            <br>
-            <a href="31.html">Capítulo 31 - BETWEEN</a>
-            <br>
-            <a href="32.html">Capítulo 32 - ALIASES</a>
-            <br>
-            <a href="34.html">Capítulo 34 - INNER JOIN</a>
-            <br>
-            <a href="36.html">Capítulo 36 - RIGHT JOIN</a>
-            <br>
-            <a href="37.html">Capítulo 37 - CROSS JOIN</a>
-            <br>
-            <a href="38.html">Capítulo 38 - SELF JOIN</a>
-            <br>
-            <a href="39.html">Capítulo 39 - UNION</a>
-            <br>
-            <a href="40.html">Capítulo 40 - GROUP BY</a>
-            <br>
-            <a href="41.html">Capítulo 41 - HAVING</a>
-            <br>
-            <a href="42.html">Capítulo 42 - EXISTS</a>
-            <br>
-            <a href="44.html">Capítulo 44 - INSERT SELECT</a>
-            <br>
-            <a href="47.html">Capítulo 47 - COMMENTS</a>
-            <br>
-            <a href="48.html">Capítulo 48 - MySQL CREATE INDEX</a>
-            <br>
-            <a href="49.html">Capítulo 49 - VIEWS</a>
-            <br>
-            <a href="50.html">Capítulo 50 - MySQL Functions</a>
-            <br>
-            <br>
-            <img alt="Código ISBN do livro. O mesmo código está disponível de forma textual no início desta página" class="pure-img-responsive"
-                    src="../assets/images/isbn-mysql.png" style="display: block; margin: auto;">
-        </div>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+  </div>
+</header>
+<main id="conteudo">
+<div class="livro-cabeca">
+  <img class="capa" src="../assets/images/capa-mysql.jpg" alt="" width="168" height="237">
+  <div class="livro-info">
+    <h1>MySQL por Uianes</h1>
+    <p>Material didático gratuito. Uma introdução ao MySQL, uma das linguagens SQL mais conhecidas do mundo.</p>
+    <div class="ficha">
+      <strong>Ficha catalográfica</strong><br>
+      Uianes. <b>MYSQL por Uianes</b>. Livro eletrônico. 1ª edição, 2023. ISBN 978-65-00-82430-8<br>
+      Índices para catálogo sistemático: 1. Programação de computadores 005.1<br>
+      Bibliotecária: Tábata Alves da Silva – CRB-8/9253
+    <a class="isbn-link" href="../assets/images/isbn-mysql.png"><img class="isbn" src="../assets/images/isbn-mysql.png" alt="Ficha catalográfica oficial (CIP) com o ISBN. Os dados principais estão escritos acima. Abre a imagem em tamanho maior."><span class="isbn-dica">Toque ou clique para ampliar</span></a>
     </div>
+  </div>
+</div>
+<section class="sumario-bloco" aria-labelledby="titulo-sobre">
+<h2 id="titulo-sobre">Sobre esta versão</h2>
+<p>Versão revisada em dezembro de 2026. Os 50 capítulos foram completados e corrigidos, e todos os exemplos de código foram executados no MySQL 8.0 e no MariaDB 10.11 (o SGBD que acompanha o XAMPP). As tabelas de resultado mostradas no livro são as que o MySQL devolveu.</p>
+<p>O amor é livre, e este material também. Você pode ler, editar, distribuir e excluir partes, mas não deixe de referenciar o autor. Escrito por Uianes Luiz Rockenbach Biondo, em 2023. Baseado no tutorial de MySQL da <a href="https://www.w3schools.com/mysql/">W3Schools</a>.</p>
+</section>
+<section class="sumario-bloco" aria-labelledby="titulo-sumario">
+<h2 id="titulo-sumario">Sumário</h2>
+<!-- sumario -->
+<ol class="sumario">
+  <li><a href="1.html"><span class="n">1</span>O que é SQL?</a></li>
+  <li><a href="2.html"><span class="n">2</span>Instalação das ferramentas necessárias</a></li>
+  <li><a href="3.html"><span class="n">3</span>Iniciando o servidor de Banco de Dados</a></li>
+  <li><a href="4.html"><span class="n">4</span>Criando a primeira base de dados</a></li>
+  <li><a href="5.html"><span class="n">5</span>Criando a primeira tabela</a></li>
+  <li><a href="6.html"><span class="n">6</span>Tipos de dados</a></li>
+  <li><a href="7.html"><span class="n">7</span>Chaves Primária e Estrangeira</a></li>
+  <li><a href="8.html"><span class="n">8</span>Auto incremento</a></li>
+  <li><a href="9.html"><span class="n">9</span>Declaração de Nulos</a></li>
+  <li><a href="10.html"><span class="n">10</span>Valores únicos</a></li>
+  <li><a href="11.html"><span class="n">11</span>Apagar uma tabela criada</a></li>
+  <li><a href="12.html"><span class="n">12</span>Inserir valores em uma tabela</a></li>
+  <li><a href="13.html"><span class="n">13</span>Apagar todos os valores inseridos em uma tabela</a></li>
+  <li><a href="14.html"><span class="n">14</span>Alterar a estrutura de uma tabela já criada</a></li>
+  <li><a href="15.html"><span class="n">15</span>Restrições (CONSTRAINT)</a></li>
+  <li><a href="16.html"><span class="n">16</span>Verificações (CHECK)</a></li>
+  <li><a href="17.html"><span class="n">17</span>Valor Padrão (DEFAULT)</a></li>
+  <li><a href="18.html"><span class="n">18</span>Atualizar valores gravados (UPDATE)</a></li>
+  <li><a href="19.html"><span class="n">19</span>Deletar um valor registrado (DELETE)</a></li>
+  <li><a href="20.html"><span class="n">20</span>Consultar valores de uma tabela (SELECT)</a></li>
+  <li><a href="21.html"><span class="n">21</span>Operadores em SQL</a></li>
+  <li><a href="22.html"><span class="n">22</span>WHERE</a></li>
+  <li><a href="23.html"><span class="n">23</span>AND, OR e NOT</a></li>
+  <li><a href="24.html"><span class="n">24</span>ORDER BY</a></li>
+  <li><a href="25.html"><span class="n">25</span>Valores nulos (NULL)</a></li>
+  <li><a href="26.html"><span class="n">26</span>LIMIT</a></li>
+  <li><a href="27.html"><span class="n">27</span>MIN e MAX</a></li>
+  <li><a href="28.html"><span class="n">28</span>COUNT, AVG e SUM</a></li>
+  <li><a href="29.html"><span class="n">29</span>LIKE e caracteres curinga</a></li>
+  <li><a href="30.html"><span class="n">30</span>IN</a></li>
+  <li><a href="31.html"><span class="n">31</span>BETWEEN</a></li>
+  <li><a href="32.html"><span class="n">32</span>Apelidos (aliases)</a></li>
+  <li><a href="33.html"><span class="n">33</span>JOINS</a></li>
+  <li><a href="34.html"><span class="n">34</span>INNER JOIN</a></li>
+  <li><a href="35.html"><span class="n">35</span>LEFT JOIN</a></li>
+  <li><a href="36.html"><span class="n">36</span>RIGHT JOIN</a></li>
+  <li><a href="37.html"><span class="n">37</span>CROSS JOIN</a></li>
+  <li><a href="38.html"><span class="n">38</span>SELF JOIN</a></li>
+  <li><a href="39.html"><span class="n">39</span>UNION</a></li>
+  <li><a href="40.html"><span class="n">40</span>GROUP BY</a></li>
+  <li><a href="41.html"><span class="n">41</span>HAVING</a></li>
+  <li><a href="42.html"><span class="n">42</span>EXISTS</a></li>
+  <li><a href="43.html"><span class="n">43</span>ANY e ALL</a></li>
+  <li><a href="44.html"><span class="n">44</span>INSERT SELECT</a></li>
+  <li><a href="45.html"><span class="n">45</span>CASE</a></li>
+  <li><a href="46.html"><span class="n">46</span>Funções para valores nulos</a></li>
+  <li><a href="47.html"><span class="n">47</span>Comentários</a></li>
+  <li><a href="48.html"><span class="n">48</span>CREATE INDEX</a></li>
+  <li><a href="49.html"><span class="n">49</span>VIEWS</a></li>
+  <li><a href="50.html"><span class="n">50</span>Funções do MySQL</a></li>
+</ol>
+<!-- /sumario -->
+</section>
+</main>
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
 </body>
-
 </html>

@@ -1,0 +1,656 @@
+# 13. Apagar todos os valores inseridos em uma tabela
+Caso você tenha criado uma tabela e deseje apagar somente os valores inseridos nela, sem apagar a própria tabela, basta utilizar o seguinte comando:
+
+```sql sintaxe
+TRUNCATE TABLE nomeTabela;
+```
+
+A palavra TABLE é opcional: `TRUNCATE nomeTabela;` também funciona.
+
+!Cuidado!  Esse comando apagará TODOS os dados de uma tabela, mas não sua estrutura, ou seja, a tabela continua existindo, porém vazia. Além disso, o contador do AUTO_INCREMENT volta para 1.
+
+Exemplo:
+
+::: preparo alunos
+:::
+
+```sql
+TRUNCATE TABLE Alunos;
+```
+
+```sql resultado
+SELECT * FROM Alunos;
+```
+
+O TRUNCATE não funciona em uma tabela que é referenciada por uma chave estrangeira de outra tabela. Observe:
+
+::: preparo
+INSERT INTO Alunos (nome_aluno, cidade_aluno) VALUES ('Uianes', 'Santo Augusto');
+:::
+
+```sql
+CREATE TABLE Nota(
+  nota_id INT NOT NULL AUTO_INCREMENT,
+  id_aluno INT NOT NULL,
+  nota DECIMAL(4,2) NOT NULL,
+  PRIMARY KEY(nota_id),
+  FOREIGN KEY(id_aluno) REFERENCES Alunos(id_aluno)
+);
+```
+
+```sql erro
+TRUNCATE TABLE Alunos;
+```
+
+Nesse caso, é preciso usar o DELETE (capítulo 19) ou esvaziar primeiro a tabela que depende dela.
+
+# 14. Alterar a estrutura de uma tabela já criada
+Em vários momentos anteriores, foi utilizado um determinado comando para alterar a estrutura dos exemplos. O comando que permite modificar uma tabela é o ALTER TABLE. Essa operação permite realizar 3 funções: adicionar algo na estrutura da tabela, remover algo da estrutura da tabela ou modificar algo na estrutura da tabela. Essas 3 funções envolvem as colunas da tabela e/ou as suas restrições.
+
+Nos exemplos, vamos usar esta tabela:
+
+```sql
+CREATE TABLE Cliente(
+  cliente_id INT NOT NULL AUTO_INCREMENT,
+  cliente_nome VARCHAR(100) NOT NULL,
+  cliente_email VARCHAR(100),
+  PRIMARY KEY(cliente_id)
+);
+```
+
+## Adicionar uma coluna
+```sql sintaxe
+ALTER TABLE nomeTabela
+ADD nomeColuna tipo;
+```
+
+Também pode ser escrito como `ADD COLUMN nomeColuna tipo;`. Exemplo:
+
+```sql
+ALTER TABLE Cliente
+ADD cliente_CEP VARCHAR(9) NOT NULL;
+```
+
+## Remover uma coluna
+```sql sintaxe
+ALTER TABLE nomeTabela
+DROP COLUMN nomeColuna;
+```
+
+Exemplo:
+
+```sql
+ALTER TABLE Cliente
+DROP COLUMN cliente_CEP;
+```
+
+## Modificar uma coluna
+```sql sintaxe
+ALTER TABLE nomeTabela
+MODIFY COLUMN nomeColuna tipo;
+```
+
+Exemplo, aumentando o tamanho do e-mail para 200 caracteres e tornando-o obrigatório:
+
+```sql
+ALTER TABLE Cliente
+MODIFY COLUMN cliente_email VARCHAR(200) NOT NULL;
+```
+
+Como visto no capítulo 9, o MODIFY substitui toda a definição da coluna. Os demais exemplos de alterações envolvendo restrições (CONSTRAINT) foram mostrados nos capítulos anteriores.
+
+# 15. Restrições (CONSTRAINT)
+As restrições definem certos limites para os atributos (colunas). Podemos utilizá-las junto com a instrução CREATE TABLE ou com ALTER TABLE. Elas estabelecem regras específicas para os dados da tabela, e o SGBD recusa qualquer gravação que desrespeite essas regras. A sintaxe de uma restrição é:
+
+```sql sintaxe
+CREATE TABLE nomeTabela(
+  nomeAtributo tipo restrição,
+  nomeAtributo tipo restrição
+);
+```
+
+São exemplos de restrições:
+- NOT NULL: a coluna não aceita valores nulos (capítulo 9);
+- UNIQUE: os valores da coluna não podem se repetir (capítulo 10);
+- PRIMARY KEY: identifica cada registro; é NOT NULL e UNIQUE ao mesmo tempo (capítulo 7);
+- FOREIGN KEY: liga um registro a outro de outra tabela (capítulo 7);
+- CHECK: os valores precisam atender a uma condição (capítulo 16);
+- DEFAULT: define um valor padrão quando nenhum valor é informado (capítulo 17).
+
+Os índices (CREATE INDEX, capítulo 48) costumam aparecer nessa lista. A rigor, um índice não é uma restrição, e sim uma estrutura que torna as consultas mais rápidas; somente o índice único (UNIQUE INDEX) também impede valores repetidos.
+
+# 16. Verificações (CHECK)
+Anteriormente, já foi demonstrada a utilização das restrições NOT NULL, UNIQUE, PRIMARY KEY e FOREIGN KEY. A restrição CHECK realiza uma verificação dos valores, ou seja, o CHECK limita os valores que determinado atributo pode receber. Sua sintaxe é a seguinte:
+
+```sql sintaxe
+CHECK (condição)
+```
+
+!Atenção!  O MySQL só passou a respeitar o CHECK a partir da versão 8.0.16. Em versões anteriores, o comando era aceito, mas ignorado. O MariaDB respeita o CHECK desde a versão 10.2.
+
+Os operadores que podemos usar na condição são:
+- `=` igual a;
+- `>` maior que;
+- `<` menor que;
+- `>=` maior ou igual a;
+- `<=` menor ou igual a;
+- `<>` diferente de.
+
+Ou seja, podemos determinar que um valor somente será gravado se for maior que, maior ou igual a, menor que, menor ou igual a, ou diferente de determinado número ou data/hora. Os operadores de igualdade e diferença também podem ser usados para conferir textos.
+
+Exemplo de utilização na criação de uma tabela:
+
+```sql
+CREATE TABLE Aluno(
+  aluno_id INT NOT NULL AUTO_INCREMENT,
+  idade INT NOT NULL CHECK(idade > 0),
+  nota DECIMAL(4,2) NOT NULL CHECK(nota <= 10),
+  data_nascimento DATE NOT NULL CHECK(data_nascimento <= '2023-07-25'),
+  nome VARCHAR(100) NOT NULL CHECK(nome <> 'Uianes'),
+  PRIMARY KEY(aluno_id)
+);
+```
+
+Se tentarmos gravar uma nota maior que 10, o SGBD recusa:
+
+```sql erro
+INSERT INTO Aluno (idade, nota, data_nascimento, nome)
+VALUES (15, 11, '2010-03-10', 'Maria');
+```
+
+Para adicionar uma verificação em uma tabela já existente:
+
+```sql sintaxe
+ALTER TABLE nomeTabela
+ADD CONSTRAINT nomeCheck CHECK(atributo operador valor);
+```
+
+Exemplo:
+
+```sql
+ALTER TABLE Aluno
+ADD CONSTRAINT testeIdade CHECK(idade >= 1);
+```
+
+E para adicionar uma verificação com várias condições em uma tabela já existente:
+
+```sql sintaxe
+ALTER TABLE nomeTabela
+ADD CONSTRAINT checkNome CHECK(atributo1 operador valor1 AND atributo2 operador valor2);
+```
+
+Exemplo:
+
+```sql
+ALTER TABLE Aluno
+ADD CONSTRAINT checkNotaIdade CHECK(nota >= 0 AND idade < 120);
+```
+
+Utilizamos AND para unir diferentes condições. O capítulo 23 fala mais sobre AND, OR e NOT.
+
+Para apagar uma verificação, usamos o nome dela. Por isso, é recomendável declarar a restrição com CONSTRAINT e um nome próprio, mesmo que ela seja para um único atributo. Para apagar:
+
+```sql sintaxe
+ALTER TABLE nomeTabela
+DROP CONSTRAINT checkNome;
+```
+
+Exemplo:
+
+```sql
+ALTER TABLE Aluno
+DROP CONSTRAINT testeIdade;
+```
+
+O comando DROP CONSTRAINT funciona no MySQL a partir da versão 8.0.19 e no MariaDB. Em versões do MySQL entre 8.0.16 e 8.0.18, use `DROP CHECK testeIdade`.
+
+# 17. Valor Padrão (DEFAULT)
+Utilizamos a restrição DEFAULT para definir um valor padrão para um atributo. Quando o usuário não informar um valor para determinada coluna, o SGBD usará o valor padrão. A sintaxe que utilizamos é a seguinte:
+
+```sql sintaxe
+nomeAtributo tipo DEFAULT valor
+```
+
+Observe o exemplo que adiciona um valor padrão na criação de uma tabela:
+
+```sql
+CREATE TABLE Aluno(
+  aluno_id INT NOT NULL AUTO_INCREMENT,
+  nome VARCHAR(100) NOT NULL,
+  cidade VARCHAR(100) NOT NULL DEFAULT 'Santo Augusto',
+  PRIMARY KEY(aluno_id)
+);
+
+INSERT INTO Aluno (nome) VALUES ('Uianes');
+INSERT INTO Aluno (nome, cidade) VALUES ('Maria', 'Três Passos');
+```
+
+::: tabela Aluno
+:::
+
+Para registrar a data atual como padrão, usamos CURRENT_DATE entre parênteses. Os parênteses indicam que o valor padrão é uma expressão, calculada no momento da gravação:
+
+::: preparo
+DROP TABLE Aluno;
+:::
+
+```sql
+CREATE TABLE Aluno(
+  aluno_id INT NOT NULL AUTO_INCREMENT,
+  nome VARCHAR(100) NOT NULL,
+  cidade VARCHAR(100) DEFAULT 'Santo Augusto',
+  data_da_matricula DATE DEFAULT (CURRENT_DATE),
+  PRIMARY KEY(aluno_id)
+);
+```
+
+Essa forma funciona a partir do MySQL 8.0.13 e no MariaDB 10.2 ou mais recente. Em versões mais antigas do MySQL, só era possível usar a data e a hora atuais em colunas DATETIME ou TIMESTAMP, com `DEFAULT CURRENT_TIMESTAMP`.
+
+Para adicionar ou trocar o valor padrão em uma tabela já existente:
+
+```sql
+ALTER TABLE Aluno
+ALTER cidade SET DEFAULT 'Três Passos';
+```
+
+Para apagar um DEFAULT em uma tabela já existente:
+
+```sql
+ALTER TABLE Aluno
+ALTER cidade DROP DEFAULT;
+```
+
+# 18. Atualizar valores gravados (UPDATE)
+UPDATE é a instrução utilizada para atualizar ou modificar um valor já registrado. Por exemplo, se você cadastrou um nome e percebeu que ele foi digitado errado, é possível resolver o problema utilizando o comando UPDATE. Sintaxe:
+
+```sql sintaxe
+UPDATE nomeTabela
+SET coluna1 = valor1, coluna2 = valor2, ...
+WHERE condição;
+```
+
+!Cuidado!  O uso do WHERE é fortemente recomendado. Caso você execute o comando sem WHERE, todos os registros da sua tabela serão modificados.
+
+Considere uma tabela de alunos, com as colunas id_aluno, nome_aluno e cidade_aluno.
+
+::: preparo alunos_vianes
+:::
+
+Tabela "Alunos" antes do comando:
+
+::: tabela Alunos
+:::
+
+Para corrigir o nome do aluno com ID 1:
+
+```sql
+UPDATE Alunos
+SET nome_aluno = 'Uianes'
+WHERE id_aluno = 1;
+```
+
+Tabela "Alunos" após o comando:
+
+::: tabela Alunos
+:::
+
+Para alterar dois atributos ao mesmo tempo:
+
+```sql
+UPDATE Alunos
+SET nome_aluno = 'Uianes', cidade_aluno = 'Crissiumal'
+WHERE id_aluno = 1;
+```
+
+Depois:
+
+::: tabela Alunos
+:::
+
+Se você executar o comando sem WHERE, todos os registros serão alterados. No exemplo abaixo, o comando foi executado dentro de uma transação (START TRANSACTION) e desfeito em seguida com ROLLBACK, para que os dados não fossem perdidos:
+
+```sql resultado
+START TRANSACTION;
+
+UPDATE Alunos
+SET nome_aluno = 'Uianes', cidade_aluno = 'Crissiumal';
+
+SELECT * FROM Alunos;
+
+ROLLBACK;
+```
+
+Na condição do WHERE, podemos usar qualquer coluna da tabela, e não somente a chave primária. Imagine, por exemplo, que você deseja trocar a palavra "Crissiumal" por "Santo Augusto" em todos os registros da tabela. O comando ficaria assim:
+
+```sql
+UPDATE Alunos
+SET cidade_aluno = 'Santo Augusto'
+WHERE cidade_aluno = 'Crissiumal';
+```
+
+Resultado:
+
+::: tabela Alunos
+:::
+
+# 19. Deletar um valor registrado (DELETE)
+DELETE é a instrução utilizada para eliminar, ou apagar, um ou mais registros. Sintaxe:
+
+```sql sintaxe
+DELETE FROM nomeTabela
+WHERE condição;
+```
+
+!Cuidado!  O uso do WHERE é fortemente recomendado. Caso você execute o comando sem WHERE, todos os registros da sua tabela serão apagados.
+
+Considerando uma tabela com alunos cadastrados, observe.
+
+::: preparo alunos
+:::
+
+Tabela "Alunos" antes do comando:
+
+::: tabela Alunos
+:::
+
+Para apagar o aluno com ID 1:
+
+```sql
+DELETE FROM Alunos
+WHERE id_aluno = 1;
+```
+
+Tabela "Alunos" após o comando:
+
+::: tabela Alunos
+:::
+
+Se você executar o comando sem WHERE, a tabela ficará vazia. Novamente, usamos uma transação para poder desfazer:
+
+```sql resultado
+START TRANSACTION;
+
+DELETE FROM Alunos;
+
+SELECT * FROM Alunos;
+
+ROLLBACK;
+```
+
+O DELETE sem WHERE parece o TRUNCATE (capítulo 13), mas há diferenças: o DELETE apaga registro por registro, pode ser desfeito dentro de uma transação, funciona em tabelas referenciadas por chaves estrangeiras (se nenhum registro dependente impedir) e **não** reinicia o AUTO_INCREMENT.
+
+# 20. Consultar valores de uma tabela (SELECT)
+A instrução SELECT é usada para consultar dados de uma base de dados. O resultado de uma consulta é apresentado como uma tabela, chamada de tabela de resultados. Sintaxe:
+
+```sql sintaxe
+SELECT coluna1, coluna2, ...
+FROM nomeTabela;
+```
+
+::: preparo alunos
+:::
+
+Exemplo, considerando a tabela abaixo:
+
+::: tabela Alunos
+:::
+
+```sql resultado
+SELECT nome_aluno
+FROM Alunos;
+```
+
+```sql resultado
+SELECT nome_aluno, cidade_aluno
+FROM Alunos;
+```
+
+Para visualizar todas as colunas de uma tabela, utilizamos o asterisco:
+
+```sql sintaxe
+SELECT *
+FROM nomeTabela;
+```
+
+Exemplo:
+
+```sql resultado
+SELECT *
+FROM Alunos;
+```
+
+Perceba que, na lista de cidades dos alunos, há 3 pessoas da mesma cidade. Caso você queira visualizar uma lista de valores não repetidos, podemos utilizar o comando SELECT DISTINCT.
+
+```sql resultado
+SELECT DISTINCT cidade_aluno
+FROM Alunos;
+```
+
+E se, em vez de visualizar o nome das cidades, você quiser somente saber quantas cidades diferentes existem, pode-se utilizar a função COUNT.
+
+```sql resultado
+SELECT COUNT(DISTINCT cidade_aluno)
+FROM Alunos;
+```
+
+# 21. Operadores em SQL
+Podemos utilizar 4 tipos de operadores no MySQL: aritméticos, bit a bit (bitwise), de comparação e lógicos.
+
+## Aritméticos
+- `+` adição;
+- `-` subtração;
+- `*` multiplicação;
+- `/` divisão;
+- `DIV` divisão inteira (descarta as casas decimais);
+- `%` ou `MOD` resto da divisão (módulo).
+
+```sql resultado
+SELECT 7 + 2, 7 - 2, 7 * 2, 7 / 2, 7 DIV 2, 7 % 2;
+```
+
+## Bit a bit (bitwise)
+- `&` E bit a bit (AND);
+- `|` OU bit a bit (OR);
+- `^` OU exclusivo bit a bit (XOR).
+
+## De comparação
+- `=` igual a;
+- `>` maior que;
+- `<` menor que;
+- `>=` maior ou igual a;
+- `<=` menor ou igual a;
+- `<>` ou `!=` diferente de.
+
+## Operadores compostos
+Algumas linguagens (e o SQL Server) têm operadores compostos, como `+=` e `-=`. O MySQL e o MariaDB **não** têm esses operadores. Para somar um valor ao que já está gravado, escreva a conta por extenso:
+
+```sql sintaxe
+UPDATE nomeTabela
+SET coluna = coluna + 1
+WHERE condição;
+```
+
+## Lógicos
+- **ALL:** verdadeiro se a comparação for verdadeira para todos os valores de uma subconsulta (capítulo 43);
+- **AND:** verdadeiro se todas as condições forem verdadeiras;
+- **ANY** ou **SOME:** verdadeiro se a comparação for verdadeira para ao menos um valor de uma subconsulta (capítulo 43);
+- **BETWEEN:** verdadeiro se o valor estiver dentro de um intervalo, incluindo as extremidades (capítulo 31);
+- **EXISTS:** verdadeiro se a subconsulta retornar ao menos um registro (capítulo 42);
+- **IN:** verdadeiro se o valor for igual a algum item de uma lista ou de uma subconsulta (capítulo 30);
+- **LIKE:** verdadeiro se o texto seguir um padrão (capítulo 29);
+- **NOT:** inverte o resultado de uma condição: o que era verdadeiro fica falso e vice-versa;
+- **OR:** verdadeiro se ao menos uma das condições for verdadeira.
+
+# 22. WHERE
+A cláusula WHERE é usada para definir condições. Utilizamos WHERE junto com os comandos SELECT, UPDATE e DELETE, entre outros. Sintaxe:
+
+```sql sintaxe
+SELECT coluna1, coluna2, ...
+FROM nomeTabela
+WHERE condição;
+```
+
+Os operadores que podemos usar com o WHERE são: =, >, <, >=, <=, <>, BETWEEN, LIKE e IN.
+
+::: preparo alunos
+:::
+
+Exemplo:
+
+::: tabela Alunos
+:::
+
+Caso você queira mostrar o nome da pessoa que vive em Três Passos, basta utilizar o seguinte comando:
+
+```sql resultado
+SELECT nome_aluno
+FROM Alunos
+WHERE cidade_aluno = 'Três Passos';
+```
+
+Valores numéricos são escritos sem aspas:
+
+```sql resultado
+SELECT nome_aluno
+FROM Alunos
+WHERE id_aluno > 3;
+```
+
+# 23. AND, OR e NOT
+AND, OR e NOT podem ser utilizados em vários contextos, principalmente com WHERE.
+
+Sintaxe AND:
+
+```sql sintaxe
+SELECT coluna1, coluna2, ...
+FROM nomeTabela
+WHERE condição1 AND condição2 AND condição3 ...;
+```
+
+Sintaxe OR:
+
+```sql sintaxe
+SELECT coluna1, coluna2, ...
+FROM nomeTabela
+WHERE condição1 OR condição2 OR condição3 ...;
+```
+
+Sintaxe NOT:
+
+```sql sintaxe
+SELECT coluna1, coluna2, ...
+FROM nomeTabela
+WHERE NOT condição;
+```
+
+::: preparo alunos_bairro
+:::
+
+Exemplo:
+
+::: tabela Alunos
+:::
+
+Para selecionar o nome das pessoas de "Santo Augusto" do bairro "São Francisco":
+
+```sql resultado
+SELECT nome_aluno
+FROM Alunos
+WHERE cidade_aluno = 'Santo Augusto'
+  AND bairro_aluno = 'São Francisco';
+```
+
+Para selecionar o nome das pessoas de "Santo Augusto" ou de "Três Passos":
+
+```sql resultado
+SELECT nome_aluno
+FROM Alunos
+WHERE cidade_aluno = 'Santo Augusto'
+   OR cidade_aluno = 'Três Passos';
+```
+
+Para selecionar o nome das pessoas que não são de "Santo Augusto":
+
+```sql resultado
+SELECT nome_aluno
+FROM Alunos
+WHERE NOT cidade_aluno = 'Santo Augusto';
+```
+
+## Misturando AND, OR e NOT
+É possível misturar AND, OR e NOT. Mas atenção: o AND é resolvido **antes** do OR, assim como a multiplicação vem antes da soma. Por isso, use parênteses para deixar claro o que você quer.
+
+Queremos as pessoas de "Santo Augusto" ou de "Três Passos" que morem no bairro "São Francisco". Sem parênteses, o resultado sai errado (Antônio mora no bairro Glória), porque o SGBD entende `cidade = 'Santo Augusto' OR (cidade = 'Três Passos' AND bairro = 'São Francisco')`:
+
+```sql resultado
+SELECT nome_aluno, cidade_aluno, bairro_aluno
+FROM Alunos
+WHERE cidade_aluno = 'Santo Augusto' OR cidade_aluno = 'Três Passos'
+  AND bairro_aluno = 'São Francisco';
+```
+
+Com parênteses, o resultado é o esperado:
+
+```sql resultado
+SELECT nome_aluno, cidade_aluno, bairro_aluno
+FROM Alunos
+WHERE (cidade_aluno = 'Santo Augusto' OR cidade_aluno = 'Três Passos')
+  AND bairro_aluno = 'São Francisco';
+```
+
+# 24. ORDER BY
+A instrução ORDER BY é usada para ordenar os resultados de uma consulta SQL. Por padrão, o ORDER BY retorna os resultados em ordem crescente (ascendente, ASC). No entanto, é possível inverter a ordem e obter os resultados em ordem decrescente (descendente, DESC). A sintaxe é a seguinte:
+
+```sql sintaxe
+SELECT coluna1, coluna2, ...
+FROM nomeTabela
+ORDER BY coluna1 ASC | DESC;
+```
+
+::: preparo alunos
+:::
+
+Exemplo:
+
+::: tabela Alunos
+:::
+
+```sql resultado
+SELECT nome_aluno, cidade_aluno
+FROM Alunos
+ORDER BY nome_aluno ASC;
+```
+
+Perceba que os nomes agora estão em ordem alfabética crescente. Caso o comando recebesse DESC, a ordem seria invertida:
+
+```sql resultado
+SELECT nome_aluno, cidade_aluno
+FROM Alunos
+ORDER BY nome_aluno DESC;
+```
+
+## Ordenação múltipla
+É possível ordenar os valores por duas ou mais colunas. Por exemplo, existem 3 pessoas de "Santo Augusto". Se você ordenar os alunos pela cidade, pode fazer uma segunda ordenação para que as pessoas da mesma cidade apareçam em ordem alfabética:
+
+```sql resultado
+SELECT nome_aluno, cidade_aluno
+FROM Alunos
+ORDER BY cidade_aluno ASC, nome_aluno ASC;
+```
+
+O ASC ou DESC vale apenas para a coluna logo antes dele. Em `ORDER BY cidade_aluno, nome_aluno DESC`, as cidades ficam em ordem crescente (o padrão) e somente os nomes ficam em ordem decrescente:
+
+```sql resultado
+SELECT nome_aluno, cidade_aluno
+FROM Alunos
+ORDER BY cidade_aluno, nome_aluno DESC;
+```
+
+**Observação:** caso você utilize ORDER BY junto com WHERE, a cláusula WHERE deve aparecer primeiro.
+
+```sql sintaxe
+SELECT coluna1, coluna2, ...
+FROM nomeTabela
+WHERE condição
+ORDER BY coluna1 ASC | DESC;
+```

@@ -1,0 +1,92 @@
+/* MySQL por Uianes — estilos próprios do livro (complementam ../assets/elecbra.css) */
+
+/* Código: as cores usam as mesmas variáveis do site, inclusive no alto contraste */
+.code pre { margin: 0; font: inherit; line-height: 1.5; white-space: pre-wrap; word-wrap: break-word; }
+.code pre code { font-size: 0.86rem; line-height: 1.55; }
+#texto .code span.k { color: var(--codigo-chave); font-weight: bold; }
+#texto .code span.s { color: var(--codigo-extra); }
+#texto .code span.c { color: var(--suave); font-style: italic; }
+
+/* Avisos ("Cuidado!", "Atenção!") */
+#texto .alerta {
+  display: inline-block; color: var(--alerta); font-weight: bold;
+  border: 2px solid var(--alerta); border-radius: 0.3rem;
+  padding: 0 0.4rem; margin-right: 0.3rem; font-size: 0.85em;
+}
+
+/* Resultado de uma consulta */
+.rot-resultado { margin: -0.6rem 0 0.4rem !important; font-size: 0.85rem; color: var(--suave); }
+.tabela-sql { overflow-x: auto; margin: 0 0 1.4rem; -webkit-overflow-scrolling: touch; }
+#texto .tabela-sql table { margin: 0; font-size: 0.85rem; }
+#texto .tabela-sql caption {
+  caption-side: top; text-align: left; font-weight: bold;
+  font-size: 0.85rem; padding: 0 0 0.3rem;
+}
+#texto .tabela-sql th { font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 0.8rem; }
+#texto .tabela-sql td { font-variant-numeric: tabular-nums; }
+#texto .tabela-sql i { color: var(--suave); }
+#texto .tabela-sql .vazio { color: var(--suave); font-style: italic; }
+
+/* Tabela de funções (capítulo 50) */
+#texto .tabela-funcoes table { width: 100%; }
+#texto .tabela-funcoes tbody th { white-space: nowrap; background: none; }
+#texto .tabela-funcoes td:nth-child(3) code { font-size: 0.78rem; }
+
+/* Mensagem de erro esperada */
+#texto .saida-erro {
+  margin: -0.6rem 0 1.4rem; padding: 0.5rem 0.8rem;
+  border-left: 4px solid var(--alerta); background: var(--violeta-fundo);
+  font-size: 0.85rem;
+}
+#texto .rot-saida { display: block; font-weight: bold; color: var(--alerta); font-size: 0.8rem; }
+
+/* Modelo relacional (capítulos 5 e 7) */
+.modelo-par {
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-flex-wrap: wrap; flex-wrap: wrap;
+  -webkit-align-items: center; align-items: center; margin: 0 0 1.4rem;
+}
+.modelo {
+  display: inline-block; min-width: 15rem; margin: 0 0 1.4rem;
+  border: 2px solid var(--tinta); border-radius: 0.3rem; overflow: hidden;
+  font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 0.8rem;
+}
+.modelo-par .modelo { margin: 0.3rem 0; }
+#texto .modelo p { margin: 0; padding: 0.25rem 0.6rem; }
+#texto .modelo .modelo-nome {
+  background: var(--violeta); color: #fff; font-weight: bold; text-align: center;
+}
+html.contraste #texto .modelo .modelo-nome { color: #000; }
+#texto .modelo-chave { display: inline-block; width: 1.8rem; font-weight: bold; color: var(--violeta); }
+#texto .modelo-rel { margin: 0 0.8rem; font-family: Menlo, Consolas, monospace; white-space: nowrap; }
+
+/* Diagramas de JOIN (capítulo 33) */
+.venn-grade {
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 0 -0.5rem 1.4rem;
+}
+.venn { width: 50%; margin: 0; padding: 0.5rem; text-align: center; }
+.venn svg { width: 100%; max-width: 14rem; height: auto; }
+.venn figcaption { font-weight: bold; font-size: 0.85rem; }
+.venn-fundo { fill: var(--papel); }
+.venn-cheio { fill: var(--violeta); fill-opacity: 0.55; }
+.venn-linha { fill: none; stroke: var(--tinta); stroke-width: 2; }
+.venn-texto { fill: var(--tinta); font: bold 16px Verdana, sans-serif; }
+
+@media (max-width: 30em) {
+  .venn { width: 100%; }
+}
+@media print {
+  .tabela-sql, .modelo, .venn { page-break-inside: avoid; }
+}
+
+/* Lista de funções (capítulo 50) */
+#texto .funcoes { margin: 0 0 1.6rem; }
+#texto .funcoes dt { margin: 1rem 0 0.15rem; font-weight: bold; color: var(--violeta); }
+#texto .funcoes dt code { font-size: 0.95rem; }
+#texto .funcoes dd { margin: 0 0 0 1rem; }
+#texto .fn-ex { display: block; color: var(--tinta); margin-top: 0.15rem; font-size: 0.9rem; }
+#texto .fn-ex code { background: var(--violeta-fundo); border-radius: 0.2rem; padding: 0.05rem 0.3rem; }
+#texto .fn-seta { color: var(--suave); }
+#texto .fn-res { color: var(--tinta); font-weight: bold; }
+#texto .fn-res i { font-weight: normal; color: var(--suave); }

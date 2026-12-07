@@ -33,13 +33,45 @@ Professor de Computação • Educador • Pesquisador
 O projeto é desenvolvido com foco em simplicidade, longevidade e independência tecnológica:
 
 - HTML5
-- CSS3
-- JavaScript (Vanilla)
+- CSS3 (uma única folha: `assets/elecbra.css`)
+- JavaScript ES5 (um único script: `assets/elecbra.js`), que funciona até em aparelhos antigos, como o iPad 2
 
 ✔️ Arquitetura 100% client-side  
-✔️ Sem dependência de backend  
-✔️ Fácil manutenção e preservação a longo prazo  
-✔️ Foco em ser o site mais leve possível
+✔️ Sem dependência de backend, frameworks ou fontes externas  
+✔️ Cada capítulo pesa poucos KB; as bibliotecas de PDF e de apresentação só são baixadas quando o leitor pede  
+✔️ Fácil manutenção e preservação a longo prazo
+
+---
+
+## 🗂️ Organização das pastas
+
+```
+index.html                  Página inicial (estante de livros)
+assets/
+  elecbra.css               Visual de todo o site
+  elecbra.js                Ferramentas de leitura (texto, contraste, voz, PDF, slides)
+  images/                   Capas, figuras dos capítulos e logo
+  icons/                    Ícones do site
+  vendor/                   Bibliotecas de terceiros (html2pdf, PptxGenJS)
+  originais/                Imagens em alta resolução (não usadas pelas páginas)
+<livro>/                    Uma pasta por livro
+  index.html                Apresentação e sumário do livro
+  1.html, 2.html, …         Capítulos
+modelo/capitulo.html        Modelo para criar um capítulo novo
+ferramentas/atualizar.py    Atualiza títulos e botões "Anterior/Próximo"
+ferramentas/mysql-livro/     Fontes e montador do livro MySQL (exemplos testados de verdade)
+```
+
+---
+
+## ✏️ Como publicar um capítulo novo
+
+1. Copie `modelo/capitulo.html` para a pasta do livro (ex.: `licoes-de-logica/4.html`).
+2. Escreva o texto dentro de `<article id="texto">`.
+3. No `index.html` do livro, transforme o item do sumário em link (`<a href="4.html">…</a>`).
+4. Rode `python3 ferramentas/atualizar.py`. Ele preenche o título da aba e os botões "Anterior" e "Próximo" de todos os capítulos, seguindo a ordem do sumário.
+
+O script usa só o Python 3 que já vem no Linux e no macOS; no Windows, instale o Python pelo site oficial.
 
 ---
 
@@ -66,40 +98,29 @@ Sugestões, relatos de uso educacional e contribuições são bem-vindos, especi
 ---
 
 
-Funcionalidades atuais:
+Funcionalidades:
 
-- [x] Botão de Zoom + para ampliar os textos. Compatível com navegadores que suportem ES6+.
-- [x] Botão de Zoom - para reduzir os textos. Compatível com navegadores que suportem ES6+.
-- [x] Botão para navegar ao próximo capítulo. Em testes internos, não é suportado somente no Internet Explorer.
-- [x] Botão para navegar ao capítulo anterior. Em testes internos, não é suportado somente no Internet Explorer.
-- [x] Botão para imprimir o capítulo.
-- [ ] Testar o botão de imprimir em várias plataformas.
-- [x] Botão para gerar PDF do capítulo.
-- [ ] Testar o .pdf em todas as plataformas
+- [x] Aumentar e diminuir o texto (A+ / A−). A escolha fica salva entre os capítulos.
+- [x] Alto contraste. A escolha fica salva entre os capítulos.
+- [x] Navegar para o capítulo anterior e o próximo, inclusive pelas setas ← e → do teclado.
+- [x] Imprimir o capítulo (com estilo próprio para impressão).
+- [x] Gerar PDF do capítulo (o contraste e o zoom são desligados automaticamente durante a geração).
+- [ ] Testar o .pdf em todas as plataformas.
 - [ ] PDF pode cortar algumas coisas na divisão de páginas. Observar isso.
-- [x] Adicionar a data de última atualização do texto.
+- [x] Data de última atualização do texto.
 - [ ] Adicionar simulados para cada capítulo.
 - [ ] Adicionar simulador para testar os comandos do capítulo.
-- [x] Adicionar botão para modo de alto contraste (Dark).
-- [x] Testar botão de alto contraste em vários contextos.
-- [x] Quando a página está em modo dark, é necessário retornar ao modo light para gerar o PDF, caso contrário o PDF estará ilegível. Adicionar script ao pdf.js para corrigir isso.
-- [ ] Adcionar botão para mudar o idioma do texto.
-- [ ] Adicionar botão para modo daltônio, alterando o padrão de cores.
-- [ ] Adicionar navegação por teclado.
-- [x] Adicionar botão de áudio para reproduzir a leitura da página via leitor.
-- [ ] Adicionar integração com o V-LIBRAS, se possível.
-- [x] Adicionar integração para o navegador ler a página, pensei na SpeechSynthesis
-- [x] Adicionar controles para aumentar velocidade
-- [x] Adicionar controles para diminuir velocidade
-- [x] Adicionar controles para pausar a fala
-- [x] Botão de volume - 
-- [ ] Botão de volume + (funcionando parcialmente, pois é necessário aumentar o volume do sistema)
+- [x] Ler o texto em voz alta (SpeechSynthesis), em português, com pausar/continuar e velocidade.
 - [ ] Testar funcionalidades de voz em outros navegadores.
-- [ ] Ajustar responsividade do menu e dos textos.
-- [x] Adicionar botão para gerar .pptx, pesquisei para ser .odt mas não achei uma biblioteca para isso. O slide gerado vai requerer ajustes do usuário, pois não fica perfeito, mas adianta boa parte do trabalho.
-- [ ] Para que o slide receba cor, é necessário adidcionar um css inline, talvez dê para fazer algo desse tipo no pptx.js adicionando no elemento.
-- [ ] Refazer o menu, pois no Safari é necessário "descer a página" para ele aparecer no celular.
+- [x] Integração com o V-LIBRAS.
+- [x] Navegação por teclado: todos os controles são botões de verdade, com foco visível e link "Pular para o texto".
+- [x] Layout responsivo (o menu lateral, que falhava no Safari do celular, foi substituído por uma barra no topo).
+- [x] Gerar .pptx. O slide gerado é um ponto de partida e vai requerer ajustes.
+- [x] Meta description e meta author nas páginas.
+- [x] Corrigido: ao sair de uma página de exercícios, o "voltar" ia para o capítulo errado.
+- [x] Corrigido: capítulos inexistentes (ex.: MySQL 33, 35, 43, 45, 46) não quebram mais a navegação.
+- [ ] Adicionar botão para mudar o idioma do texto.
+- [ ] Adicionar botão para modo daltônico, alterando o padrão de cores.
+- [ ] Para que o slide receba cor, é necessário adicionar CSS inline; talvez dê para fazer algo assim no gerador de slides.
 - [ ] Quando copiar algo do texto, ir formatado com referência ABNT.
-- [ ] Quando você está numa página de exercícios, ao clicar para voltar (script nav.js), é necessário voltar para o mesmo número que se está agora. (Exercício: ex2.html, ao voltar, você irá para 1.html, e não para 2.html).
-- [ ] Adicionar meta description e meta author nas páginas.
 - [ ] Gerar .doc das páginas.

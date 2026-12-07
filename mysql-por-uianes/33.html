@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>33. JOINS | MySQL por Uianes | ELECBRA</title>
+<meta name="description" content="Uma introdução ao MySQL, uma das linguagens SQL mais conhecidas do mundo.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<link rel="stylesheet" href="livro.css">
+<!-- navegacao -->
+<link rel="prev" href="32.html">
+<link rel="next" href="34.html">
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
+</head>
+<body>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">MySQL por Uianes</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+  <h1>33. JOINS</h1>
+  <div id="autor">
+    <small>Escrito por Uianes Luiz Rockenbach Biondo.<br>Revisado em 06 dez. 2026.</small>
+  </div>
+<p>Uma cláusula JOIN une duas tabelas relacionadas entre si, geralmente pela chave primária (PK) de uma e pela chave estrangeira (FK) da outra. Assim, é possível combinar as informações das duas tabelas em uma única consulta.</p>
+<div class="code"><pre><code><span class="k">SELECT</span> nomeTabela1.coluna, nomeTabela2.coluna
+<span class="k">FROM</span> nomeTabela1
+TIPO <span class="k">JOIN</span> nomeTabela2 <span class="k">ON</span> nomeTabela1.PKTabela1 = nomeTabela2.FKTabela2;</code></pre></div>
+<p>Tipos de JOIN:</p>
+<ul><li><strong>INNER JOIN:</strong> retorna somente os registros que têm correspondência nas duas tabelas.</li><li><strong>LEFT JOIN:</strong> retorna todos os registros da primeira tabela (a da esquerda) e, da segunda tabela (a da direita), somente os correspondentes. Quando não há correspondência, as colunas da segunda tabela aparecem como NULL.</li><li><strong>RIGHT JOIN:</strong> retorna todos os registros da segunda tabela (a da direita) e, da primeira, somente os correspondentes.</li><li><strong>CROSS JOIN:</strong> combina cada registro da primeira tabela com cada registro da segunda (produto cartesiano). Se uma tabela tem 3 registros e a outra tem 4, o resultado tem 3 × 4 = 12 registros.</li></ul>
+<p>Representações:</p>
+<div class="venn-grade">
+<figure class="venn">
+<svg viewBox="0 0 200 120" role="img" aria-labelledby="v1t"><title id="v1t">INNER JOIN: dois círculos, A e B, com apenas a área em comum destacada.</title>
+<defs><clipPath id="v1c"><circle cx="122" cy="60" r="48"/></clipPath></defs>
+<circle cx="78" cy="60" r="48" class="venn-fundo"/><circle cx="122" cy="60" r="48" class="venn-fundo"/>
+<circle cx="78" cy="60" r="48" class="venn-cheio" clip-path="url(#v1c)"/>
+<circle cx="78" cy="60" r="48" class="venn-linha"/><circle cx="122" cy="60" r="48" class="venn-linha"/>
+<text x="52" y="65" class="venn-texto">A</text><text x="140" y="65" class="venn-texto">B</text></svg>
+<figcaption>INNER JOIN</figcaption></figure>
+<figure class="venn">
+<svg viewBox="0 0 200 120" role="img" aria-labelledby="v2t"><title id="v2t">LEFT JOIN: dois círculos, A e B, com todo o círculo A destacado, inclusive a área em comum.</title>
+<circle cx="122" cy="60" r="48" class="venn-fundo"/><circle cx="78" cy="60" r="48" class="venn-cheio"/>
+<circle cx="78" cy="60" r="48" class="venn-linha"/><circle cx="122" cy="60" r="48" class="venn-linha"/>
+<text x="52" y="65" class="venn-texto">A</text><text x="140" y="65" class="venn-texto">B</text></svg>
+<figcaption>LEFT JOIN</figcaption></figure>
+<figure class="venn">
+<svg viewBox="0 0 200 120" role="img" aria-labelledby="v3t"><title id="v3t">RIGHT JOIN: dois círculos, A e B, com todo o círculo B destacado, inclusive a área em comum.</title>
+<circle cx="78" cy="60" r="48" class="venn-fundo"/><circle cx="122" cy="60" r="48" class="venn-cheio"/>
+<circle cx="78" cy="60" r="48" class="venn-linha"/><circle cx="122" cy="60" r="48" class="venn-linha"/>
+<text x="52" y="65" class="venn-texto">A</text><text x="140" y="65" class="venn-texto">B</text></svg>
+<figcaption>RIGHT JOIN</figcaption></figure>
+<figure class="venn">
+<svg viewBox="0 0 200 120" role="img" aria-labelledby="v4t"><title id="v4t">CROSS JOIN: os registros 1, 2 e 3 da tabela A ligados por linhas a cada um dos registros x e y da tabela B, formando 6 combinações.</title>
+<g class="venn-linha"><line x1="56" y1="30" x2="144" y2="45"/><line x1="56" y1="30" x2="144" y2="80"/><line x1="56" y1="60" x2="144" y2="45"/><line x1="56" y1="60" x2="144" y2="80"/><line x1="56" y1="90" x2="144" y2="45"/><line x1="56" y1="90" x2="144" y2="80"/></g>
+<g class="venn-cheio"><circle cx="50" cy="30" r="9"/><circle cx="50" cy="60" r="9"/><circle cx="50" cy="90" r="9"/><circle cx="150" cy="45" r="9"/><circle cx="150" cy="80" r="9"/></g>
+<text x="20" y="65" class="venn-texto">A</text><text x="170" y="67" class="venn-texto">B</text></svg>
+<figcaption>CROSS JOIN</figcaption></figure>
+</div>
+<p><span class="alerta">Atenção</span> Outros SGBDs têm também o FULL OUTER JOIN, que traz todos os registros das duas tabelas. O MySQL e o MariaDB não têm esse comando. Para obter o mesmo resultado, une-se um LEFT JOIN e um RIGHT JOIN com UNION (capítulo 39).</p>
+<p>Nos próximos capítulos, cada tipo de JOIN é apresentado com exemplos.</p>
+</article>
+</main>
+<!-- paginacao -->
+<nav class="paginacao" aria-label="Navegação entre capítulos">
+    <a class="anterior" href="32.html" rel="prev"><small>Anterior</small>32. Apelidos (aliases)</a>
+    <a class="proximo" href="34.html" rel="next"><small>Próximo</small>34. INNER JOIN</a>
+</nav>
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
+</body>
+</html>

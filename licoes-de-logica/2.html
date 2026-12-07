@@ -1,279 +1,254 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELECBRA</title>
-    <link rel="icon" type="image/png" href="../assets/icons/icon.png">
-    <link rel="stylesheet" href="../assets/styles/style.css">
-    <link rel="stylesheet" href="../assets/styles/pure-min.css">
-    <link rel="stylesheet" href="../assets/styles/sidemenu.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Negação de proposição simples | Lições de Lógica Booleana | ELECBRA</title>
+<meta name="description" content="Lições de lógica matemática (Álgebra Booleana) aplicadas em Computação.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<!-- navegacao -->
+<link rel="prev" href="ex1.html">
+<link rel="next" href="ex2.html">
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
 </head>
 <body>
-    <div id="layout">
-        <div id="menu">
-            <a href="#menu" id="menuLink" class="menu-link">
-                <span></span>
-            </a>
-            <div class="pure-menu">
-                <a class="pure-menu-heading" href="index.html">Início</a>
-        
-                <ul class="pure-menu-list" style="text-align: center;">
-                    <div class="pure-menu-item menu-item-divided" style="padding: 10px; color: white;">Menu:</div>
-        
-                    <div id="zoom+" class="pure-menu-link">+</div>
-                    <div id="zoom-" class="pure-menu-link">-</div>
-                    <div class="pure-menu-link"><a href="" id="ant">&lt;</a></div>
-                    <div class="pure-menu-link"><a href="" id="prox">&gt;</a></div>
-                    <hr>
-                    <div class="pure-menu-link" id="imprimir">Imprimir</div>
-                    <div class="pure-menu-link" id="pdf">PDF</div>
-                    <div class="pure-menu-link" id="pptx">Gerar <br> Apresentação</div>
-                    <div class="pure-menu-link" id="darkmode">Alto<br>Contraste</div>
-                    <hr>
-                    <div class="pure-menu-link" id="ouvir">Ouvir o texto</div>
-                    <div class="pure-menu-link" id="pausar">Pausar</div>
-                    <div class="pure-menu-link" id="retomar">Retomar</div>
-                    <div class="pure-menu-link" id="velocidademais">Aumentar a <br> velocidade</div>
-                    <div class="pure-menu-link" id="velocidademenos">Diminuir a <br> velocidade</div>
-                    <div class="pure-menu-link" id="volumemais">Aumentar o <br> volume</div>
-                    <div class="pure-menu-link" id="volumemenos">Diminuir o <br> volume</div>
-                </ul>
-            </div>
-        </div>
-        <div id="main">
-            <progress value="10" max="100"></progress>
-            <div class="pure-g">
-                <div class="content">
-                    <article id="texto">
-                        <h2>2. Negação de proposição simples</h2>
-                        <div id="autor">
-                            <small>Escrito por Uianes Luiz Rockenbach Biondo.<br>Última atualização em 26 mai. 2024</small>
-                        </div>
-                        <div class="code">
-                            <p>Geralmente, uma proposição é representada por "p".</p>
-                            <p>Quando escrevemos uma proposição: "3 é menor do que 4".</p>
-                            <p>Podemos dizer:</p>
-                            <p>p = "3 é menor do que 4".</p>
-                            <p>E qual é o valor de "p"?</p>
-                            <p>Por ser uma proposição, p somente pode receber o valor Verdadeiro ou Falso.</p>
-                            <p>3 realmente é um número menor do que 4, logo, é uma verdade. Portanto, p = Verdadeiro.</p>
-                            <p>Outra representação que podemos fazer é:</p>
-                            <p>p = V</p>
-                            <p>Podemos usar V para representar o valor "Verdadeiro" e F para representar "Falso".</p>
-                            <p>A letra "p" é a representação de uma proposição, mas podemos usar qualquer letra minúscula do alfabeto para referenciar proposições.</p>
-                        </div>
-                        <hr>
-                        <div class="code">
-                            <p>Portanto, nos exercícios anteriores, analisamos as proposições:</p>
-                            <p>p = 10 = 11</p>
-                            <p>q = 10 ≠ 11</p>
-                            <p>r = 5 > 2</p>
-                            <p>s = 3 < 4</p>
-                            <p>t = Brasília é a capital do Brasil</p>
-                            <p>u = 2 * 6 = 12</p>
-                            <p>Quais são os valores das proposições? Podemos representar assim:</p>
-                            <p>p = F</p>
-                            <p>q = V</p>
-                            <p>r = V</p>
-                            <p>s = V</p>
-                            <p>t = V</p>
-                            <p>u = V</p>
-                        </div>
-                        <hr>
-                        <div class="code">
-                            <p>Agora vamos falar sobre a negação de uma proposição simples.</p>
-                            <p>Observe a proposição "t", que diz: Brasília é a capital do Brasil.</p>
-                            <p>Caso quiséssemos negar a proposição, diríamos: Brasília não é a capital do Brasil.</p>
-                            <p>Para escrever isso matematicamente, utilizamos a seguinte expressão:</p>
-                            <p>~t</p>
-                            <p>O símbolo ~ representa negação.</p>
-                            <p>Uma negação inverte o valor lógico original da proposição. <br>Antes t = "Brasília é a capital do Brasil", e isso tem o valor V, pois é uma verdade. Agora temos ~t, que lemos como "Brasília não é a capital do Brasil", e isso é falso. Ou seja, o valor de ~t = F.</p>
-                        </div>
-                        <hr>
-                        <div class="code">
-                            <p>Exemplos de negações de proposições simples:</p>
-                            <p>p = 10 = 11</p>
-                            <p>p = F</p>
-                            <p>~p = 10 ≠ 11</p>
-                            <p>~p = V</p>
-                            <p>Na proposição p, dizemos: 10 é igual a 11. Isso é falso.</p>
-                            <p>Na negação da proposição p (~p), dizemos: 10 é diferente de 11. Isso é verdade.</p>
-                            <p>Mais exemplos:</p>
-                            <table id="table" class="pure-table-bordered">
-                                <thead>
-                                    <tr>
-                                        <th scope="col">Representação</th>
-                                        <th scope="col">Proposição</th>
-                                        <th scope="col">Valor</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>p</td>
-                                        <td>10 = 11</td>
-                                        <td>F</td>
-                                    </tr>
-                                    <tr>
-                                        <td>~p</td>
-                                        <td>10 ≠ 11</td>
-                                        <td>V</td>
-                                    </tr>
-                                    <tr>
-                                        <td>q</td>
-                                        <td>10 ≠ 11</td>
-                                        <td>V</td>
-                                    </tr>
-                                    <tr>
-                                        <td>~q</td>
-                                        <td>10 = 11</td>
-                                        <td>F</td>
-                                    </tr>
-                                    <tr>
-                                        <td>r</td>
-                                        <td>5 > 2</td>
-                                        <td>V</td>
-                                    </tr>
-                                    <tr>
-                                        <td>~r</td>
-                                        <td>5 ≤ 2</td>
-                                        <td>F</td>
-                                    </tr>
-                                    <tr>
-                                        <td>s</td>
-                                        <td>3 < 4</td>
-                                        <td>V</td>
-                                    </tr>
-                                    <tr>
-                                        <td>~s</td>
-                                        <td>3 ≥ 4</td>
-                                        <td>F</td>
-                                    </tr>
-                                    <tr>
-                                        <td>t</td>
-                                        <td>Brasília é a capital do Brasil</td>
-                                        <td>V</td>
-                                    </tr>
-                                    <tr>
-                                        <td>~t</td>
-                                        <td>Brasília não é a capital do Brasil</td>
-                                        <td>F</td>
-                                    </tr>
-                                    <tr>
-                                        <td>u</td>
-                                        <td>2 * 6 = 12</td>
-                                        <td>V</td>
-                                    </tr>
-                                    <tr>
-                                        <td>~u</td>
-                                        <td>2 * 6 ≠ 12</td>
-                                        <td>F</td>
-                                    </tr>
-                                    <tr>
-                                        <td>v</td>
-                                        <td>√2 ∈ ℕ</td>
-                                        <td>F</td>
-                                    </tr>
-                                    <tr>
-                                        <td>~v</td>
-                                        <td>√2 ∉ ℕ</td>
-                                        <td>V</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="code">
-                            <p>Portanto, podemos definir que:</p>
-                            <p>Quando uma proposição qualquer é negada, seu valor será invertido. Ou seja, se p é verdadeiro, ~p é falso. Se p é falso, ~p é verdadeiro.</p>
-                            <p>Como fazer a negação de proposições simples:</p>
-                            <p>Além do valor ser invertido, o sentido da proposição precisa ser invertido também.</p>
-                            <table id="table" class="pure-table-bordered">
-                                <thead>
-                                    <tr>
-                                        <th scope="col">Símbolo</th>
-                                        <th scope="col">Negação</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>Uma oração declarativa positiva qualquer. Exemplo: Hoje está chovendo.</td>
-                                        <td>Basta colocar o "não" para inverter o sentido da oração e torná-la negativa. Exemplo: Hoje não está chovendo.</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Uma oração declarativa negativa qualquer. Exemplo: Hoje não está chovendo.</td>
-                                        <td>Basta remover o "não" para inverter o sentido da oração e torná-la positiva. Exemplo: Hoje está chovendo.</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Igualdade (=)</td>
-                                        <td>Diferença (≠)</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Maior que (>)</td>
-                                        <td>Menor ou igual a (≤)</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Menor que (<)</td>
-                                        <td>Maior ou igual a (≥)</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Maior ou igual a (≥)</td>
-                                        <td>Menor que (<)</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Menor ou igual a (≤)</td>
-                                        <td>Maior que (>)</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Pertence a (∈)</td>
-                                        <td>Não pertence a (∉)</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Contido em (⊆)</td>
-                                        <td>Não contido em (⊈)</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Contém (⊇)</td>
-                                        <td>Não contém (⊉)</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Subconjunto próprio (⊂)</td>
-                                        <td>Não é subconjunto próprio ou é igual (⊄)</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Superconjunto próprio (⊃)</td>
-                                        <td>Não é superconjunto próprio ou é igual (⊅)</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </article>                    
-                    <hr>
-                    <a class="pure-button pure-button-primary" href="ex2.html">Exercícios</a>
-                <div vw class="enabled">
-                    <div vw-access-button class="active"></div>
-                    <div vw-plugin-wrapper>
-                        <div class="vw-plugin-top-wrapper"></div>
-                    </div>
-                </div>
-        <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-        <script>
-            new window.VLibras.Widget('https://vlibras.gov.br/app');
-        </script>
-    </div>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">Lições de Lógica Booleana</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+  <h1>2. Negação de proposição simples</h1>
+  <div id="autor">
+  <small>Escrito por Uianes Luiz Rockenbach Biondo.<br>Última atualização em 26 mai. 2024</small>
+  </div>
+  <div class="code">
+  <p>Geralmente, uma proposição é representada por "p".</p>
+  <p>Quando escrevemos uma proposição: "3 é menor do que 4".</p>
+  <p>Podemos dizer:</p>
+  <p>p = "3 é menor do que 4".</p>
+  <p>E qual é o valor de "p"?</p>
+  <p>Por ser uma proposição, p somente pode receber o valor Verdadeiro ou Falso.</p>
+  <p>3 realmente é um número menor do que 4, logo, é uma verdade. Portanto, p = Verdadeiro.</p>
+  <p>Outra representação que podemos fazer é:</p>
+  <p>p = V</p>
+  <p>Podemos usar V para representar o valor "Verdadeiro" e F para representar "Falso".</p>
+  <p>A letra "p" é a representação de uma proposição, mas podemos usar qualquer letra minúscula do alfabeto para referenciar proposições.</p>
+  </div>
+  <hr>
+  <div class="code">
+  <p>Portanto, nos exercícios anteriores, analisamos as proposições:</p>
+  <p>p = 10 = 11</p>
+  <p>q = 10 ≠ 11</p>
+  <p>r = 5 &gt; 2</p>
+  <p>s = 3 &lt; 4</p>
+  <p>t = Brasília é a capital do Brasil</p>
+  <p>u = 2 * 6 = 12</p>
+  <p>Quais são os valores das proposições? Podemos representar assim:</p>
+  <p>p = F</p>
+  <p>q = V</p>
+  <p>r = V</p>
+  <p>s = V</p>
+  <p>t = V</p>
+  <p>u = V</p>
+  </div>
+  <hr>
+  <div class="code">
+  <p>Agora vamos falar sobre a negação de uma proposição simples.</p>
+  <p>Observe a proposição "t", que diz: Brasília é a capital do Brasil.</p>
+  <p>Caso quiséssemos negar a proposição, diríamos: Brasília não é a capital do Brasil.</p>
+  <p>Para escrever isso matematicamente, utilizamos a seguinte expressão:</p>
+  <p>~t</p>
+  <p>O símbolo ~ representa negação.</p>
+  <p>Uma negação inverte o valor lógico original da proposição. <br>Antes t = "Brasília é a capital do Brasil", e isso tem o valor V, pois é uma verdade. Agora temos ~t, que lemos como "Brasília não é a capital do Brasil", e isso é falso. Ou seja, o valor de ~t = F.</p>
+  </div>
+  <hr>
+  <div class="code">
+  <p>Exemplos de negações de proposições simples:</p>
+  <p>p = 10 = 11</p>
+  <p>p = F</p>
+  <p>~p = 10 ≠ 11</p>
+  <p>~p = V</p>
+  <p>Na proposição p, dizemos: 10 é igual a 11. Isso é falso.</p>
+  <p>Na negação da proposição p (~p), dizemos: 10 é diferente de 11. Isso é verdade.</p>
+  <p>Mais exemplos:</p>
+  <table class="pure-table-bordered" id="table">
+  <thead>
+  <tr>
+  <th scope="col">Representação</th>
+  <th scope="col">Proposição</th>
+  <th scope="col">Valor</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+  <td>p</td>
+  <td>10 = 11</td>
+  <td>F</td>
+  </tr>
+  <tr>
+  <td>~p</td>
+  <td>10 ≠ 11</td>
+  <td>V</td>
+  </tr>
+  <tr>
+  <td>q</td>
+  <td>10 ≠ 11</td>
+  <td>V</td>
+  </tr>
+  <tr>
+  <td>~q</td>
+  <td>10 = 11</td>
+  <td>F</td>
+  </tr>
+  <tr>
+  <td>r</td>
+  <td>5 &gt; 2</td>
+  <td>V</td>
+  </tr>
+  <tr>
+  <td>~r</td>
+  <td>5 ≤ 2</td>
+  <td>F</td>
+  </tr>
+  <tr>
+  <td>s</td>
+  <td>3 &lt; 4</td>
+  <td>V</td>
+  </tr>
+  <tr>
+  <td>~s</td>
+  <td>3 ≥ 4</td>
+  <td>F</td>
+  </tr>
+  <tr>
+  <td>t</td>
+  <td>Brasília é a capital do Brasil</td>
+  <td>V</td>
+  </tr>
+  <tr>
+  <td>~t</td>
+  <td>Brasília não é a capital do Brasil</td>
+  <td>F</td>
+  </tr>
+  <tr>
+  <td>u</td>
+  <td>2 * 6 = 12</td>
+  <td>V</td>
+  </tr>
+  <tr>
+  <td>~u</td>
+  <td>2 * 6 ≠ 12</td>
+  <td>F</td>
+  </tr>
+  <tr>
+  <td>v</td>
+  <td>√2 ∈ ℕ</td>
+  <td>F</td>
+  </tr>
+  <tr>
+  <td>~v</td>
+  <td>√2 ∉ ℕ</td>
+  <td>V</td>
+  </tr>
+  </tbody>
+  </table>
+  </div>
+  <div class="code">
+  <p>Portanto, podemos definir que:</p>
+  <p>Quando uma proposição qualquer é negada, seu valor será invertido. Ou seja, se p é verdadeiro, ~p é falso. Se p é falso, ~p é verdadeiro.</p>
+  <p>Como fazer a negação de proposições simples:</p>
+  <p>Além do valor ser invertido, o sentido da proposição precisa ser invertido também.</p>
+  <table class="pure-table-bordered" id="table">
+  <thead>
+  <tr>
+  <th scope="col">Símbolo</th>
+  <th scope="col">Negação</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+  <td>Uma oração declarativa positiva qualquer. Exemplo: Hoje está chovendo.</td>
+  <td>Basta colocar o "não" para inverter o sentido da oração e torná-la negativa. Exemplo: Hoje não está chovendo.</td>
+  </tr>
+  <tr>
+  <td>Uma oração declarativa negativa qualquer. Exemplo: Hoje não está chovendo.</td>
+  <td>Basta remover o "não" para inverter o sentido da oração e torná-la positiva. Exemplo: Hoje está chovendo.</td>
+  </tr>
+  <tr>
+  <td>Igualdade (=)</td>
+  <td>Diferença (≠)</td>
+  </tr>
+  <tr>
+  <td>Maior que (&gt;)</td>
+  <td>Menor ou igual a (≤)</td>
+  </tr>
+  <tr>
+  <td>Menor que (&lt;)</td>
+  <td>Maior ou igual a (≥)</td>
+  </tr>
+  <tr>
+  <td>Maior ou igual a (≥)</td>
+  <td>Menor que (&lt;)</td>
+  </tr>
+  <tr>
+  <td>Menor ou igual a (≤)</td>
+  <td>Maior que (&gt;)</td>
+  </tr>
+  <tr>
+  <td>Pertence a (∈)</td>
+  <td>Não pertence a (∉)</td>
+  </tr>
+  <tr>
+  <td>Contido em (⊆)</td>
+  <td>Não contido em (⊈)</td>
+  </tr>
+  <tr>
+  <td>Contém (⊇)</td>
+  <td>Não contém (⊉)</td>
+  </tr>
+  <tr>
+  <td>Subconjunto próprio (⊂)</td>
+  <td>Não é subconjunto próprio ou é igual (⊄)</td>
+  </tr>
+  <tr>
+  <td>Superconjunto próprio (⊃)</td>
+  <td>Não é superconjunto próprio ou é igual (⊅)</td>
+  </tr>
+  </tbody>
+  </table>
+  </div>
+</article>
+</main>
+<!-- paginacao -->
+<nav class="paginacao" aria-label="Navegação entre capítulos">
+    <a class="anterior" href="ex1.html" rel="prev"><small>Anterior</small>1. Questões: O que são proposições?</a>
+    <a class="proximo" href="ex2.html" rel="next"><small>Próximo</small>2. Questões: Negação de proposição simples.</a>
+</nav>
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
 </div>
-</div>
-</div>
-    <script src="../scripts/html2pdf.bundle.min.js"></script>
-    <script src="../scripts/pptxgen.bundle.js"></script>
-    <script src="../scripts/zoom+.js"></script>
-    <script src="../scripts/zoom-.js"></script>
-    <script src="../scripts/print.js"></script>
-    <script src="../scripts/pdf.js"></script>
-    <script src="../scripts/darkmode.js"></script>
-    <script src="../scripts/som.js"></script>
-    <script src="../scripts/pptx.js"></script>
-    <script src="../scripts/ui.js"></script>
-    <script src="../scripts/nav.js"></script>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
 </body>
-
 </html>

@@ -1,95 +1,69 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELECBRA</title>
-    <link rel="icon" type="image/png" href="../assets/icons/icon.png">
-    <link rel="stylesheet" href="../assets/styles/style.css">
-    <link rel="stylesheet" href="../assets/styles/pure-min.css">
-    <link rel="stylesheet" href="../assets/styles/sidemenu.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. Declaração de Nulos | MySQL por Uianes | ELECBRA</title>
+<meta name="description" content="Uma introdução ao MySQL, uma das linguagens SQL mais conhecidas do mundo.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<link rel="stylesheet" href="livro.css">
+<!-- navegacao -->
+<link rel="prev" href="8.html">
+<link rel="next" href="10.html">
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
 </head>
 <body>
-    <div id="layout">
-        <div id="menu">
-            <a href="#menu" id="menuLink" class="menu-link">
-                <span></span>
-            </a>
-            <div class="pure-menu">
-                <a class="pure-menu-heading" href="index.html">Início</a>
-        
-                <ul class="pure-menu-list" style="text-align: center;">
-                    <div class="pure-menu-item menu-item-divided" style="padding: 10px; color: white;">Menu:</div>
-        
-                    <div id="zoom+" class="pure-menu-link">+</div>
-                    <div id="zoom-" class="pure-menu-link">-</div>
-                    <div class="pure-menu-link"><a href="" id="ant">&lt;</a></div>
-                    <div class="pure-menu-link"><a href="" id="prox">&gt;</a></div>
-                    <hr>
-                    <div class="pure-menu-link" id="imprimir">Imprimir</div>
-                    <div class="pure-menu-link" id="pdf">PDF</div>
-                    <div class="pure-menu-link" id="pptx">Gerar <br> Apresentação</div>
-                    <div class="pure-menu-link" id="darkmode">Alto<br>Contraste</div>
-                    <hr>
-                    <div class="pure-menu-link" id="ouvir">Ouvir o texto</div>
-                    <div class="pure-menu-link" id="pausar">Pausar</div>
-                    <div class="pure-menu-link" id="retomar">Retomar</div>
-                    <div class="pure-menu-link" id="velocidademais">Aumentar a <br> velocidade</div>
-                    <div class="pure-menu-link" id="velocidademenos">Diminuir a <br> velocidade</div>
-                    <div class="pure-menu-link" id="volumemais">Aumentar o <br> volume</div>
-                    <div class="pure-menu-link" id="volumemenos">Diminuir o <br> volume</div>
-                </ul>
-            </div>
-        </div>
-
-        <div id="main">
-            <progress value="18" max="100"></progress>
-            <div class="pure-g">
-                <div class="content">
-        <article id="texto">
-            <h2>9. Declaração de Nulos</h2>
-            <div id="autor">
-                <small>Escrito por Uianes Luiz Rockenbach Biondo. <br> Última atualização em 04 out. 2023</small>
-            </div>
-            <p>Cada atributo pode receber valores nulos, por padrão. Um atributo nunca deixa de receber um valor; quando um determinado registro fica "em branco", automaticamente ele será preenchido com o valor "NULL". A restrição NOT NULL torna uma coluna como obrigatória, pois ela deverá ser preenchida, não aceitando mais um valor nulo.
-            </p>
-            <div class="code"> 
-                <p>
-                    Basta adicionar a seguinte restrição ao atributo:
-                </p>
-                <code><span>NOT NULL</span></code>
-            </div>
-            <p>Caso uma tabela já tenha sido criada, e você deseja adicionar a restrição em uma coluna existente, basta executar o seguinte código:</p>
-            <div class="code">
-                <code><span>ALTER TABLE </span> nomeTabela </code> <br>
-                <code><span>MODIFY COLUMN</span> nomeAtributo tipoAtributo <em>NOT NULL</em>;</code>
-            </div>
-        </article>
-        <div vw class="enabled">
-            <div vw-access-button class="active"></div>
-            <div vw-plugin-wrapper>
-                <div class="vw-plugin-top-wrapper"></div>
-            </div>
-        </div>
-        <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-        <script>
-            new window.VLibras.Widget('https://vlibras.gov.br/app');
-        </script>
-    </div>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">MySQL por Uianes</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+  <h1>9. Declaração de Nulos</h1>
+  <div id="autor">
+    <small>Escrito por Uianes Luiz Rockenbach Biondo.<br>Revisado em 06 dez. 2026.</small>
+  </div>
+<p>Por padrão, cada atributo pode receber valores nulos. Quando um registro é gravado sem um valor para determinada coluna, o SGBD usa o valor padrão dessa coluna (veja o capítulo sobre DEFAULT); se ela não tiver um valor padrão, o valor gravado é NULL, que significa "sem valor".</p>
+<p>A restrição NOT NULL torna uma coluna obrigatória: ela deverá ser preenchida e não aceitará mais um valor nulo. Basta adicionar a seguinte restrição ao atributo:</p>
+<div class="code"><pre><code><span class="k">NOT</span> <span class="k">NULL</span></code></pre></div>
+<p>Caso uma tabela já tenha sido criada e você deseje adicionar a restrição em uma coluna existente, basta executar o seguinte código:</p>
+<div class="code"><pre><code><span class="k">ALTER</span> <span class="k">TABLE</span> nomeTabela
+<span class="k">MODIFY</span> <span class="k">COLUMN</span> nomeAtributo tipoAtributo <span class="k">NOT</span> <span class="k">NULL</span>;</code></pre></div>
+<p>Exemplo:</p>
+<div class="code"><pre><code><span class="k">ALTER</span> <span class="k">TABLE</span> Cliente
+<span class="k">MODIFY</span> <span class="k">COLUMN</span> cliente_nome <span class="k">VARCHAR</span>(50) <span class="k">NOT</span> <span class="k">NULL</span>;</code></pre></div>
+<p><span class="alerta">Atenção</span> O MODIFY COLUMN substitui toda a definição da coluna. Por isso, repita nele tudo o que a coluna já tinha (tipo, valor padrão, etc.). Se a coluna já tiver registros com NULL, o comando dará erro até que esses registros sejam preenchidos.</p>
+</article>
+</main>
+<!-- paginacao -->
+<nav class="paginacao" aria-label="Navegação entre capítulos">
+    <a class="anterior" href="8.html" rel="prev"><small>Anterior</small>8. Auto incremento</a>
+    <a class="proximo" href="10.html" rel="next"><small>Próximo</small>10. Valores únicos</a>
+</nav>
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
 </div>
-</div>
-</div>
-    <script src="../scripts/html2pdf.bundle.min.js"></script>
-    <script src="../scripts/pptxgen.bundle.js"></script>
-    <script src="../scripts/zoom+.js"></script>
-    <script src="../scripts/zoom-.js"></script>
-    <script src="../scripts/print.js"></script>
-    <script src="../scripts/pdf.js"></script>
-    <script src="../scripts/darkmode.js"></script>
-    <script src="../scripts/som.js"></script>
-    <script src="../scripts/pptx.js"></script>
-    <script src="../scripts/ui.js"></script>
-    <script src="../scripts/nav.js"></script>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
 </body>
-
 </html>

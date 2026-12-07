@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>35. LEFT JOIN | MySQL por Uianes | ELECBRA</title>
+<meta name="description" content="Uma introdução ao MySQL, uma das linguagens SQL mais conhecidas do mundo.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<link rel="stylesheet" href="livro.css">
+<!-- navegacao -->
+<link rel="prev" href="34.html">
+<link rel="next" href="36.html">
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
+</head>
+<body>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">MySQL por Uianes</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+  <h1>35. LEFT JOIN</h1>
+  <div id="autor">
+    <small>Escrito por Uianes Luiz Rockenbach Biondo.<br>Revisado em 06 dez. 2026.</small>
+  </div>
+<p>O LEFT JOIN retorna todos os registros da primeira tabela (a da esquerda) e, da segunda tabela (a da direita), somente os que têm correspondência. Sintaxe:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> nomeTabela1.coluna, nomeTabela2.coluna
+<span class="k">FROM</span> nomeTabela1
+<span class="k">LEFT</span> <span class="k">JOIN</span> nomeTabela2
+<span class="k">ON</span> nomeTabela1.PK = nomeTabela2.FK;</code></pre></div>
+<p>Nos próximos capítulos, vamos usar uma nova base de dados, de uma pequena loja. Observe as tabelas:</p>
+<div class="tabela-sql"><table><caption>Tabela cliente</caption><thead><tr><th scope="col">cliente_id</th><th scope="col">cliente_nome</th><th scope="col">cliente_cidade</th><th scope="col">cidade_CEP</th><th scope="col">cliente_pais</th></tr></thead><tbody><tr><td>1</td><td>Uianes</td><td>Santo Augusto</td><td>98590-000</td><td>Brasil</td></tr><tr><td>2</td><td>Ana</td><td>Três Passos</td><td>98600-000</td><td>Brasil</td></tr><tr><td>3</td><td>José</td><td>Tenente Portela</td><td>98500-000</td><td>Brasil</td></tr><tr><td>4</td><td>Bruno</td><td>Porto Alegre</td><td>90020-180</td><td>Brasil</td></tr><tr><td>5</td><td>Saulo</td><td>Santa Maria</td><td>97090-010</td><td>Brasil</td></tr></tbody></table></div>
+<div class="tabela-sql"><table><caption>Tabela responsavel</caption><thead><tr><th scope="col">responsavel_id</th><th scope="col">responsavel_nome</th></tr></thead><tbody><tr><td>1</td><td>Pedro</td></tr><tr><td>2</td><td>William</td></tr><tr><td>3</td><td>Bernardo</td></tr><tr><td>4</td><td>Andressa</td></tr><tr><td>5</td><td>Isabella</td></tr></tbody></table></div>
+<div class="tabela-sql"><table><caption>Tabela transportadora</caption><thead><tr><th scope="col">transportadora_id</th><th scope="col">transportadora_nome</th></tr></thead><tbody><tr><td>1</td><td>Aliexpress</td></tr><tr><td>2</td><td>Amazon</td></tr><tr><td>3</td><td>Mercado Livre</td></tr></tbody></table></div>
+<div class="tabela-sql"><table><caption>Tabela produto</caption><thead><tr><th scope="col">produto_id</th><th scope="col">produto_nome</th></tr></thead><tbody><tr><td>1</td><td>Caneta</td></tr><tr><td>2</td><td>Lápis</td></tr><tr><td>3</td><td>Apontador</td></tr><tr><td>4</td><td>Borracha</td></tr><tr><td>5</td><td>Caderno</td></tr></tbody></table></div>
+<div class="tabela-sql"><table><caption>Tabela pedido</caption><thead><tr><th scope="col">pedido_id</th><th scope="col">cliente_id</th><th scope="col">responsavel_id</th><th scope="col">pedido_data</th><th scope="col">transportadora_id</th><th scope="col">produto_id</th><th scope="col">pedido_quantidade</th></tr></thead><tbody><tr><td>1</td><td>4</td><td>5</td><td>2023-07-26</td><td>1</td><td>1</td><td>1</td></tr><tr><td>2</td><td>3</td><td>1</td><td>2023-07-26</td><td>2</td><td>2</td><td>10</td></tr><tr><td>3</td><td>5</td><td>2</td><td>2023-07-26</td><td>3</td><td>3</td><td>5</td></tr><tr><td>4</td><td>1</td><td>4</td><td>2023-07-26</td><td>1</td><td>2</td><td>2</td></tr></tbody></table></div>
+<p>Para mostrar o nome de todos os clientes e os seus pedidos, podemos fazer um LEFT JOIN. Perceba que, se algum cliente não tiver pedidos, ele também aparecerá na lista, pois o LEFT JOIN mostra todos os clientes (tabela da esquerda):</p>
+<div class="code"><pre><code><span class="k">SELECT</span> c.cliente_nome, p.pedido_id
+<span class="k">FROM</span> cliente <span class="k">AS</span> c
+<span class="k">LEFT</span> <span class="k">JOIN</span> pedido <span class="k">AS</span> p
+<span class="k">ON</span> c.cliente_id = p.cliente_id;</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">cliente_nome</th><th scope="col">pedido_id</th></tr></thead><tbody><tr><td>Uianes</td><td>4</td></tr><tr><td>Ana</td><td><i>NULL</i></td></tr><tr><td>José</td><td>2</td></tr><tr><td>Bruno</td><td>1</td></tr><tr><td>Saulo</td><td>3</td></tr></tbody></table></div>
+<p>A cliente Ana não fez nenhum pedido. Por isso, o pedido_id dela aparece como NULL.</p>
+<p>O LEFT JOIN também ajuda a encontrar registros sem correspondência. Para listar somente os clientes que nunca fizeram pedidos:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> c.cliente_nome
+<span class="k">FROM</span> cliente <span class="k">AS</span> c
+<span class="k">LEFT</span> <span class="k">JOIN</span> pedido <span class="k">AS</span> p
+<span class="k">ON</span> c.cliente_id = p.cliente_id
+<span class="k">WHERE</span> p.pedido_id <span class="k">IS</span> <span class="k">NULL</span>;</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">cliente_nome</th></tr></thead><tbody><tr><td>Ana</td></tr></tbody></table></div>
+</article>
+</main>
+<!-- paginacao -->
+<nav class="paginacao" aria-label="Navegação entre capítulos">
+    <a class="anterior" href="34.html" rel="prev"><small>Anterior</small>34. INNER JOIN</a>
+    <a class="proximo" href="36.html" rel="next"><small>Próximo</small>36. RIGHT JOIN</a>
+</nav>
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
+</body>
+</html>

@@ -1,0 +1,584 @@
+# 25. Valores nulos (NULL)
+Como visto no capítulo 9, quando uma coluna não recebe um valor e não tem um valor padrão, o SGBD grava NULL, que significa "sem valor". Também é possível gravar NULL de propósito, com o comando INSERT INTO:
+
+::: preparo alunos
+:::
+
+```sql
+INSERT INTO Alunos (nome_aluno, cidade_aluno)
+VALUES (NULL, NULL);
+```
+
+Perceba que 'NULL' e NULL são coisas diferentes. 'NULL', entre aspas, é um texto com a palavra "NULL". Já NULL, sem aspas, é a ausência de valor. Portanto, para gravar um valor nulo, usamos NULL sem aspas. Resultado:
+
+::: tabela Alunos
+:::
+
+## IS NULL e IS NOT NULL
+Para filtrar valores nulos ou não nulos em um SELECT, usamos:
+- **IS NULL:** retorna os registros em que a coluna é nula;
+- **IS NOT NULL:** retorna os registros em que a coluna não é nula.
+
+!Atenção!  Não é possível comparar com NULL usando `=`. A condição `cidade_aluno = NULL` nunca é verdadeira, nem mesmo para os registros nulos. Use sempre IS NULL.
+
+Exemplo:
+
+```sql resultado
+SELECT * FROM Alunos
+WHERE cidade_aluno IS NULL;
+```
+
+Retorna todas as informações dos alunos que não têm uma cidade cadastrada. Outro exemplo:
+
+```sql resultado
+SELECT * FROM Alunos
+WHERE cidade_aluno IS NOT NULL;
+```
+
+# 26. LIMIT
+A instrução LIMIT é usada para limitar a quantidade de resultados, por exemplo, quando você deseja apenas os X primeiros registros. Sintaxe:
+
+```sql sintaxe
+SELECT coluna1, coluna2, ...
+FROM nomeTabela
+LIMIT número;
+```
+
+::: preparo alunos
+:::
+
+Exemplo:
+
+```sql resultado
+SELECT nome_aluno, cidade_aluno
+FROM Alunos
+ORDER BY id_aluno
+LIMIT 2;
+```
+
+Somente dois alunos são mostrados.
+
+!Atenção!  Sem ORDER BY, o SGBD não garante a ordem dos registros, e um LIMIT pode devolver registros diferentes de uma vez para outra. Por isso, sempre que usar LIMIT, use também ORDER BY.
+
+Caso você utilize WHERE e ORDER BY nesse comando, a ordem é: WHERE, depois ORDER BY e, por último, LIMIT.
+
+```sql resultado
+SELECT nome_aluno, cidade_aluno
+FROM Alunos
+WHERE cidade_aluno = 'Santo Augusto'
+ORDER BY nome_aluno
+LIMIT 2;
+```
+
+Também é possível pular registros com OFFSET. O comando abaixo pula os 2 primeiros e mostra os 2 seguintes, o que é útil para dividir uma lista em páginas:
+
+```sql resultado
+SELECT nome_aluno
+FROM Alunos
+ORDER BY id_aluno
+LIMIT 2 OFFSET 2;
+```
+
+# 27. MIN e MAX
+As funções MIN e MAX servem para retornar, respectivamente, o menor e o maior valor de uma coluna. Considere a seguinte tabela de exemplo:
+
+::: preparo produto_escola
+:::
+
+::: tabela Produto
+:::
+
+Para verificar o menor preço da tabela:
+
+```sql resultado
+SELECT MIN(preco_produto)
+FROM Produto;
+```
+
+Para verificar o maior preço da tabela:
+
+```sql resultado
+SELECT MAX(preco_produto)
+FROM Produto;
+```
+
+!Atenção!  Na versão anterior deste material, a coluna se chamava `preço_produto`, com cedilha. Neste livro, os nomes de tabelas e colunas não usam acentos, como recomendado no capítulo 4.
+
+# 28. COUNT, AVG e SUM
+As funções COUNT, AVG e SUM servem para fazer cálculos com os valores de uma coluna:
+- **COUNT** conta os registros;
+- **AVG** retorna a média dos valores;
+- **SUM** retorna a soma dos valores.
+
+Todas podem ser usadas junto com a cláusula WHERE, que vem logo depois do FROM. Considere a tabela de produtos, agora com um produto sem preço cadastrado:
+
+::: preparo produto_escola
+:::
+
+```sql
+INSERT INTO Produto (nome_produto, preco_produto)
+VALUES ('Régua', NULL);
+```
+
+::: tabela Produto
+:::
+
+Para contar os preços cadastrados:
+
+```sql resultado
+SELECT COUNT(preco_produto)
+FROM Produto;
+```
+
+Isso retorna 4, e não 5, porque a Régua não tem preço. O `COUNT(coluna)` conta apenas os valores que não são nulos. Para contar todos os registros da tabela, usamos `COUNT(*)`:
+
+```sql resultado
+SELECT COUNT(*)
+FROM Produto;
+```
+
+Para contar com uma condição específica:
+
+```sql resultado
+SELECT COUNT(preco_produto)
+FROM Produto
+WHERE preco_produto < 10.00;
+```
+
+Isso retorna 3, pois existem 3 produtos com o preço abaixo de 10,00.
+
+Para verificar a média de preço:
+
+```sql resultado
+SELECT AVG(preco_produto)
+FROM Produto;
+```
+
+Isso retorna 6.875, que é a média dos 4 preços cadastrados.
+
+Para verificar a soma dos preços da tabela:
+
+```sql resultado
+SELECT SUM(preco_produto)
+FROM Produto;
+```
+
+Isso retorna 27.50.
+
+Em todos esses casos, os valores NULL são ignorados. Para contar quantos valores nulos existem, usamos `COUNT(*)` com IS NULL:
+
+```sql resultado
+SELECT COUNT(*)
+FROM Produto
+WHERE preco_produto IS NULL;
+```
+
+# 29. LIKE e caracteres curinga
+O operador LIKE é utilizado junto com os caracteres curinga (em inglês, wildcards), dentro da cláusula WHERE.
+
+Quando escrevemos `WHERE cidade_aluno = 'Santo Augusto'`, somente os valores exatamente iguais a "Santo Augusto" são retornados. E assim surge uma questão: e se você quiser somente as cidades que tenham a letra "s" no nome? Para fazer essa busca, usamos o operador LIKE e um caractere curinga.
+
+Os caracteres curinga são dois:
+- `%` representa nenhum, um ou vários caracteres;
+- `_` representa exatamente um caractere, qualquer que seja.
+
+Sintaxe:
+
+```sql sintaxe
+SELECT coluna1, coluna2, ...
+FROM nomeTabela
+WHERE coluna LIKE padrão;
+```
+
+::: preparo alunos
+:::
+
+Para selecionar somente as cidades com "s" no nome, por exemplo:
+
+```sql resultado
+SELECT DISTINCT cidade_aluno
+FROM Alunos
+WHERE cidade_aluno LIKE '%s%';
+```
+
+Tipos de padrões:
+- `LIKE 's%'`: valores que começam com "s".
+- `LIKE '%s'`: valores que terminam com "s".
+- `LIKE '%s%'`: valores que têm "s" em qualquer posição.
+- `LIKE '_s%'`: valores que têm "s" como segunda letra.
+- `LIKE 's_%'`: valores que começam com "s" e têm pelo menos 2 caracteres.
+- `LIKE 's__%'`: valores que começam com "s" e têm pelo menos 3 caracteres.
+- `LIKE 's_n_o%'`: valores que começam com "s", seguidos de um caractere qualquer, de um "n", de mais um caractere qualquer e de um "o"; depois disso, pode vir qualquer coisa (como em "Santo Augusto").
+- `LIKE 's%o'`: valores que começam com "s" e terminam com "o".
+
+```sql resultado
+SELECT DISTINCT cidade_aluno
+FROM Alunos
+WHERE cidade_aluno LIKE 's_n_o%';
+```
+
+!Atenção!  Com as configurações mais comuns, o LIKE não diferencia letras maiúsculas e minúsculas. Por isso, `'s%'` também encontra "Santo Augusto". Na configuração padrão do MySQL 8 e do MariaDB do XAMPP, ele também ignora a maioria dos acentos: `'%e%'` encontra "Três Passos". Isso depende da colação (collation) da tabela, que define as regras de comparação de textos.
+
+É possível combinar o operador LIKE com NOT. Para mostrar todos os valores que NÃO têm um "s":
+
+```sql resultado
+SELECT DISTINCT cidade_aluno
+FROM Alunos
+WHERE cidade_aluno NOT LIKE '%s%';
+```
+
+# 30. IN
+O operador IN permite verificar se um valor está em uma lista, dentro de um WHERE. Sintaxe:
+
+```sql sintaxe
+SELECT coluna1, coluna2, ...
+FROM nomeTabela
+WHERE coluna IN (valor1, valor2, ...);
+```
+
+::: preparo alunos cidades
+:::
+
+Por exemplo, caso você queira listar somente o nome das pessoas de "Três Passos" e "Tenente Portela":
+
+```sql resultado
+SELECT nome_aluno
+FROM Alunos
+WHERE cidade_aluno IN ('Três Passos', 'Tenente Portela');
+```
+
+Esse comando é uma forma mais curta de escrever `cidade_aluno = 'Três Passos' OR cidade_aluno = 'Tenente Portela'`.
+
+É possível utilizar NOT junto com IN, ou seja, os valores retornados não poderão estar na lista:
+
+```sql resultado
+SELECT nome_aluno
+FROM Alunos
+WHERE cidade_aluno NOT IN ('Três Passos', 'Tenente Portela');
+```
+
+Neste caso, são retornadas as pessoas de qualquer cidade, menos Três Passos e Tenente Portela.
+
+## IN com uma subconsulta
+A lista do IN também pode vir de outra tabela, por meio de uma consulta dentro da consulta (subconsulta). Observe as tabelas "Alunos" e "Cidades":
+
+::: tabela Alunos
+:::
+
+::: tabela Cidades
+:::
+
+Caso você queira mostrar o nome dos alunos, mas somente daqueles cuja cidade apareça na tabela "Cidades", podemos usar o IN:
+
+```sql resultado
+SELECT nome_aluno
+FROM Alunos
+WHERE cidade_aluno IN (SELECT nome_cidade FROM Cidades);
+```
+
+A subconsulta precisa retornar uma única coluna. Ela não cria uma tabela nova: apenas fornece a lista de valores usada para filtrar os alunos. João não aparece porque Tenente Portela não está na tabela "Cidades".
+
+# 31. BETWEEN
+O operador BETWEEN permite verificar se um valor está dentro de um intervalo (numérico, de texto ou de data), dentro de um WHERE. Sintaxe:
+
+```sql sintaxe
+SELECT coluna1, coluna2, ...
+FROM nomeTabela
+WHERE coluna BETWEEN valor1 AND valor2;
+```
+
+O intervalo inclui as duas extremidades. Ou seja, `BETWEEN 10 AND 20` é o mesmo que `>= 10 AND <= 20`. O menor valor deve vir primeiro.
+
+::: preparo produto_escola
+:::
+
+::: tabela Produto
+:::
+
+Por exemplo, caso você queira listar somente os nomes dos produtos com o preço entre 10 e 20:
+
+```sql resultado
+SELECT nome_produto
+FROM Produto
+WHERE preco_produto BETWEEN 10 AND 20;
+```
+
+É possível utilizar NOT junto com BETWEEN, ou seja, os valores retornados não poderão estar no intervalo:
+
+```sql resultado
+SELECT nome_produto
+FROM Produto
+WHERE preco_produto NOT BETWEEN 10 AND 20;
+```
+
+Outra possibilidade é utilizar o IN junto com o BETWEEN:
+
+```sql resultado
+SELECT *
+FROM Produto
+WHERE preco_produto BETWEEN 1 AND 10
+  AND id_produto IN (1, 2, 3);
+```
+
+Neste caso, são retornados somente os produtos com preço entre 1 e 10 e com ID 1, 2 ou 3.
+
+## Intervalos de datas e de textos
+Também é possível utilizar intervalos de data e de texto. Sintaxe com datas:
+
+```sql sintaxe
+SELECT coluna1, coluna2, ...
+FROM nomeTabela
+WHERE coluna BETWEEN 'AAAA-MM-DD' AND 'AAAA-MM-DD';
+```
+
+No caso de textos, a comparação segue a ordem alfabética, e o primeiro valor deve ser o que vem antes no alfabeto. Exemplo:
+
+```sql resultado
+SELECT nome_produto
+FROM Produto
+WHERE nome_produto BETWEEN 'Borracha' AND 'Caneta';
+```
+
+Resultado: Borracha, Caderno e Caneta. Se os valores fossem invertidos (`BETWEEN 'Caneta' AND 'Borracha'`), nenhum produto seria retornado.
+
+# 32. Apelidos (aliases)
+Você percebeu que, quando utilizamos COUNT, AVG ou SUM, o título da coluna do resultado aparece como `COUNT(nome_atributo)`. Caso você queira mudar esse título, utilizamos um apelido (em inglês, alias; no plural, aliases).
+
+Um apelido dá um nome temporário para uma coluna ou tabela, utilizando a palavra-chave AS. Ele vale apenas durante aquela consulta.
+
+```sql sintaxe
+SELECT coluna1 AS novoNome1, coluna2 AS novoNome2, ...
+FROM nomeTabela;
+```
+
+::: preparo alunos_bairro
+:::
+
+Exemplo:
+
+```sql resultado
+SELECT COUNT(id_aluno) AS "Contagem de cadastros"
+FROM Alunos;
+```
+
+**Observação:** caso o apelido contenha espaços ou acentos, ele deve ser escrito entre aspas duplas (ou entre crases: `` ` ``).
+
+Os apelidos também podem ser usados para nomear tabelas, o que é extremamente útil ao criarmos JOINS (a partir do capítulo 33).
+
+```sql sintaxe
+SELECT coluna1, coluna2, ...
+FROM nomeTabela AS novoNomeTabela;
+```
+
+Exemplo:
+
+```sql resultado
+SELECT a.nome_aluno, a.cidade_aluno
+FROM Alunos AS a;
+```
+
+Por fim, observe a seguinte tabela:
+
+::: tabela Alunos
+:::
+
+Podemos utilizar um apelido para nomear a junção de várias colunas. Exemplo:
+
+```sql resultado
+SELECT nome_aluno, CONCAT_WS(', ', bairro_aluno, cidade_aluno) AS "Endereço"
+FROM Alunos;
+```
+
+A função CONCAT_WS serve para unir valores. O primeiro argumento é o separador: neste caso, uma vírgula seguida de um espaço, que aparece entre o bairro e a cidade.
+
+# 33. JOINS
+Uma cláusula JOIN une duas tabelas relacionadas entre si, geralmente pela chave primária (PK) de uma e pela chave estrangeira (FK) da outra. Assim, é possível combinar as informações das duas tabelas em uma única consulta.
+
+```sql sintaxe
+SELECT nomeTabela1.coluna, nomeTabela2.coluna
+FROM nomeTabela1
+TIPO JOIN nomeTabela2 ON nomeTabela1.PKTabela1 = nomeTabela2.FKTabela2;
+```
+
+Tipos de JOIN:
+- **INNER JOIN:** retorna somente os registros que têm correspondência nas duas tabelas.
+- **LEFT JOIN:** retorna todos os registros da primeira tabela (a da esquerda) e, da segunda tabela (a da direita), somente os correspondentes. Quando não há correspondência, as colunas da segunda tabela aparecem como NULL.
+- **RIGHT JOIN:** retorna todos os registros da segunda tabela (a da direita) e, da primeira, somente os correspondentes.
+- **CROSS JOIN:** combina cada registro da primeira tabela com cada registro da segunda (produto cartesiano). Se uma tabela tem 3 registros e a outra tem 4, o resultado tem 3 × 4 = 12 registros.
+
+Representações:
+
+::: html
+<div class="venn-grade">
+<figure class="venn">
+<svg viewBox="0 0 200 120" role="img" aria-labelledby="v1t"><title id="v1t">INNER JOIN: dois círculos, A e B, com apenas a área em comum destacada.</title>
+<defs><clipPath id="v1c"><circle cx="122" cy="60" r="48"/></clipPath></defs>
+<circle cx="78" cy="60" r="48" class="venn-fundo"/><circle cx="122" cy="60" r="48" class="venn-fundo"/>
+<circle cx="78" cy="60" r="48" class="venn-cheio" clip-path="url(#v1c)"/>
+<circle cx="78" cy="60" r="48" class="venn-linha"/><circle cx="122" cy="60" r="48" class="venn-linha"/>
+<text x="52" y="65" class="venn-texto">A</text><text x="140" y="65" class="venn-texto">B</text></svg>
+<figcaption>INNER JOIN</figcaption></figure>
+<figure class="venn">
+<svg viewBox="0 0 200 120" role="img" aria-labelledby="v2t"><title id="v2t">LEFT JOIN: dois círculos, A e B, com todo o círculo A destacado, inclusive a área em comum.</title>
+<circle cx="122" cy="60" r="48" class="venn-fundo"/><circle cx="78" cy="60" r="48" class="venn-cheio"/>
+<circle cx="78" cy="60" r="48" class="venn-linha"/><circle cx="122" cy="60" r="48" class="venn-linha"/>
+<text x="52" y="65" class="venn-texto">A</text><text x="140" y="65" class="venn-texto">B</text></svg>
+<figcaption>LEFT JOIN</figcaption></figure>
+<figure class="venn">
+<svg viewBox="0 0 200 120" role="img" aria-labelledby="v3t"><title id="v3t">RIGHT JOIN: dois círculos, A e B, com todo o círculo B destacado, inclusive a área em comum.</title>
+<circle cx="78" cy="60" r="48" class="venn-fundo"/><circle cx="122" cy="60" r="48" class="venn-cheio"/>
+<circle cx="78" cy="60" r="48" class="venn-linha"/><circle cx="122" cy="60" r="48" class="venn-linha"/>
+<text x="52" y="65" class="venn-texto">A</text><text x="140" y="65" class="venn-texto">B</text></svg>
+<figcaption>RIGHT JOIN</figcaption></figure>
+<figure class="venn">
+<svg viewBox="0 0 200 120" role="img" aria-labelledby="v4t"><title id="v4t">CROSS JOIN: os registros 1, 2 e 3 da tabela A ligados por linhas a cada um dos registros x e y da tabela B, formando 6 combinações.</title>
+<g class="venn-linha"><line x1="56" y1="30" x2="144" y2="45"/><line x1="56" y1="30" x2="144" y2="80"/><line x1="56" y1="60" x2="144" y2="45"/><line x1="56" y1="60" x2="144" y2="80"/><line x1="56" y1="90" x2="144" y2="45"/><line x1="56" y1="90" x2="144" y2="80"/></g>
+<g class="venn-cheio"><circle cx="50" cy="30" r="9"/><circle cx="50" cy="60" r="9"/><circle cx="50" cy="90" r="9"/><circle cx="150" cy="45" r="9"/><circle cx="150" cy="80" r="9"/></g>
+<text x="20" y="65" class="venn-texto">A</text><text x="170" y="67" class="venn-texto">B</text></svg>
+<figcaption>CROSS JOIN</figcaption></figure>
+</div>
+:::
+
+!Atenção!  Outros SGBDs têm também o FULL OUTER JOIN, que traz todos os registros das duas tabelas. O MySQL e o MariaDB não têm esse comando. Para obter o mesmo resultado, une-se um LEFT JOIN e um RIGHT JOIN com UNION (capítulo 39).
+
+Nos próximos capítulos, cada tipo de JOIN é apresentado com exemplos.
+
+# 34. INNER JOIN
+O INNER JOIN retorna somente os registros que têm correspondência nas duas tabelas. Sintaxe:
+
+```sql sintaxe
+SELECT nomeTabela1.coluna1, nomeTabela2.coluna2, ...
+FROM nomeTabela1
+INNER JOIN nomeTabela2
+ON nomeTabela1.PK = nomeTabela2.FK;
+```
+
+::: preparo alunos medias
+:::
+
+Exemplo, com as tabelas "Alunos" e "Medias":
+
+::: tabela Alunos
+:::
+
+::: tabela Medias
+:::
+
+Para mostrar o nome e a média de cada aluno, podemos fazer um INNER JOIN:
+
+```sql resultado
+SELECT a.nome_aluno, m.media
+FROM Alunos AS a
+INNER JOIN Medias AS m
+ON a.id_aluno = m.id_aluno;
+```
+
+Repare no uso dos apelidos (capítulo 32): "a" representa a tabela Alunos e "m", a tabela Medias. Assim, `a.id_aluno` é o id_aluno da tabela Alunos, e `m.id_aluno`, o da tabela Medias.
+
+Caso você precise juntar três tabelas (ou mais), basta acrescentar outro JOIN:
+
+```sql sintaxe
+SELECT a.coluna, b.coluna, c.coluna
+FROM tabela1 AS a
+INNER JOIN tabela2 AS b ON a.PK = b.FK
+INNER JOIN tabela3 AS c ON a.PK = c.FK;
+```
+
+Exemplo, juntando Alunos, Medias e Nota:
+
+::: preparo nota
+:::
+
+```sql resultado
+SELECT a.nome_aluno, m.media, n.disciplina_nome, n.nota
+FROM Alunos AS a
+INNER JOIN Medias AS m ON a.id_aluno = m.id_aluno
+INNER JOIN Nota AS n ON a.id_aluno = n.id_aluno
+ORDER BY n.nota_id;
+```
+
+Somente aparecem os alunos que têm registros nas três tabelas.
+
+# 35. LEFT JOIN
+O LEFT JOIN retorna todos os registros da primeira tabela (a da esquerda) e, da segunda tabela (a da direita), somente os que têm correspondência. Sintaxe:
+
+```sql sintaxe
+SELECT nomeTabela1.coluna, nomeTabela2.coluna
+FROM nomeTabela1
+LEFT JOIN nomeTabela2
+ON nomeTabela1.PK = nomeTabela2.FK;
+```
+
+Nos próximos capítulos, vamos usar uma nova base de dados, de uma pequena loja. Observe as tabelas:
+
+::: preparo loja
+:::
+
+::: tabela cliente
+:::
+
+::: tabela responsavel
+:::
+
+::: tabela transportadora
+:::
+
+::: tabela produto
+:::
+
+::: tabela pedido
+:::
+
+Para mostrar o nome de todos os clientes e os seus pedidos, podemos fazer um LEFT JOIN. Perceba que, se algum cliente não tiver pedidos, ele também aparecerá na lista, pois o LEFT JOIN mostra todos os clientes (tabela da esquerda):
+
+```sql resultado
+SELECT c.cliente_nome, p.pedido_id
+FROM cliente AS c
+LEFT JOIN pedido AS p
+ON c.cliente_id = p.cliente_id;
+```
+
+A cliente Ana não fez nenhum pedido. Por isso, o pedido_id dela aparece como NULL.
+
+O LEFT JOIN também ajuda a encontrar registros sem correspondência. Para listar somente os clientes que nunca fizeram pedidos:
+
+```sql resultado
+SELECT c.cliente_nome
+FROM cliente AS c
+LEFT JOIN pedido AS p
+ON c.cliente_id = p.cliente_id
+WHERE p.pedido_id IS NULL;
+```
+
+# 36. RIGHT JOIN
+O RIGHT JOIN retorna todos os registros da segunda tabela (a da direita) e, da primeira tabela (a da esquerda), somente os que têm correspondência. Sintaxe:
+
+```sql sintaxe
+SELECT nomeTabela1.coluna, nomeTabela2.coluna
+FROM nomeTabela1
+RIGHT JOIN nomeTabela2
+ON nomeTabela1.FKTabela2 = nomeTabela2.PKTabela2;
+```
+
+::: preparo loja
+:::
+
+Para mostrar o ID dos pedidos e o nome de todos os responsáveis, podemos fazer um RIGHT JOIN. Perceba que, se algum responsável não tiver pedidos, ele também aparecerá na lista, pois o RIGHT JOIN mostra todos os responsáveis (tabela da direita):
+
+```sql resultado
+SELECT p.pedido_id, r.responsavel_nome
+FROM pedido AS p
+RIGHT JOIN responsavel AS r
+ON p.responsavel_id = r.responsavel_id;
+```
+
+O responsável Bernardo não atendeu nenhum pedido, por isso o pedido_id dele aparece como NULL.
+
+O mesmo resultado pode ser obtido com um LEFT JOIN, trocando a ordem das tabelas. Por isso, na prática, o LEFT JOIN é mais usado:
+
+```sql resultado
+SELECT p.pedido_id, r.responsavel_nome
+FROM responsavel AS r
+LEFT JOIN pedido AS p
+ON p.responsavel_id = r.responsavel_id;
+```

@@ -1,0 +1,163 @@
+# 50. Funções do MySQL
+O MySQL tem muitas funções prontas. Elas são usadas dentro de um SELECT (e também em WHERE, UPDATE, etc.) e sempre retornam um valor. Para testar qualquer uma, basta escrever `SELECT` seguido do exemplo, sem precisar de uma tabela:
+
+```sql resultado
+SELECT UPPER('santo augusto') AS exemplo;
+```
+
+As listas abaixo trazem as principais funções, com um exemplo de uso e o resultado obtido ao executá-lo no MySQL 8. Todos os exemplos também foram testados no MariaDB e deram o mesmo resultado. As funções que dependem do momento da execução (como NOW) ou do servidor (como VERSION) estão indicadas.
+
+## Funções de texto
+::: funcoes
+ASCII | Retorna o código numérico do primeiro caractere de um texto. | ASCII('A')
+CHAR_LENGTH | Retorna a quantidade de caracteres de um texto. | CHAR_LENGTH('Três')
+CHARACTER_LENGTH | O mesmo que CHAR_LENGTH. | CHARACTER_LENGTH('Três')
+CONCAT | Junta dois ou mais textos. | CONCAT('Santo', ' ', 'Augusto')
+CONCAT_WS | Junta dois ou mais textos, colocando um separador entre eles (o primeiro argumento). | CONCAT_WS(', ', 'Centro', 'Crissiumal')
+FIELD | Retorna a posição de um valor dentro de uma lista de valores (0 se não estiver nela). | FIELD('b', 'a', 'b', 'c')
+FIND_IN_SET | Retorna a posição de um texto dentro de uma lista separada por vírgulas. | FIND_IN_SET('b', 'a,b,c')
+FORMAT | Formata um número com separador de milhar e a quantidade de casas decimais indicada. Sem o terceiro argumento, usa o padrão americano (1,234,567.89). Com 'pt_BR', o MySQL usa vírgula decimal, mas não separa os milhares; 'de_DE' produz o formato usado no Brasil. | FORMAT(1234567.891, 2, 'de_DE')
+INSERT | Insere um texto dentro de outro, a partir de uma posição, substituindo a quantidade de caracteres indicada. | INSERT('Banco Dados', 7, 0, 'de ')
+INSTR | Retorna a posição em que um texto aparece pela primeira vez dentro de outro. | INSTR('Santo Augusto', 'Augusto')
+LCASE | Converte um texto para letras minúsculas. | LCASE('MySQL')
+LEFT | Retorna a quantidade indicada de caracteres, a partir da esquerda. | LEFT('Crissiumal', 5)
+LENGTH | Retorna o tamanho de um texto em bytes. Letras acentuadas ocupam 2 bytes em utf8mb4. | LENGTH('Três')
+LOCATE | Retorna a posição da primeira ocorrência de um texto dentro de outro. | LOCATE('a', 'Banana')
+LOWER | Converte um texto para letras minúsculas. | LOWER('MySQL')
+LPAD | Completa um texto pela esquerda, repetindo outro texto, até atingir o tamanho indicado. | LPAD('7', 3, '0')
+LTRIM | Remove os espaços do início de um texto. | LTRIM('   texto')
+MID | Retorna um trecho de um texto, a partir de uma posição e com um tamanho. | MID('Santo Augusto', 7, 3)
+POSITION | Retorna a posição da primeira ocorrência de um texto dentro de outro. | POSITION('g' IN 'Augusto')
+REPEAT | Repete um texto a quantidade de vezes indicada. | REPEAT('ab', 3)
+REPLACE | Troca, em um texto, todas as ocorrências de um trecho por outro. | REPLACE('Banana', 'a', 'o')
+REVERSE | Inverte a ordem dos caracteres de um texto. | REVERSE('SQL')
+RIGHT | Retorna a quantidade indicada de caracteres, a partir da direita. | RIGHT('Crissiumal', 5)
+RPAD | Completa um texto pela direita, repetindo outro texto, até atingir o tamanho indicado. | RPAD('7', 3, '0')
+RTRIM | Remove os espaços do final de um texto. | RTRIM('texto   ')
+SPACE | Retorna um texto formado pela quantidade indicada de espaços. | CONCAT('[', SPACE(3), ']')
+STRCMP | Compara dois textos: retorna 0 se forem iguais, -1 se o primeiro vier antes na ordem alfabética e 1 se vier depois. | STRCMP('Ana', 'Bruno')
+SUBSTR | Retorna um trecho de um texto, a partir de uma posição e com um tamanho. | SUBSTR('Santo Augusto', 1, 5)
+SUBSTRING | O mesmo que SUBSTR. | SUBSTRING('Santo Augusto', 7)
+SUBSTRING_INDEX | Retorna a parte de um texto que vem antes da enésima ocorrência de um separador. | SUBSTRING_INDEX('www.elecbra.site', '.', 2)
+TRIM | Remove os espaços do início e do fim de um texto. | CONCAT('[', TRIM('  texto  '), ']')
+UCASE | Converte um texto para letras maiúsculas. | UCASE('mysql')
+UPPER | Converte um texto para letras maiúsculas. | UPPER('mysql')
+:::
+
+## Funções numéricas
+::: funcoes
+ABS | Retorna o valor absoluto de um número (sem o sinal). | ABS(-7)
+ACOS | Retorna o arco cosseno de um número, em radianos. | ACOS(1)
+ASIN | Retorna o arco seno de um número, em radianos. | ASIN(0)
+ATAN | Retorna o arco tangente de um número, em radianos. | ATAN(0)
+ATAN2 | Retorna o arco tangente de dois números (y, x), em radianos. | ROUND(ATAN2(1, 1), 4)
+AVG | Retorna a média de uma coluna (capítulo 28). |
+CEIL | Arredonda um número para cima, até o inteiro mais próximo. | CEIL(4.1)
+CEILING | O mesmo que CEIL. | CEILING(4.1)
+COS | Retorna o cosseno de um ângulo em radianos. | COS(0)
+COT | Retorna a cotangente de um ângulo em radianos. | ROUND(COT(1), 4)
+COUNT | Conta os registros de uma consulta (capítulo 28). |
+DEGREES | Converte um ângulo de radianos para graus. | DEGREES(PI())
+DIV | Faz uma divisão inteira, descartando as casas decimais. | 7 DIV 2
+EXP | Retorna o número de Euler (e ≈ 2,718) elevado ao número indicado. | ROUND(EXP(1), 4)
+FLOOR | Arredonda um número para baixo, até o inteiro mais próximo. | FLOOR(4.9)
+GREATEST | Retorna o maior valor de uma lista. | GREATEST(3, 10, 7)
+LEAST | Retorna o menor valor de uma lista. | LEAST(3, 10, 7)
+LN | Retorna o logaritmo natural (base e) de um número. | ROUND(LN(10), 4)
+LOG | Com um número, retorna o logaritmo natural. Com dois, retorna o logaritmo do segundo na base indicada pelo primeiro. | LOG(2, 8)
+LOG10 | Retorna o logaritmo de base 10 de um número. | LOG10(1000)
+LOG2 | Retorna o logaritmo de base 2 de um número. | LOG2(8)
+MAX | Retorna o maior valor de uma coluna (capítulo 27). |
+MIN | Retorna o menor valor de uma coluna (capítulo 27). |
+MOD | Retorna o resto de uma divisão. | MOD(7, 2)
+PI | Retorna o valor de π. | PI()
+POW | Eleva um número a uma potência. | POW(2, 10)
+POWER | O mesmo que POW. | POWER(2, 10)
+RADIANS | Converte um ângulo de graus para radianos. | ROUND(RADIANS(180), 4)
+RAND | Retorna um número aleatório entre 0 e 1. | ~RAND()
+ROUND | Arredonda um número para a quantidade de casas decimais indicada. | ROUND(3.14159, 2)
+SIGN | Retorna o sinal de um número: -1 (negativo), 0 ou 1 (positivo). | SIGN(-15)
+SIN | Retorna o seno de um ângulo em radianos. | SIN(0)
+SQRT | Retorna a raiz quadrada de um número. | SQRT(81)
+SUM | Retorna a soma de uma coluna (capítulo 28). |
+TAN | Retorna a tangente de um ângulo em radianos. | TAN(0)
+TRUNCATE | Corta um número na quantidade de casas decimais indicada, sem arredondar. | TRUNCATE(3.789, 1)
+:::
+
+## Funções de data e hora
+::: funcoes
+ADDDATE | Soma um intervalo a uma data. | ADDDATE('2023-07-25', INTERVAL 10 DAY)
+ADDTIME | Soma um tempo a uma hora (ou data e hora). | ADDTIME('10:00:00', '01:30:00')
+CURDATE | Retorna a data atual. | ~CURDATE()
+CURRENT_DATE | O mesmo que CURDATE. | ~CURRENT_DATE
+CURRENT_TIME | Retorna a hora atual. | ~CURRENT_TIME
+CURRENT_TIMESTAMP | Retorna a data e a hora atuais. | ~CURRENT_TIMESTAMP
+CURTIME | O mesmo que CURRENT_TIME. | ~CURTIME()
+DATE | Extrai a data de um valor de data e hora. | DATE('2023-07-25 14:30:00')
+DATEDIFF | Retorna o número de dias entre duas datas (a primeira menos a segunda). | DATEDIFF('2023-12-25', '2023-07-25')
+DATE_ADD | Soma um intervalo a uma data. | DATE_ADD('2023-07-25', INTERVAL 1 MONTH)
+DATE_FORMAT | Formata uma data conforme um modelo. `%d` é o dia, `%m` o mês e `%Y` o ano com 4 dígitos. | DATE_FORMAT('2023-07-25', '%d/%m/%Y')
+DATE_SUB | Subtrai um intervalo de uma data. | DATE_SUB('2023-07-25', INTERVAL 1 YEAR)
+DAY | Retorna o dia do mês de uma data. | DAY('2023-07-25')
+DAYNAME | Retorna o nome do dia da semana (em inglês, por padrão). | DAYNAME('2023-07-25')
+DAYOFMONTH | Retorna o dia do mês de uma data. | DAYOFMONTH('2023-07-25')
+DAYOFWEEK | Retorna o número do dia da semana, de 1 (domingo) a 7 (sábado). | DAYOFWEEK('2023-07-25')
+DAYOFYEAR | Retorna o número do dia dentro do ano (de 1 a 366). | DAYOFYEAR('2023-07-25')
+EXTRACT | Extrai uma parte de uma data (ano, mês, dia, hora…). | EXTRACT(MONTH FROM '2023-07-25')
+FROM_DAYS | Converte um número de dias, contados a partir do ano 0, em uma data. | FROM_DAYS(739091)
+HOUR | Retorna a hora de um horário. | HOUR('14:30:15')
+LAST_DAY | Retorna a data do último dia do mês de uma data. | LAST_DAY('2024-02-10')
+LOCALTIME | Retorna a data e a hora atuais, no fuso horário da conexão. | ~LOCALTIME
+LOCALTIMESTAMP | O mesmo que LOCALTIME. | ~LOCALTIMESTAMP
+MAKEDATE | Monta uma data a partir de um ano e do número do dia dentro desse ano. | MAKEDATE(2023, 206)
+MAKETIME | Monta um horário a partir da hora, dos minutos e dos segundos. | MAKETIME(14, 30, 0)
+MICROSECOND | Retorna os microssegundos de um horário. | MICROSECOND('14:30:15.000250')
+MINUTE | Retorna os minutos de um horário. | MINUTE('14:30:15')
+MONTH | Retorna o mês de uma data. | MONTH('2023-07-25')
+MONTHNAME | Retorna o nome do mês (em inglês, por padrão). | MONTHNAME('2023-07-25')
+NOW | Retorna a data e a hora atuais. | ~NOW()
+PERIOD_ADD | Soma meses a um período escrito como AAAAMM. | PERIOD_ADD(202307, 6)
+PERIOD_DIFF | Retorna a quantidade de meses entre dois períodos escritos como AAAAMM. | PERIOD_DIFF(202312, 202307)
+QUARTER | Retorna o trimestre de uma data (de 1 a 4). | QUARTER('2023-07-25')
+SECOND | Retorna os segundos de um horário. | SECOND('14:30:15')
+SEC_TO_TIME | Converte uma quantidade de segundos em horário. | SEC_TO_TIME(5400)
+STR_TO_DATE | Converte um texto em data, seguindo um modelo. | STR_TO_DATE('25/07/2023', '%d/%m/%Y')
+SUBDATE | Subtrai um intervalo de uma data. | SUBDATE('2023-07-25', INTERVAL 5 DAY)
+SUBTIME | Subtrai um tempo de uma hora (ou data e hora). | SUBTIME('10:00:00', '00:45:00')
+SYSDATE | Retorna a data e a hora do momento exato em que a função é executada. | ~SYSDATE()
+TIME | Extrai o horário de um valor de data e hora. | TIME('2023-07-25 14:30:15')
+TIME_FORMAT | Formata um horário conforme um modelo. | TIME_FORMAT('14:30:15', '%Hh%i')
+TIME_TO_SEC | Converte um horário em quantidade de segundos. | TIME_TO_SEC('01:30:00')
+TIMEDIFF | Retorna a diferença entre dois horários (ou datas e horas). | TIMEDIFF('14:30:00', '12:00:00')
+TIMESTAMP | Monta um valor de data e hora a partir de uma data (e, opcionalmente, de um horário). | TIMESTAMP('2023-07-25', '14:30:00')
+TO_DAYS | Retorna o número de dias entre o ano 0 e uma data. | TO_DAYS('2023-07-25')
+WEEK | Retorna o número da semana do ano. | WEEK('2023-07-25')
+WEEKDAY | Retorna o número do dia da semana, de 0 (segunda-feira) a 6 (domingo). | WEEKDAY('2023-07-25')
+WEEKOFYEAR | Retorna o número da semana do ano, de 1 a 53, contando a semana a partir da segunda-feira. | WEEKOFYEAR('2023-07-25')
+YEAR | Retorna o ano de uma data. | YEAR('2023-07-25')
+YEARWEEK | Retorna o ano e o número da semana juntos. | YEARWEEK('2023-07-25')
+:::
+
+Para que os nomes de dias e meses apareçam em português, execute antes `SET lc_time_names = 'pt_BR';`.
+
+## Funções avançadas
+::: funcoes
+BIN | Retorna a representação binária de um número. | BIN(10)
+CASE | Retorna um valor conforme uma lista de condições (capítulo 45). | CASE WHEN 5 > 3 THEN 'sim' ELSE 'não' END
+CAST | Converte um valor para outro tipo. | CAST('2023-07-25' AS DATE)
+COALESCE | Retorna o primeiro valor que não é NULL de uma lista (capítulo 46). | COALESCE(NULL, 'Ana')
+CONNECTION_ID | Retorna o número de identificação da conexão atual. | @CONNECTION_ID()
+CONV | Converte um número de uma base numérica para outra. | CONV('ff', 16, 10)
+CONVERT | Converte um valor para outro tipo, como o CAST, ou para outro conjunto de caracteres. | CONVERT('42', SIGNED)
+CURRENT_USER | Retorna o usuário e o endereço (host) usados pelo servidor para verificar as permissões da conexão. | @CURRENT_USER()
+DATABASE | Retorna o nome da base de dados em uso. | DATABASE()
+IF | Retorna um valor se a condição for verdadeira e outro se for falsa. | IF(10 > 5, 'maior', 'menor')
+IFNULL | Retorna o segundo valor se o primeiro for NULL; caso contrário, retorna o primeiro (capítulo 46). | IFNULL(NULL, 'vazio')
+ISNULL | Retorna 1 se o valor for NULL e 0 se não for. | ISNULL(NULL)
+LAST_INSERT_ID | Retorna o último valor gerado por um AUTO_INCREMENT na conexão atual. | @LAST_INSERT_ID()
+NULLIF | Retorna NULL se os dois valores forem iguais; caso contrário, retorna o primeiro. | NULLIF(5, 5)
+SESSION_USER | Retorna o usuário e o endereço (host) informados pelo cliente ao se conectar. | @SESSION_USER()
+SYSTEM_USER | O mesmo que SESSION_USER. | @SYSTEM_USER()
+USER | O mesmo que SESSION_USER. | @USER()
+VERSION | Retorna a versão do servidor. No XAMPP, o resultado indica MariaDB. | @VERSION()
+:::

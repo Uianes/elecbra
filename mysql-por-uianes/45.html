@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>45. CASE | MySQL por Uianes | ELECBRA</title>
+<meta name="description" content="Uma introdução ao MySQL, uma das linguagens SQL mais conhecidas do mundo.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<link rel="stylesheet" href="livro.css">
+<!-- navegacao -->
+<link rel="prev" href="44.html">
+<link rel="next" href="46.html">
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
+</head>
+<body>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">MySQL por Uianes</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+  <h1>45. CASE</h1>
+  <div id="autor">
+    <small>Escrito por Uianes Luiz Rockenbach Biondo.<br>Revisado em 06 dez. 2026.</small>
+  </div>
+<p>A expressão CASE verifica uma lista de condições e retorna um valor conforme a primeira condição verdadeira. Se nenhuma for verdadeira, retorna o valor do ELSE (ou NULL, se não houver ELSE). Sintaxe:</p>
+<div class="code"><pre><code><span class="k">CASE</span>
+  <span class="k">WHEN</span> condição1 <span class="k">THEN</span> resultado1
+  <span class="k">WHEN</span> condição2 <span class="k">THEN</span> resultado2
+  <span class="k">WHEN</span> condição3 <span class="k">THEN</span> resultado3
+  ...
+  <span class="k">ELSE</span> resultadoX
+<span class="k">END</span></code></pre></div>
+<p>Dentro de um SELECT, o CASE é uma parte do comando, por isso não leva ponto e vírgula depois do END.</p>
+<p>Exemplo, classificando os pedidos pela quantidade de unidades:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> pedido.pedido_id, produto.produto_nome, pedido.pedido_quantidade,
+  <span class="k">CASE</span>
+    <span class="k">WHEN</span> pedido.pedido_quantidade &gt;= 10 <span class="k">THEN</span> <span class="s">'10 unidades ou mais'</span>
+    <span class="k">WHEN</span> pedido.pedido_quantidade &gt; 1 <span class="k">THEN</span> <span class="s">'Mais de uma unidade'</span>
+    <span class="k">ELSE</span> <span class="s">'Uma unidade'</span>
+  <span class="k">END</span> <span class="k">AS</span> <span class="s">"Situação do pedido"</span>
+<span class="k">FROM</span> pedido
+<span class="k">INNER</span> <span class="k">JOIN</span> produto
+<span class="k">ON</span> pedido.produto_id = produto.produto_id
+<span class="k">ORDER</span> <span class="k">BY</span> pedido.pedido_id;</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">pedido_id</th><th scope="col">produto_nome</th><th scope="col">pedido_quantidade</th><th scope="col">Situação do pedido</th></tr></thead><tbody><tr><td>1</td><td>Caneta</td><td>1</td><td>Uma unidade</td></tr><tr><td>2</td><td>Lápis</td><td>10</td><td>10 unidades ou mais</td></tr><tr><td>3</td><td>Apontador</td><td>5</td><td>Mais de uma unidade</td></tr><tr><td>4</td><td>Lápis</td><td>2</td><td>Mais de uma unidade</td></tr></tbody></table></div>
+<p>As condições são verificadas em ordem. Por isso, a condição <code>&gt;= 10</code> vem antes da <code>&gt; 1</code>: se a ordem fosse invertida, o pedido de 10 unidades cairia em "Mais de uma unidade".</p>
+</article>
+</main>
+<!-- paginacao -->
+<nav class="paginacao" aria-label="Navegação entre capítulos">
+    <a class="anterior" href="44.html" rel="prev"><small>Anterior</small>44. INSERT SELECT</a>
+    <a class="proximo" href="46.html" rel="next"><small>Próximo</small>46. Funções para valores nulos</a>
+</nav>
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
+</body>
+</html>

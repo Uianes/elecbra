@@ -1,0 +1,85 @@
+<!doctype html>
+<!--
+  MODELO DE CAPÍTULO DO ELECBRA
+
+  Como usar:
+  1. Copie este arquivo para a pasta do livro (ex.: licoes-de-logica/4.html).
+  2. Escreva o texto dentro de <article id="texto"> … </article>.
+  3. Adicione o link do capítulo no sumário (index.html do livro).
+  4. Rode:  python3 ferramentas/atualizar.py
+     (isso preenche o título da aba e os botões "Anterior" e "Próximo").
+  5. Apague este comentário.
+
+  Os caminhos abaixo começam com "../" porque o capítulo fica uma pasta
+  abaixo da raiz. Em subpastas mais fundas, use "../../".
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Título do capítulo</title>
+<meta name="description" content="Uma frase sobre o livro ou o capítulo.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<!-- navegacao -->
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
+</head>
+<body>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">Nome do livro</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+  <h1>4. Título do capítulo</h1>
+  <div id="autor">
+    <small>Escrito por Uianes Luiz Rockenbach Biondo.<br>Última atualização em 01 dez. 2026</small>
+  </div>
+
+  <p>Parágrafo comum.</p>
+
+  <h2>Uma seção do capítulo</h2>
+
+  <div class="code">
+    <p>Bloco destacado. Serve para exemplos e explicações em caixa.</p>
+    <code><span>SELECT</span> * <span>FROM</span> Cliente;</code><br>
+    <code style="padding-left: 20px;">linha recuada</code>
+  </div>
+
+  <p><span id="alerta">Cuidado!</span> Texto de alerta. <em>Termo em destaque</em>.</p>
+
+  <img src="../assets/images/nome-da-imagem.png" alt="Descreva o que a imagem mostra para quem não pode vê-la.">
+
+  <table>
+    <thead><tr><th>Coluna</th><th>Coluna</th></tr></thead>
+    <tbody><tr><td>valor</td><td>valor</td></tr></tbody>
+  </table>
+</article>
+</main>
+<!-- paginacao -->
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
+</body>
+</html>

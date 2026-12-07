@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>46. Funções para valores nulos | MySQL por Uianes | ELECBRA</title>
+<meta name="description" content="Uma introdução ao MySQL, uma das linguagens SQL mais conhecidas do mundo.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<link rel="stylesheet" href="livro.css">
+<!-- navegacao -->
+<link rel="prev" href="45.html">
+<link rel="next" href="47.html">
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
+</head>
+<body>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">MySQL por Uianes</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+  <h1>46. Funções para valores nulos</h1>
+  <div id="autor">
+    <small>Escrito por Uianes Luiz Rockenbach Biondo.<br>Revisado em 06 dez. 2026.</small>
+  </div>
+<p>As funções IFNULL() e COALESCE() são utilizadas para lidar com valores nulos em consultas e expressões. As duas retornam um valor alternativo quando o valor original é NULL.</p>
+<p>Exemplo, com a tabela "produto", que tem um produto sem nome:</p>
+<div class="tabela-sql"><table><caption>Tabela produto</caption><thead><tr><th scope="col">produto_id</th><th scope="col">produto_nome</th></tr></thead><tbody><tr><td>1</td><td>Caneta</td></tr><tr><td>2</td><td>Lápis</td></tr><tr><td>3</td><td>Apontador</td></tr><tr><td>4</td><td>Borracha</td></tr><tr><td>5</td><td>Caderno</td></tr><tr><td>6</td><td><i>NULL</i></td></tr><tr><td>7</td><td>Corretivo</td></tr></tbody></table></div>
+<p>Para mostrar o texto "Nome não cadastrado" no lugar do valor NULL:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> <span class="k">IFNULL</span>(produto_nome, <span class="s">'Nome não cadastrado'</span>) <span class="k">AS</span> produto
+<span class="k">FROM</span> produto;</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">produto</th></tr></thead><tbody><tr><td>Caneta</td></tr><tr><td>Lápis</td></tr><tr><td>Apontador</td></tr><tr><td>Borracha</td></tr><tr><td>Caderno</td></tr><tr><td>Nome não cadastrado</td></tr><tr><td>Corretivo</td></tr></tbody></table></div>
+<p>Alternativa:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> <span class="k">COALESCE</span>(produto_nome, <span class="s">'Nome não cadastrado'</span>) <span class="k">AS</span> produto
+<span class="k">FROM</span> produto;</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">produto</th></tr></thead><tbody><tr><td>Caneta</td></tr><tr><td>Lápis</td></tr><tr><td>Apontador</td></tr><tr><td>Borracha</td></tr><tr><td>Caderno</td></tr><tr><td>Nome não cadastrado</td></tr><tr><td>Corretivo</td></tr></tbody></table></div>
+<p>O resultado produzido é o mesmo. As diferenças entre elas são:</p>
+<ul><li>IFNULL recebe exatamente dois valores e existe no MySQL e no MariaDB.</li><li>COALESCE faz parte do padrão SQL, funciona em quase todos os SGBDs e aceita vários valores: retorna o primeiro que não for NULL.</li></ul>
+<div class="code"><pre><code><span class="k">SELECT</span> <span class="k">COALESCE</span>(<span class="k">NULL</span>, <span class="k">NULL</span>, <span class="s">'terceiro'</span>, <span class="s">'quarto'</span>);</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">COALESCE(NULL, NULL, &#x27;terceiro&#x27;, &#x27;quarto&#x27;)</th></tr></thead><tbody><tr><td>terceiro</td></tr></tbody></table></div>
+<p>As funções também são úteis em cálculos: como qualquer conta com NULL resulta em NULL, <code>IFNULL(desconto, 0)</code> troca o desconto vazio por 0 antes de calcular.</p>
+</article>
+</main>
+<!-- paginacao -->
+<nav class="paginacao" aria-label="Navegação entre capítulos">
+    <a class="anterior" href="45.html" rel="prev"><small>Anterior</small>45. CASE</a>
+    <a class="proximo" href="47.html" rel="next"><small>Próximo</small>47. Comentários</a>
+</nav>
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
+</body>
+</html>

@@ -1,241 +1,72 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELECBRA</title>
-    <link rel="icon" type="image/png" href="../assets/icons/icon.png">
-    <link rel="stylesheet" href="../assets/styles/style.css">
-    <link rel="stylesheet" href="../assets/styles/pure-min.css">
-    <link rel="stylesheet" href="../assets/styles/sidemenu.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>50. Funções do MySQL | MySQL por Uianes | ELECBRA</title>
+<meta name="description" content="Uma introdução ao MySQL, uma das linguagens SQL mais conhecidas do mundo.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<link rel="stylesheet" href="livro.css">
+<!-- navegacao -->
+<link rel="prev" href="49.html">
+<link rel="next" href="index.html">
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
 </head>
 <body>
-    <div id="layout">
-        <div id="menu">
-            <a href="#menu" id="menuLink" class="menu-link">
-                <span></span>
-            </a>
-            <div class="pure-menu">
-                <a class="pure-menu-heading" href="index.html">Início</a>
-        
-                <ul class="pure-menu-list" style="text-align: center;">
-                    <div class="pure-menu-item menu-item-divided" style="padding: 10px; color: white;">Menu:</div>
-        
-                    <div id="zoom+" class="pure-menu-link">+</div>
-                    <div id="zoom-" class="pure-menu-link">-</div>
-                    <div class="pure-menu-link"><a href="" id="ant">&lt;</a></div>
-                    <div class="pure-menu-link"><a href="" id="prox">&gt;</a></div>
-                    <hr>
-                    <div class="pure-menu-link" id="imprimir">Imprimir</div>
-                    <div class="pure-menu-link" id="pdf">PDF</div>
-                    <div class="pure-menu-link" id="pptx">Gerar <br> Apresentação</div>
-                    <div class="pure-menu-link" id="darkmode">Alto<br>Contraste</div>
-                    <hr>
-                    <div class="pure-menu-link" id="ouvir">Ouvir o texto</div>
-                    <div class="pure-menu-link" id="pausar">Pausar</div>
-                    <div class="pure-menu-link" id="retomar">Retomar</div>
-                    <div class="pure-menu-link" id="velocidademais">Aumentar a <br> velocidade</div>
-                    <div class="pure-menu-link" id="velocidademenos">Diminuir a <br> velocidade</div>
-                    <div class="pure-menu-link" id="volumemais">Aumentar o <br> volume</div>
-                    <div class="pure-menu-link" id="volumemenos">Diminuir o <br> volume</div>
-                </ul>
-            </div>
-        </div>
-
-        <div id="main">
-            <progress value="100" max="100"></progress>
-            <div class="pure-g">
-                <div class="content">
-                    <article id="texto">
-                        <h2>50. MySQL Functions</h2>
-                        <div id="autor">
-                            <small>Escrito por Uianes Luiz Rockenbach Biondo. <br> Última atualização em 04 out. 2023</small>
-                        </div>
-                        <div class="code">
-                            <p>Lista de funções em MySQL.</p>
-                            <p>→ Funções de texto:</p>
-                            <p>
-                                ASCII: Retorna o código ASCII de um caractere específico.<br>
-                                CHAR_LENGTH: Retorna o tamanho de um texto.<br>
-                                CHARACTER_LENGTH: Retorna o tamanho de um texto.<br>
-                                CONCAT: Une dois ou mais textos.<br>
-                                CONCAT_WS: Une dois ou mais textos, porém separa-os por meio de um caractere especial.<br>
-                                FIELD: Retorna a posição de um valor específico em uma lista de valores.<br>
-                                FIND_IN_SET: Retorna a posição de um texto em uma lista de textos.<br>
-                                FORMAT: Permite formatar um número em um formato específico.<br>
-                                INSERT: Insere um texto dentro de outro texto, em uma posição específica.<br>
-                                INSTR: Retorna a posição específica de um texto dentro de outro.<br>
-                                LCASE: Converte um texto para letras minúsculas.<br>
-                                LEFT: Retorna um número de caracteres de um texto (iniciando na esquerda).<br>
-                                LENGTH: Retorna o tamanho de um texto, em bytes.<br>
-                                LOCATE: Retorna a posição da primeira ocorrência de um texto dentro de outro.<br>
-                                LOWER: Converte um texto para letras minúsculas.<br>
-                                LPAD: Adiciona um texto específico, na parte esquerda de outro texto. A função faz isso até atingir um número X de caracteres.<br>
-                                LTRIM: Remove os espaços em branco do início do texto.<br>
-                                MID: Retorna uma parte de um texto.<br>
-                                POSITION: Retorna a posição da primeira ocorrência de um texto dentro de outro.<br>
-                                REPEAT: Repete um texto uma quantidade X de vezes.<br>
-                                REPLACE: Troca um trecho de texto por outro.<br>
-                                REVERSE: Inverte um texto.<br>
-                                RIGHT: Retorna um número de caracteres de um texto (iniciando na direita).<br>
-                                RPAD: Adiciona um texto específico, na parte direita de outro texto. A função faz isso até atingir um número X de caracteres.<br>
-                                RTRIM: Remove os espaços em branco do final do texto.<br>
-                                SPACE: Retorna um texto com um número X de espaços.<br>
-                                STRCMP: Compara dois textos.<br>
-                                SUBSTR: Retorna uma parte de um texto.<br>
-                                SUBSTRING: Retorna uma parte de um texto.<br>
-                                SUBSTRING_INDEX: Retorna uma parte de um texto após um número específico de ocorrências daquele texto.<br>
-                                TRIM: Remove os espaços em branco do início e do fim de um texto.<br>
-                                UCASE: Converte um texto para letras maiúsculas.<br>
-                                UPPER: Converte um texto para letras maiúsculas.<br>
-                            </p>
-                        </div>
-                        <div class="code">
-                            <p>→ Funções numéricas:</p>
-                            <p>
-                                ABS: Retorna o valor absoluto de um número (sem sinal).<br>
-                                ACOS: Retorna o arco cosseno de um número.<br>
-                                ASIN: Retorna o arco seno de um número.<br>
-                                ATAN: Retorna o arco tangente de um número.<br>
-                                ATAN2: Retorna o arco tangente de dois números.<br>
-                                AVG: Retorna a média de um conjunto de números.<br>
-                                CEIL: Retorna o menor valor inteiro que é maior ou igual a um número.<br>
-                                CEILING: Retorna o menor valor inteiro que é maior ou igual a um número.<br>
-                                COS: Retorna o cosseno de um número.<br>
-                                COT: Retorna o cotangente de um número.<br>
-                                COUNT: Retorna a contagem de ocorrências de um valor.<br>
-                                DEGREES: Converte um número de radianos para graus.<br>
-                                DIV: Retorna a parte inteira de uma divisão.<br>
-                                EXP: Retorna o valor elevado a X número.<br>
-                                FLOOR: Retorna o maior valor inteiro que é menor ou igual a um número.<br>
-                                GREATEST: Retorna o maior valor de uma lista.<br>
-                                LEAST: Retorna o menor valor de uma lista.<br>
-                                LN: Retorna o logaritmo natural de um número.<br>
-                                LOG: Retorna o logaritmo natural de um número, em uma base específica.<br>
-                                LOG10: Retorna o logaritmo de base 10.<br>
-                                LOG2: Retorna o logaritmo de base 2.<br>
-                                MAX: Retorna o maior valor em um conjunto de números.<br>
-                                MIN: Retorna o menor valor em um conjunto de números.<br>
-                                MOD: Retorna o resto de uma divisão.<br>
-                                PI: Retorna o valor de PI.<br>
-                                POW: Retorna o valor elevado de um número a X.<br>
-                                POWER: Retorna o valor elevado de um número a X.<br>
-                                RADIANS: Converte um número de graus para radianos.<br>
-                                RAND: Retorna um valor aleatório.<br>
-                                ROUND: Arredonda um número.<br>
-                                SIGN: Retorna o sinal de um número.<br>
-                                SIN: Retorna o seno de um número.<br>
-                                SQRT: Retorna a raiz quadrada de um número.<br>
-                                SUM: Retorna a soma de um conjunto de valores.<br>
-                                TAN: Retorna o valor da tangente de um número.<br>
-                                TRUNCATE: Remove a parte decimal de um número.<br>
-                            </p>
-                        </div>
-                        <div class="code">
-                            <p>→ Funções de data:</p>
-                            <p>
-                                ADDDATE: Adiciona um intervalo de data a outra data.<br>
-                                ADDTIME: Adiciona um intervalo de tempo a outro intervalo de tempo.<br>
-                                CURDATE: Retorna o valor atual da data.<br>
-                                CURRENT_DATE: Retorna o valor atual da data.<br>
-                                CURRENT_TIME: Retorna o valor atual do tempo.<br>
-                                CURRENT_TIMESTAMP: Retorna a data e hora atual.<br>
-                                CURTIME: Retorna o valor atual do tempo.<br>
-                                DATE: Retorna a data de uma expressão "DATETIME".<br>
-                                DATEDIFF: Retorna o número de dias entre duas datas.<br>
-                                DATE_ADD: Adiciona um intervalo de data/hora a uma data.<br>
-                                DATE_FORMAT: Formata uma data.<br>
-                                DATE_SUB: Subtrai um intervalo de data/hora de uma data.<br>
-                                DAY: Retorna o dia de uma data.<br>
-                                DAYNAME: Retorna o nome do dia.<br>
-                                DAYOFMONTH: Retorna o dia de um mês de uma data.<br>
-                                DAYOFWEEK: Retorna o dia da semana de uma data.<br>
-                                DAYOFYEAR: Retorna o dia de um ano específico.<br>
-                                EXTRACT: Extrai uma parte de uma data.<br>
-                                FROM_DAYS: Retorna uma data a partir de um valor numérico.<br>
-                                HOUR: Retorna a hora de um valor de tempo.<br>
-                                LAST_DAY: Extrai o último dia de um mês.<br>
-                                LOCALTIME: Retorna a data/hora atual com base em uma localização.<br>
-                                LOCALTIMESTAMP: Retorna a data/hora atual com base em uma localização.<br>
-                                MAKEDATE: Cria uma data com base em um ano ou um número de dias.<br>
-                                MAKETIME: Cria um horário com base em um valor de hora, minutos ou segundos.<br>
-                                MICROSECOND: Retorna os microssegundos de um valor de tempo/data.<br>
-                                MINUTE: Retorna os minutos de um valor de tempo/data.<br>
-                                MONTH: Retorna um mês de uma data.<br>
-                                MONTHNAME: Retorna o nome de um mês.<br>
-                                NOW: Retorna a data/hora atual.<br>
-                                PERIOD_ADD: Adiciona uma quantidade específica de meses a um período.<br>
-                                PERIOD_DIFF: Retorna a diferença entre dois períodos.<br>
-                                QUARTER: Retorna o trimestre de um valor de data/tempo.<br>
-                                SECOND: Retorna o valor de segundos de um valor de data/tempo.<br>
-                                SEC_TO_TIME: Converte um valor em segundos em um horário.<br>
-                                STR_TO_DATE: Converte um texto em uma data.<br>
-                                SUBDATE: Subtrai um intervalo de datas de um valor de data/tempo.<br>
-                                SUBTIME: Subtrai um intervalo de tempo de um valor de data/tempo.<br>
-                                SYSDATE: Retorna a data/hora atual do sistema.<br>
-                                TIME: Retorna o tempo de uma expressão de data/tempo.<br>
-                                TIME_FORMAT: Converte um valor de tempo em um valor específico.<br>
-                                TIME_TO_SEC: Converte um valor de tempo em segundos.<br>
-                                TIMEDIFF: Retorna a diferença entre duas expressões de data/tempo.<br>
-                                TIMESTAMP: Retorna o date/time com base em uma data.<br>
-                                TO_DAYS: Retorna o número de dias entre uma data e "0000-00-00".<br>
-                                WEEK: Retorna a semana de uma data.<br>
-                                WEEKDAY: Retorna o número de dias da semana de uma data.<br>
-                                WEEKOFYEAR: Retorna o número de semanas de uma data.<br>
-                                YEAR: Retorna o ano de uma data.<br>
-                                YEARWEEK: Retorna o ano e o número de semanas para uma determinada data.<br>
-                            </p>
-                        </div>
-                        <div class="code">
-                            <p>→ Funções avançadas:</p>
-                            <p>
-                                BIN: Retorna a representação binária de um número.<br>
-                                BINARY: Converte um valor em uma sequência binária.<br>
-                                CASE: Retorna um valor definido conforme uma lista de condições.<br>
-                                CAST: Converte um valor definido para um tipo diferente.<br>
-                                COALESCE: Retorna o primeiro valor não NULL de uma lista.<br>
-                                CONNECTION_ID: Retorna o ID de conexão exclusivo para a conexão atual.<br>
-                                CONV: Converte um número de uma base numérica para outra.<br>
-                                CONVERT: Converte um valor para um padrão específico de data ou texto.<br>
-                                CURRENT_USER: Retorna o nome e host do servidor MySQL.<br>
-                                SESSION_USER: Retorna o nome e host do servidor MySQL.<br>
-                                SYSTEM_USER: Retorna o nome e host do servidor MySQL.<br>
-                                USER: Retorna o nome e host do servidor MySQL.<br>
-                                VERSION: Retorna a versão do MySQL que você está utilizando.<br>
-                                DATABASE: Retorna o nome da base de dados atual.<br>
-                                IF: Retorna um valor se a condição for verdadeira e pode retornar outro valor quando a condição é falsa.<br>
-                                IFNULL: Retorna um valor específico se a condição for NULL e pode retornar outro valor quando a condição não é NULL.<br>
-                                ISNULL: Retorna 1 ou 0 dependendo se a expressão é NULL.<br>
-                                LAST_INSERT_ID: Retorna o valor do último ID adicionado através de AUTO_INCREMENT.<br>
-                                NULLIF: Compara duas expressões e retorna NULL se elas forem iguais. Caso contrário, a primeira expressão será retornada.<br>
-                            </p>
-                        </div>
-                    </article>
-                    <div vw class="enabled">
-                        <div vw-access-button class="active"></div>
-                        <div vw-plugin-wrapper>
-                          <div class="vw-plugin-top-wrapper"></div>
-                        </div>
-                      </div>
-                      <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-                      <script>
-                        new window.VLibras.Widget('https://vlibras.gov.br/app');
-                      </script>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <script src="../scripts/html2pdf.bundle.min.js"></script>
-    <script src="../scripts/pptxgen.bundle.js"></script>
-    <script src="../scripts/zoom+.js"></script>
-    <script src="../scripts/zoom-.js"></script>
-    <script src="../scripts/print.js"></script>
-    <script src="../scripts/pdf.js"></script>
-    <script src="../scripts/darkmode.js"></script>
-    <script src="../scripts/som.js"></script>
-    <script src="../scripts/pptx.js"></script>
-    <script src="../scripts/ui.js"></script>
-    <script src="../scripts/nav.js"></script>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">MySQL por Uianes</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+  <h1>50. Funções do MySQL</h1>
+  <div id="autor">
+    <small>Escrito por Uianes Luiz Rockenbach Biondo.<br>Revisado em 06 dez. 2026.</small>
+  </div>
+<p>O MySQL tem muitas funções prontas. Elas são usadas dentro de um SELECT (e também em WHERE, UPDATE, etc.) e sempre retornam um valor. Para testar qualquer uma, basta escrever <code>SELECT</code> seguido do exemplo, sem precisar de uma tabela:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> UPPER(<span class="s">'santo augusto'</span>) <span class="k">AS</span> exemplo;</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">exemplo</th></tr></thead><tbody><tr><td>SANTO AUGUSTO</td></tr></tbody></table></div>
+<p>As listas abaixo trazem as principais funções, com um exemplo de uso e o resultado obtido ao executá-lo no MySQL 8. Todos os exemplos também foram testados no MariaDB e deram o mesmo resultado. As funções que dependem do momento da execução (como NOW) ou do servidor (como VERSION) estão indicadas.</p>
+<h2>Funções de texto</h2>
+<dl class="funcoes"><dt><code>ASCII</code></dt><dd>Retorna o código numérico do primeiro caractere de um texto.<span class="fn-ex"><code>ASCII('A')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">65</span></span></dd><dt><code>CHAR_LENGTH</code></dt><dd>Retorna a quantidade de caracteres de um texto.<span class="fn-ex"><code>CHAR_LENGTH('Três')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">4</span></span></dd><dt><code>CHARACTER_LENGTH</code></dt><dd>O mesmo que CHAR_LENGTH.<span class="fn-ex"><code>CHARACTER_LENGTH('Três')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">4</span></span></dd><dt><code>CONCAT</code></dt><dd>Junta dois ou mais textos.<span class="fn-ex"><code>CONCAT('Santo', ' ', 'Augusto')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">Santo Augusto</span></span></dd><dt><code>CONCAT_WS</code></dt><dd>Junta dois ou mais textos, colocando um separador entre eles (o primeiro argumento).<span class="fn-ex"><code>CONCAT_WS(', ', 'Centro', 'Crissiumal')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">Centro, Crissiumal</span></span></dd><dt><code>FIELD</code></dt><dd>Retorna a posição de um valor dentro de uma lista de valores (0 se não estiver nela).<span class="fn-ex"><code>FIELD('b', 'a', 'b', 'c')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">2</span></span></dd><dt><code>FIND_IN_SET</code></dt><dd>Retorna a posição de um texto dentro de uma lista separada por vírgulas.<span class="fn-ex"><code>FIND_IN_SET('b', 'a,b,c')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">2</span></span></dd><dt><code>FORMAT</code></dt><dd>Formata um número com separador de milhar e a quantidade de casas decimais indicada. Sem o terceiro argumento, usa o padrão americano (1,234,567.89). Com 'pt_BR', o MySQL usa vírgula decimal, mas não separa os milhares; 'de_DE' produz o formato usado no Brasil.<span class="fn-ex"><code>FORMAT(1234567.891, 2, 'de_DE')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">1.234.567,89</span></span></dd><dt><code>INSERT</code></dt><dd>Insere um texto dentro de outro, a partir de uma posição, substituindo a quantidade de caracteres indicada.<span class="fn-ex"><code>INSERT('Banco Dados', 7, 0, 'de ')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">Banco de Dados</span></span></dd><dt><code>INSTR</code></dt><dd>Retorna a posição em que um texto aparece pela primeira vez dentro de outro.<span class="fn-ex"><code>INSTR('Santo Augusto', 'Augusto')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">7</span></span></dd><dt><code>LCASE</code></dt><dd>Converte um texto para letras minúsculas.<span class="fn-ex"><code>LCASE('MySQL')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">mysql</span></span></dd><dt><code>LEFT</code></dt><dd>Retorna a quantidade indicada de caracteres, a partir da esquerda.<span class="fn-ex"><code>LEFT('Crissiumal', 5)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">Criss</span></span></dd><dt><code>LENGTH</code></dt><dd>Retorna o tamanho de um texto em bytes. Letras acentuadas ocupam 2 bytes em utf8mb4.<span class="fn-ex"><code>LENGTH('Três')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">5</span></span></dd><dt><code>LOCATE</code></dt><dd>Retorna a posição da primeira ocorrência de um texto dentro de outro.<span class="fn-ex"><code>LOCATE('a', 'Banana')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">2</span></span></dd><dt><code>LOWER</code></dt><dd>Converte um texto para letras minúsculas.<span class="fn-ex"><code>LOWER('MySQL')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">mysql</span></span></dd><dt><code>LPAD</code></dt><dd>Completa um texto pela esquerda, repetindo outro texto, até atingir o tamanho indicado.<span class="fn-ex"><code>LPAD('7', 3, '0')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">007</span></span></dd><dt><code>LTRIM</code></dt><dd>Remove os espaços do início de um texto.<span class="fn-ex"><code>LTRIM('   texto')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">texto</span></span></dd><dt><code>MID</code></dt><dd>Retorna um trecho de um texto, a partir de uma posição e com um tamanho.<span class="fn-ex"><code>MID('Santo Augusto', 7, 3)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">Aug</span></span></dd><dt><code>POSITION</code></dt><dd>Retorna a posição da primeira ocorrência de um texto dentro de outro.<span class="fn-ex"><code>POSITION('g' IN 'Augusto')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">3</span></span></dd><dt><code>REPEAT</code></dt><dd>Repete um texto a quantidade de vezes indicada.<span class="fn-ex"><code>REPEAT('ab', 3)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">ababab</span></span></dd><dt><code>REPLACE</code></dt><dd>Troca, em um texto, todas as ocorrências de um trecho por outro.<span class="fn-ex"><code>REPLACE('Banana', 'a', 'o')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">Bonono</span></span></dd><dt><code>REVERSE</code></dt><dd>Inverte a ordem dos caracteres de um texto.<span class="fn-ex"><code>REVERSE('SQL')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">LQS</span></span></dd><dt><code>RIGHT</code></dt><dd>Retorna a quantidade indicada de caracteres, a partir da direita.<span class="fn-ex"><code>RIGHT('Crissiumal', 5)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">iumal</span></span></dd><dt><code>RPAD</code></dt><dd>Completa um texto pela direita, repetindo outro texto, até atingir o tamanho indicado.<span class="fn-ex"><code>RPAD('7', 3, '0')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">700</span></span></dd><dt><code>RTRIM</code></dt><dd>Remove os espaços do final de um texto.<span class="fn-ex"><code>RTRIM('texto   ')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">texto</span></span></dd><dt><code>SPACE</code></dt><dd>Retorna um texto formado pela quantidade indicada de espaços.<span class="fn-ex"><code>CONCAT('[', SPACE(3), ']')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">[   ]</span></span></dd><dt><code>STRCMP</code></dt><dd>Compara dois textos: retorna 0 se forem iguais, -1 se o primeiro vier antes na ordem alfabética e 1 se vier depois.<span class="fn-ex"><code>STRCMP('Ana', 'Bruno')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">-1</span></span></dd><dt><code>SUBSTR</code></dt><dd>Retorna um trecho de um texto, a partir de uma posição e com um tamanho.<span class="fn-ex"><code>SUBSTR('Santo Augusto', 1, 5)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">Santo</span></span></dd><dt><code>SUBSTRING</code></dt><dd>O mesmo que SUBSTR.<span class="fn-ex"><code>SUBSTRING('Santo Augusto', 7)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">Augusto</span></span></dd><dt><code>SUBSTRING_INDEX</code></dt><dd>Retorna a parte de um texto que vem antes da enésima ocorrência de um separador.<span class="fn-ex"><code>SUBSTRING_INDEX('www.elecbra.site', '.', 2)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">www.elecbra</span></span></dd><dt><code>TRIM</code></dt><dd>Remove os espaços do início e do fim de um texto.<span class="fn-ex"><code>CONCAT('[', TRIM('  texto  '), ']')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">[texto]</span></span></dd><dt><code>UCASE</code></dt><dd>Converte um texto para letras maiúsculas.<span class="fn-ex"><code>UCASE('mysql')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">MYSQL</span></span></dd><dt><code>UPPER</code></dt><dd>Converte um texto para letras maiúsculas.<span class="fn-ex"><code>UPPER('mysql')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">MYSQL</span></span></dd></dl>
+<h2>Funções numéricas</h2>
+<dl class="funcoes"><dt><code>ABS</code></dt><dd>Retorna o valor absoluto de um número (sem o sinal).<span class="fn-ex"><code>ABS(-7)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">7</span></span></dd><dt><code>ACOS</code></dt><dd>Retorna o arco cosseno de um número, em radianos.<span class="fn-ex"><code>ACOS(1)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">0</span></span></dd><dt><code>ASIN</code></dt><dd>Retorna o arco seno de um número, em radianos.<span class="fn-ex"><code>ASIN(0)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">0</span></span></dd><dt><code>ATAN</code></dt><dd>Retorna o arco tangente de um número, em radianos.<span class="fn-ex"><code>ATAN(0)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">0</span></span></dd><dt><code>ATAN2</code></dt><dd>Retorna o arco tangente de dois números (y, x), em radianos.<span class="fn-ex"><code>ROUND(ATAN2(1, 1), 4)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">0.7854</span></span></dd><dt><code>AVG</code></dt><dd>Retorna a média de uma coluna (capítulo 28).</dd><dt><code>CEIL</code></dt><dd>Arredonda um número para cima, até o inteiro mais próximo.<span class="fn-ex"><code>CEIL(4.1)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">5</span></span></dd><dt><code>CEILING</code></dt><dd>O mesmo que CEIL.<span class="fn-ex"><code>CEILING(4.1)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">5</span></span></dd><dt><code>COS</code></dt><dd>Retorna o cosseno de um ângulo em radianos.<span class="fn-ex"><code>COS(0)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">1</span></span></dd><dt><code>COT</code></dt><dd>Retorna a cotangente de um ângulo em radianos.<span class="fn-ex"><code>ROUND(COT(1), 4)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">0.6421</span></span></dd><dt><code>COUNT</code></dt><dd>Conta os registros de uma consulta (capítulo 28).</dd><dt><code>DEGREES</code></dt><dd>Converte um ângulo de radianos para graus.<span class="fn-ex"><code>DEGREES(PI())</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">180</span></span></dd><dt><code>DIV</code></dt><dd>Faz uma divisão inteira, descartando as casas decimais.<span class="fn-ex"><code>7 DIV 2</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">3</span></span></dd><dt><code>EXP</code></dt><dd>Retorna o número de Euler (e ≈ 2,718) elevado ao número indicado.<span class="fn-ex"><code>ROUND(EXP(1), 4)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">2.7183</span></span></dd><dt><code>FLOOR</code></dt><dd>Arredonda um número para baixo, até o inteiro mais próximo.<span class="fn-ex"><code>FLOOR(4.9)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">4</span></span></dd><dt><code>GREATEST</code></dt><dd>Retorna o maior valor de uma lista.<span class="fn-ex"><code>GREATEST(3, 10, 7)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">10</span></span></dd><dt><code>LEAST</code></dt><dd>Retorna o menor valor de uma lista.<span class="fn-ex"><code>LEAST(3, 10, 7)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">3</span></span></dd><dt><code>LN</code></dt><dd>Retorna o logaritmo natural (base e) de um número.<span class="fn-ex"><code>ROUND(LN(10), 4)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">2.3026</span></span></dd><dt><code>LOG</code></dt><dd>Com um número, retorna o logaritmo natural. Com dois, retorna o logaritmo do segundo na base indicada pelo primeiro.<span class="fn-ex"><code>LOG(2, 8)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">3</span></span></dd><dt><code>LOG10</code></dt><dd>Retorna o logaritmo de base 10 de um número.<span class="fn-ex"><code>LOG10(1000)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">3</span></span></dd><dt><code>LOG2</code></dt><dd>Retorna o logaritmo de base 2 de um número.<span class="fn-ex"><code>LOG2(8)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">3</span></span></dd><dt><code>MAX</code></dt><dd>Retorna o maior valor de uma coluna (capítulo 27).</dd><dt><code>MIN</code></dt><dd>Retorna o menor valor de uma coluna (capítulo 27).</dd><dt><code>MOD</code></dt><dd>Retorna o resto de uma divisão.<span class="fn-ex"><code>MOD(7, 2)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">1</span></span></dd><dt><code>PI</code></dt><dd>Retorna o valor de π.<span class="fn-ex"><code>PI()</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">3.141593</span></span></dd><dt><code>POW</code></dt><dd>Eleva um número a uma potência.<span class="fn-ex"><code>POW(2, 10)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">1024</span></span></dd><dt><code>POWER</code></dt><dd>O mesmo que POW.<span class="fn-ex"><code>POWER(2, 10)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">1024</span></span></dd><dt><code>RADIANS</code></dt><dd>Converte um ângulo de graus para radianos.<span class="fn-ex"><code>ROUND(RADIANS(180), 4)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">3.1416</span></span></dd><dt><code>RAND</code></dt><dd>Retorna um número aleatório entre 0 e 1.<span class="fn-ex"><code>RAND()</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res"><i>muda a cada execução</i></span></span></dd><dt><code>ROUND</code></dt><dd>Arredonda um número para a quantidade de casas decimais indicada.<span class="fn-ex"><code>ROUND(3.14159, 2)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">3.14</span></span></dd><dt><code>SIGN</code></dt><dd>Retorna o sinal de um número: -1 (negativo), 0 ou 1 (positivo).<span class="fn-ex"><code>SIGN(-15)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">-1</span></span></dd><dt><code>SIN</code></dt><dd>Retorna o seno de um ângulo em radianos.<span class="fn-ex"><code>SIN(0)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">0</span></span></dd><dt><code>SQRT</code></dt><dd>Retorna a raiz quadrada de um número.<span class="fn-ex"><code>SQRT(81)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">9</span></span></dd><dt><code>SUM</code></dt><dd>Retorna a soma de uma coluna (capítulo 28).</dd><dt><code>TAN</code></dt><dd>Retorna a tangente de um ângulo em radianos.<span class="fn-ex"><code>TAN(0)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">0</span></span></dd><dt><code>TRUNCATE</code></dt><dd>Corta um número na quantidade de casas decimais indicada, sem arredondar.<span class="fn-ex"><code>TRUNCATE(3.789, 1)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">3.7</span></span></dd></dl>
+<h2>Funções de data e hora</h2>
+<dl class="funcoes"><dt><code>ADDDATE</code></dt><dd>Soma um intervalo a uma data.<span class="fn-ex"><code>ADDDATE('2023-07-25', INTERVAL 10 DAY)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">2023-08-04</span></span></dd><dt><code>ADDTIME</code></dt><dd>Soma um tempo a uma hora (ou data e hora).<span class="fn-ex"><code>ADDTIME('10:00:00', '01:30:00')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">11:30:00</span></span></dd><dt><code>CURDATE</code></dt><dd>Retorna a data atual.<span class="fn-ex"><code>CURDATE()</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res"><i>muda a cada execução</i></span></span></dd><dt><code>CURRENT_DATE</code></dt><dd>O mesmo que CURDATE.<span class="fn-ex"><code>CURRENT_DATE</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res"><i>muda a cada execução</i></span></span></dd><dt><code>CURRENT_TIME</code></dt><dd>Retorna a hora atual.<span class="fn-ex"><code>CURRENT_TIME</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res"><i>muda a cada execução</i></span></span></dd><dt><code>CURRENT_TIMESTAMP</code></dt><dd>Retorna a data e a hora atuais.<span class="fn-ex"><code>CURRENT_TIMESTAMP</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res"><i>muda a cada execução</i></span></span></dd><dt><code>CURTIME</code></dt><dd>O mesmo que CURRENT_TIME.<span class="fn-ex"><code>CURTIME()</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res"><i>muda a cada execução</i></span></span></dd><dt><code>DATE</code></dt><dd>Extrai a data de um valor de data e hora.<span class="fn-ex"><code>DATE('2023-07-25 14:30:00')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">2023-07-25</span></span></dd><dt><code>DATEDIFF</code></dt><dd>Retorna o número de dias entre duas datas (a primeira menos a segunda).<span class="fn-ex"><code>DATEDIFF('2023-12-25', '2023-07-25')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">153</span></span></dd><dt><code>DATE_ADD</code></dt><dd>Soma um intervalo a uma data.<span class="fn-ex"><code>DATE_ADD('2023-07-25', INTERVAL 1 MONTH)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">2023-08-25</span></span></dd><dt><code>DATE_FORMAT</code></dt><dd>Formata uma data conforme um modelo. <code>%d</code> é o dia, <code>%m</code> o mês e <code>%Y</code> o ano com 4 dígitos.<span class="fn-ex"><code>DATE_FORMAT('2023-07-25', '%d/%m/%Y')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">25/07/2023</span></span></dd><dt><code>DATE_SUB</code></dt><dd>Subtrai um intervalo de uma data.<span class="fn-ex"><code>DATE_SUB('2023-07-25', INTERVAL 1 YEAR)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">2022-07-25</span></span></dd><dt><code>DAY</code></dt><dd>Retorna o dia do mês de uma data.<span class="fn-ex"><code>DAY('2023-07-25')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">25</span></span></dd><dt><code>DAYNAME</code></dt><dd>Retorna o nome do dia da semana (em inglês, por padrão).<span class="fn-ex"><code>DAYNAME('2023-07-25')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">Tuesday</span></span></dd><dt><code>DAYOFMONTH</code></dt><dd>Retorna o dia do mês de uma data.<span class="fn-ex"><code>DAYOFMONTH('2023-07-25')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">25</span></span></dd><dt><code>DAYOFWEEK</code></dt><dd>Retorna o número do dia da semana, de 1 (domingo) a 7 (sábado).<span class="fn-ex"><code>DAYOFWEEK('2023-07-25')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">3</span></span></dd><dt><code>DAYOFYEAR</code></dt><dd>Retorna o número do dia dentro do ano (de 1 a 366).<span class="fn-ex"><code>DAYOFYEAR('2023-07-25')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">206</span></span></dd><dt><code>EXTRACT</code></dt><dd>Extrai uma parte de uma data (ano, mês, dia, hora…).<span class="fn-ex"><code>EXTRACT(MONTH FROM '2023-07-25')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">7</span></span></dd><dt><code>FROM_DAYS</code></dt><dd>Converte um número de dias, contados a partir do ano 0, em uma data.<span class="fn-ex"><code>FROM_DAYS(739091)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">2023-07-25</span></span></dd><dt><code>HOUR</code></dt><dd>Retorna a hora de um horário.<span class="fn-ex"><code>HOUR('14:30:15')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">14</span></span></dd><dt><code>LAST_DAY</code></dt><dd>Retorna a data do último dia do mês de uma data.<span class="fn-ex"><code>LAST_DAY('2024-02-10')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">2024-02-29</span></span></dd><dt><code>LOCALTIME</code></dt><dd>Retorna a data e a hora atuais, no fuso horário da conexão.<span class="fn-ex"><code>LOCALTIME</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res"><i>muda a cada execução</i></span></span></dd><dt><code>LOCALTIMESTAMP</code></dt><dd>O mesmo que LOCALTIME.<span class="fn-ex"><code>LOCALTIMESTAMP</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res"><i>muda a cada execução</i></span></span></dd><dt><code>MAKEDATE</code></dt><dd>Monta uma data a partir de um ano e do número do dia dentro desse ano.<span class="fn-ex"><code>MAKEDATE(2023, 206)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">2023-07-25</span></span></dd><dt><code>MAKETIME</code></dt><dd>Monta um horário a partir da hora, dos minutos e dos segundos.<span class="fn-ex"><code>MAKETIME(14, 30, 0)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">14:30:00</span></span></dd><dt><code>MICROSECOND</code></dt><dd>Retorna os microssegundos de um horário.<span class="fn-ex"><code>MICROSECOND('14:30:15.000250')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">250</span></span></dd><dt><code>MINUTE</code></dt><dd>Retorna os minutos de um horário.<span class="fn-ex"><code>MINUTE('14:30:15')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">30</span></span></dd><dt><code>MONTH</code></dt><dd>Retorna o mês de uma data.<span class="fn-ex"><code>MONTH('2023-07-25')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">7</span></span></dd><dt><code>MONTHNAME</code></dt><dd>Retorna o nome do mês (em inglês, por padrão).<span class="fn-ex"><code>MONTHNAME('2023-07-25')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">July</span></span></dd><dt><code>NOW</code></dt><dd>Retorna a data e a hora atuais.<span class="fn-ex"><code>NOW()</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res"><i>muda a cada execução</i></span></span></dd><dt><code>PERIOD_ADD</code></dt><dd>Soma meses a um período escrito como AAAAMM.<span class="fn-ex"><code>PERIOD_ADD(202307, 6)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">202401</span></span></dd><dt><code>PERIOD_DIFF</code></dt><dd>Retorna a quantidade de meses entre dois períodos escritos como AAAAMM.<span class="fn-ex"><code>PERIOD_DIFF(202312, 202307)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">5</span></span></dd><dt><code>QUARTER</code></dt><dd>Retorna o trimestre de uma data (de 1 a 4).<span class="fn-ex"><code>QUARTER('2023-07-25')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">3</span></span></dd><dt><code>SECOND</code></dt><dd>Retorna os segundos de um horário.<span class="fn-ex"><code>SECOND('14:30:15')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">15</span></span></dd><dt><code>SEC_TO_TIME</code></dt><dd>Converte uma quantidade de segundos em horário.<span class="fn-ex"><code>SEC_TO_TIME(5400)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">1:30:00</span></span></dd><dt><code>STR_TO_DATE</code></dt><dd>Converte um texto em data, seguindo um modelo.<span class="fn-ex"><code>STR_TO_DATE('25/07/2023', '%d/%m/%Y')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">2023-07-25</span></span></dd><dt><code>SUBDATE</code></dt><dd>Subtrai um intervalo de uma data.<span class="fn-ex"><code>SUBDATE('2023-07-25', INTERVAL 5 DAY)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">2023-07-20</span></span></dd><dt><code>SUBTIME</code></dt><dd>Subtrai um tempo de uma hora (ou data e hora).<span class="fn-ex"><code>SUBTIME('10:00:00', '00:45:00')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">09:15:00</span></span></dd><dt><code>SYSDATE</code></dt><dd>Retorna a data e a hora do momento exato em que a função é executada.<span class="fn-ex"><code>SYSDATE()</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res"><i>muda a cada execução</i></span></span></dd><dt><code>TIME</code></dt><dd>Extrai o horário de um valor de data e hora.<span class="fn-ex"><code>TIME('2023-07-25 14:30:15')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">14:30:15</span></span></dd><dt><code>TIME_FORMAT</code></dt><dd>Formata um horário conforme um modelo.<span class="fn-ex"><code>TIME_FORMAT('14:30:15', '%Hh%i')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">14h30</span></span></dd><dt><code>TIME_TO_SEC</code></dt><dd>Converte um horário em quantidade de segundos.<span class="fn-ex"><code>TIME_TO_SEC('01:30:00')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">5400</span></span></dd><dt><code>TIMEDIFF</code></dt><dd>Retorna a diferença entre dois horários (ou datas e horas).<span class="fn-ex"><code>TIMEDIFF('14:30:00', '12:00:00')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">2:30:00</span></span></dd><dt><code>TIMESTAMP</code></dt><dd>Monta um valor de data e hora a partir de uma data (e, opcionalmente, de um horário).<span class="fn-ex"><code>TIMESTAMP('2023-07-25', '14:30:00')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">2023-07-25 14:30:00</span></span></dd><dt><code>TO_DAYS</code></dt><dd>Retorna o número de dias entre o ano 0 e uma data.<span class="fn-ex"><code>TO_DAYS('2023-07-25')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">739091</span></span></dd><dt><code>WEEK</code></dt><dd>Retorna o número da semana do ano.<span class="fn-ex"><code>WEEK('2023-07-25')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">30</span></span></dd><dt><code>WEEKDAY</code></dt><dd>Retorna o número do dia da semana, de 0 (segunda-feira) a 6 (domingo).<span class="fn-ex"><code>WEEKDAY('2023-07-25')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">1</span></span></dd><dt><code>WEEKOFYEAR</code></dt><dd>Retorna o número da semana do ano, de 1 a 53, contando a semana a partir da segunda-feira.<span class="fn-ex"><code>WEEKOFYEAR('2023-07-25')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">30</span></span></dd><dt><code>YEAR</code></dt><dd>Retorna o ano de uma data.<span class="fn-ex"><code>YEAR('2023-07-25')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">2023</span></span></dd><dt><code>YEARWEEK</code></dt><dd>Retorna o ano e o número da semana juntos.<span class="fn-ex"><code>YEARWEEK('2023-07-25')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">202330</span></span></dd></dl>
+<p>Para que os nomes de dias e meses apareçam em português, execute antes <code>SET lc_time_names = 'pt_BR';</code>.</p>
+<h2>Funções avançadas</h2>
+<dl class="funcoes"><dt><code>BIN</code></dt><dd>Retorna a representação binária de um número.<span class="fn-ex"><code>BIN(10)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">1010</span></span></dd><dt><code>CASE</code></dt><dd>Retorna um valor conforme uma lista de condições (capítulo 45).<span class="fn-ex"><code>CASE WHEN 5 &gt; 3 THEN 'sim' ELSE 'não' END</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">sim</span></span></dd><dt><code>CAST</code></dt><dd>Converte um valor para outro tipo.<span class="fn-ex"><code>CAST('2023-07-25' AS DATE)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">2023-07-25</span></span></dd><dt><code>COALESCE</code></dt><dd>Retorna o primeiro valor que não é NULL de uma lista (capítulo 46).<span class="fn-ex"><code>COALESCE(NULL, 'Ana')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">Ana</span></span></dd><dt><code>CONNECTION_ID</code></dt><dd>Retorna o número de identificação da conexão atual.<span class="fn-ex"><code>CONNECTION_ID()</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res"><i>depende do servidor e da conexão</i></span></span></dd><dt><code>CONV</code></dt><dd>Converte um número de uma base numérica para outra.<span class="fn-ex"><code>CONV('ff', 16, 10)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">255</span></span></dd><dt><code>CONVERT</code></dt><dd>Converte um valor para outro tipo, como o CAST, ou para outro conjunto de caracteres.<span class="fn-ex"><code>CONVERT('42', SIGNED)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">42</span></span></dd><dt><code>CURRENT_USER</code></dt><dd>Retorna o usuário e o endereço (host) usados pelo servidor para verificar as permissões da conexão.<span class="fn-ex"><code>CURRENT_USER()</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res"><i>depende do servidor e da conexão</i></span></span></dd><dt><code>DATABASE</code></dt><dd>Retorna o nome da base de dados em uso.<span class="fn-ex"><code>DATABASE()</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">livro</span></span></dd><dt><code>IF</code></dt><dd>Retorna um valor se a condição for verdadeira e outro se for falsa.<span class="fn-ex"><code>IF(10 &gt; 5, 'maior', 'menor')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">maior</span></span></dd><dt><code>IFNULL</code></dt><dd>Retorna o segundo valor se o primeiro for NULL; caso contrário, retorna o primeiro (capítulo 46).<span class="fn-ex"><code>IFNULL(NULL, 'vazio')</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">vazio</span></span></dd><dt><code>ISNULL</code></dt><dd>Retorna 1 se o valor for NULL e 0 se não for.<span class="fn-ex"><code>ISNULL(NULL)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res">1</span></span></dd><dt><code>LAST_INSERT_ID</code></dt><dd>Retorna o último valor gerado por um AUTO_INCREMENT na conexão atual.<span class="fn-ex"><code>LAST_INSERT_ID()</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res"><i>depende do servidor e da conexão</i></span></span></dd><dt><code>NULLIF</code></dt><dd>Retorna NULL se os dois valores forem iguais; caso contrário, retorna o primeiro.<span class="fn-ex"><code>NULLIF(5, 5)</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res"><i>NULL</i></span></span></dd><dt><code>SESSION_USER</code></dt><dd>Retorna o usuário e o endereço (host) informados pelo cliente ao se conectar.<span class="fn-ex"><code>SESSION_USER()</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res"><i>depende do servidor e da conexão</i></span></span></dd><dt><code>SYSTEM_USER</code></dt><dd>O mesmo que SESSION_USER.<span class="fn-ex"><code>SYSTEM_USER()</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res"><i>depende do servidor e da conexão</i></span></span></dd><dt><code>USER</code></dt><dd>O mesmo que SESSION_USER.<span class="fn-ex"><code>USER()</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res"><i>depende do servidor e da conexão</i></span></span></dd><dt><code>VERSION</code></dt><dd>Retorna a versão do servidor. No XAMPP, o resultado indica MariaDB.<span class="fn-ex"><code>VERSION()</code> <span class="fn-seta" aria-hidden="true">→</span><span class="sr"> resulta em </span> <span class="fn-res"><i>depende do servidor e da conexão</i></span></span></dd></dl>
+</article>
+</main>
+<!-- paginacao -->
+<nav class="paginacao" aria-label="Navegação entre capítulos">
+    <a class="anterior" href="49.html" rel="prev"><small>Anterior</small>49. VIEWS</a>
+    <a class="proximo" href="index.html" rel="next"><small>Fim</small>Voltar ao sumário</a>
+</nav>
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
 </body>
 </html>

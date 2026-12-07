@@ -1,127 +1,73 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELECBRA</title>
-    <link rel="icon" type="image/png" href="../assets/icons/icon.png">
-    <link rel="stylesheet" href="../assets/styles/style.css">
-    <link rel="stylesheet" href="../assets/styles/pure-min.css">
-    <link rel="stylesheet" href="../assets/styles/sidemenu.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. O que é SQL? | MySQL por Uianes | ELECBRA</title>
+<meta name="description" content="Uma introdução ao MySQL, uma das linguagens SQL mais conhecidas do mundo.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<link rel="stylesheet" href="livro.css">
+<!-- navegacao -->
+<link rel="prev" href="index.html">
+<link rel="next" href="2.html">
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
 </head>
 <body>
-    <div id="layout">
-        <div id="menu">
-            <a href="#menu" id="menuLink" class="menu-link">
-                <span></span>
-            </a>
-            <div class="pure-menu">
-                <a class="pure-menu-heading" href="index.html">Início</a>
-        
-                <ul class="pure-menu-list" style="text-align: center;">
-                    <div class="pure-menu-item menu-item-divided" style="padding: 10px; color: white;">Menu:</div>
-        
-                    <div id="zoom+" class="pure-menu-link">+</div>
-                    <div id="zoom-" class="pure-menu-link">-</div>
-                    <div class="pure-menu-link"><a href="" id="ant">&lt;</a></div>
-                    <div class="pure-menu-link"><a href="" id="prox">&gt;</a></div>
-                    <hr>
-                    <div class="pure-menu-link" id="imprimir">Imprimir</div>
-                    <div class="pure-menu-link" id="pdf">PDF</div>
-                    <div class="pure-menu-link" id="pptx">Gerar <br> Apresentação</div>
-                    <div class="pure-menu-link" id="darkmode">Alto<br>Contraste</div>
-                    <hr>
-                    <div class="pure-menu-link" id="ouvir">Ouvir o texto</div>
-                    <div class="pure-menu-link" id="pausar">Pausar</div>
-                    <div class="pure-menu-link" id="retomar">Retomar</div>
-                    <div class="pure-menu-link" id="velocidademais">Aumentar a <br> velocidade</div>
-                    <div class="pure-menu-link" id="velocidademenos">Diminuir a <br> velocidade</div>
-                    <div class="pure-menu-link" id="volumemais">Aumentar o <br> volume</div>
-                    <div class="pure-menu-link" id="volumemenos">Diminuir o <br> volume</div>
-                </ul>
-            </div>
-        </div>
-        <div id="main">
-            <progress value="2" max="100"></progress>
-            <div class="pure-g">
-                <div class="content">
-        <article id="texto">
-            <h2>1. O que é SQL?</h2>
-            <div id="autor">
-                <small>Escrito por Uianes Luiz Rockenbach Biondo. <br> Última atualização em 04 out. 2023</small>
-            </div>
-            <p>SQL é a abreviação de Structured Query Language, ou, em Português, Linguagem de Consulta Estruturada. É uma linguagem que permite acessar e manipular uma base de dados. Embora o SQL seja padronizado pela ANSI/ISO, existem diferentes versões. Em nosso curso, utilizamos o MySQL. No entanto, programadores ao redor do mundo podem optar por utilizar MariaDB, PostgreSQL, Oracle, entre tantas outras opções.
-            </p>
-            <p>Diferentes linguagens SQL devem permitir quatro instruções básicas: SELECT, INSERT, UPDATE e DELETE. Apesar de falarmos em diferentes linguagens, na realidade dos DBAs (Administradores de Banco de Dados), as diferenças ocorrem somente quando decidem utilizar um SGBD diferente.
-            </p>
-            <p>
-                SGBD é o Sistema Gerenciador de Banco de Dados. Por exemplo, o que chamamos de MySQL é, na realidade, um SGBD que utiliza uma linguagem baseada em SQL.
-            </p>
-            <p>
-                Vantagens de utilizar o MySQL:
-            </p>
-            <ul>
-                <li>Tecnologia open-source;</li>
-                <li>Gratuito;</li>
-                <li>Rápido;</li>
-                <li>Relacional.</li>
-            </ul>
-            <p>O que vamos estudar?</p>
-            <p>As instruções em SQL podem ser classificadas em subconjuntos, sendo eles: </p>
-            <p>DQL, DML, DDL, DCL e DTL (ou TCL). <br>
-                <br>
-                DQL → Data Query Language. <br>
-                DML → Data Manipulation Language. <br>
-                DDL → Data Definition Language. <br>
-                DCL → Data Control Language.<br>
-                DTL → Data Transaction Language.
-            </p>
-            <img src="../assets/images/estruturaSQL.png" width="200px"
-                alt="A imagem ilustra os subconjuntos de instruções SQL: O primeiro ponto é a palavra SQL, partido dessa palavra existem 5 setas, a primeira seta aponta para a palavra DQL, a segunda seta aponta para DML, a terceira seta aponta para DDL, a quarta seta aponta para DCL e a última seta aponta para DTL.">
-            <p>
-                DDL: Linguagem de Definição de Dados. É o conjunto de instruções que permite definir a base de dados. Exemplos: CREATE, DROP, ALTER, TRUNCATE, COMMENT, RENAME.
-            </p>
-            <p>
-                DQL: Linguagem de Consulta de Dados. É o conjunto de instruções que permite consultar os dados armazenados. Exemplo: SELECT.
-            </p>
-            <p>
-                DML: Linguagem de Manipulação de Dados. É o conjunto de instruções que permite manipular os dados armazenados. Exemplos: INSERT, UPDATE, DELETE.
-            </p>
-            <p>
-                DCL: Linguagem de Controle de Dados. É o conjunto de instruções que permite gerenciar a segurança do banco de dados. Exemplos: GRANT, REVOKE.
-            </p>
-            <p>
-                DTL: Linguagem de Transação Dados. É o conjunto de instruções que permite gerenciar a transação de dados. Exemplos: BEGIN/SET TRANSACTION, COMMIT, ROLLBACK, SAVEPOINT.
-            </p>
-            <p>
-                Em aula, considerando a duração do semestre, geralmente estudamos os subconjuntos DDL, DQL e DML.
-            </p>
-        </article>
-        <div vw class="enabled">
-            <div vw-access-button class="active"></div>
-            <div vw-plugin-wrapper>
-                <div class="vw-plugin-top-wrapper"></div>
-            </div>
-        </div>
-        <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-        <script>
-            new window.VLibras.Widget('https://vlibras.gov.br/app');
-        </script>
-    </div>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">MySQL por Uianes</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+  <h1>1. O que é SQL?</h1>
+  <div id="autor">
+    <small>Escrito por Uianes Luiz Rockenbach Biondo.<br>Revisado em 06 dez. 2026.</small>
+  </div>
+<p>SQL é a abreviação de Structured Query Language, ou, em Português, Linguagem de Consulta Estruturada. É uma linguagem que permite acessar e manipular uma base de dados. Embora o SQL seja padronizado pela ANSI/ISO, existem diferentes versões. Neste livro, utilizamos o MySQL. No entanto, programadores ao redor do mundo podem optar por utilizar MariaDB, PostgreSQL, Oracle, entre tantas outras opções.</p>
+<p>Diferentes linguagens SQL devem permitir quatro instruções básicas: SELECT, INSERT, UPDATE e DELETE. Apesar de falarmos em diferentes linguagens, na realidade dos DBAs (Administradores de Banco de Dados), as diferenças aparecem principalmente quando se decide utilizar um SGBD diferente.</p>
+<p>SGBD é o Sistema Gerenciador de Banco de Dados. Por exemplo, o que chamamos de MySQL é, na realidade, um SGBD que utiliza uma linguagem baseada em SQL.</p>
+<p>Vantagens de utilizar o MySQL:</p>
+<ul><li>Tecnologia open-source;</li><li>Gratuito;</li><li>Rápido;</li><li>Relacional.</li></ul>
+<h2>O que vamos estudar?</h2>
+<p>As instruções em SQL podem ser classificadas em subconjuntos, sendo eles: DQL, DML, DDL, DCL e DTL (ou TCL).</p>
+<ul><li>DQL: Data Query Language.</li><li>DML: Data Manipulation Language.</li><li>DDL: Data Definition Language.</li><li>DCL: Data Control Language.</li><li>DTL: Data Transaction Language (também chamada de TCL, Transaction Control Language).</li></ul>
+<p><strong>DDL:</strong> Linguagem de Definição de Dados. É o conjunto de instruções que permite definir a base de dados. Exemplos: CREATE, DROP, ALTER, TRUNCATE, COMMENT, RENAME.</p>
+<p><strong>DQL:</strong> Linguagem de Consulta de Dados. É o conjunto de instruções que permite consultar os dados armazenados. Exemplo: SELECT.</p>
+<p><strong>DML:</strong> Linguagem de Manipulação de Dados. É o conjunto de instruções que permite manipular os dados armazenados. Exemplos: INSERT, UPDATE, DELETE.</p>
+<p><strong>DCL:</strong> Linguagem de Controle de Dados. É o conjunto de instruções que permite gerenciar a segurança do banco de dados. Exemplos: GRANT, REVOKE.</p>
+<p><strong>DTL:</strong> Linguagem de Transação de Dados. É o conjunto de instruções que permite gerenciar as transações. Exemplos: START TRANSACTION (ou BEGIN), COMMIT, ROLLBACK, SAVEPOINT.</p>
+<p>Em aula, considerando a duração do semestre, geralmente estudamos os subconjuntos DDL, DQL e DML.</p>
+</article>
+</main>
+<!-- paginacao -->
+<nav class="paginacao" aria-label="Navegação entre capítulos">
+    <a class="anterior" href="index.html" rel="prev"><small>Voltar</small>Sumário</a>
+    <a class="proximo" href="2.html" rel="next"><small>Próximo</small>2. Instalação das ferramentas necessárias</a>
+</nav>
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
 </div>
-</div>
-</div>
-    <script src="../scripts/html2pdf.bundle.min.js"></script>
-    <script src="../scripts/pptxgen.bundle.js"></script>
-    <script src="../scripts/zoom+.js"></script>
-    <script src="../scripts/zoom-.js"></script>
-    <script src="../scripts/print.js"></script>
-    <script src="../scripts/pdf.js"></script>
-    <script src="../scripts/darkmode.js"></script>
-    <script src="../scripts/som.js"></script>
-    <script src="../scripts/pptx.js"></script>
-    <script src="../scripts/ui.js"></script>
-    <script src="../scripts/nav.js"></script>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
 </body>
-
 </html>

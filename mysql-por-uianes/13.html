@@ -1,90 +1,78 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELECBRA</title>
-    <link rel="icon" type="image/png" href="../assets/icons/icon.png">
-    <link rel="stylesheet" href="../assets/styles/style.css">
-    <link rel="stylesheet" href="../assets/styles/pure-min.css">
-    <link rel="stylesheet" href="../assets/styles/sidemenu.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13. Apagar todos os valores inseridos em uma tabela | MySQL por Uianes | ELECBRA</title>
+<meta name="description" content="Uma introdução ao MySQL, uma das linguagens SQL mais conhecidas do mundo.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<link rel="stylesheet" href="livro.css">
+<!-- navegacao -->
+<link rel="prev" href="12.html">
+<link rel="next" href="14.html">
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
 </head>
-
 <body>
-    <div id="layout">
-        <div id="menu">
-            <a href="#menu" id="menuLink" class="menu-link">
-                <span></span>
-            </a>
-            <div class="pure-menu">
-                <a class="pure-menu-heading" href="index.html">Início</a>
-        
-                <ul class="pure-menu-list" style="text-align: center;">
-                    <div class="pure-menu-item menu-item-divided" style="padding: 10px; color: white;">Menu:</div>
-        
-                    <div id="zoom+" class="pure-menu-link">+</div>
-                    <div id="zoom-" class="pure-menu-link">-</div>
-                    <div class="pure-menu-link"><a href="" id="ant">&lt;</a></div>
-                    <div class="pure-menu-link"><a href="" id="prox">&gt;</a></div>
-                    <hr>
-                    <div class="pure-menu-link" id="imprimir">Imprimir</div>
-                    <div class="pure-menu-link" id="pdf">PDF</div>
-                    <div class="pure-menu-link" id="pptx">Gerar <br> Apresentação</div>
-                    <div class="pure-menu-link" id="darkmode">Alto<br>Contraste</div>
-                    <hr>
-                    <div class="pure-menu-link" id="ouvir">Ouvir o texto</div>
-                    <div class="pure-menu-link" id="pausar">Pausar</div>
-                    <div class="pure-menu-link" id="retomar">Retomar</div>
-                    <div class="pure-menu-link" id="velocidademais">Aumentar a <br> velocidade</div>
-                    <div class="pure-menu-link" id="velocidademenos">Diminuir a <br> velocidade</div>
-                    <div class="pure-menu-link" id="volumemais">Aumentar o <br> volume</div>
-                    <div class="pure-menu-link" id="volumemenos">Diminuir o <br> volume</div>
-                </ul>
-            </div>
-        </div>
-
-        <div id="main">
-            <progress value="26" max="100"></progress>
-            <div class="pure-g">
-                <div class="content">
-        <article id="texto">
-            <h2>13. Apagar todos os valores inseridos em uma tabela</h2>
-            <div id="autor">
-                <small>Escrito por Uianes Luiz Rockenbach Biondo. <br> Última atualização em 04 out. 2023</small>
-            </div>
-            <div class="code">
-                <p>Caso você tenha criado uma tabela e deseja apagar somente os valores inseridos nela, sem apagar a própria tabela, basta utilizar o seguinte comando:
-                </p>
-                <code><span>TRUNCATE </span>nomeTabela;</code>
-            </div>
-            <p><span id="alerta">Cuidado!</span> Esse comando apagará <b>TODOS</b> os dados de uma tabela, mas não sua estrutura, ou seja, a tabela ainda existe, mas vazia.</p>
-        </article>
-        <div vw class="enabled">
-            <div vw-access-button class="active"></div>
-            <div vw-plugin-wrapper>
-              <div class="vw-plugin-top-wrapper"></div>
-            </div>
-          </div>
-          <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-          <script>
-            new window.VLibras.Widget('https://vlibras.gov.br/app');
-          </script>
-        </div>
-    </div>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">MySQL por Uianes</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+  <h1>13. Apagar todos os valores inseridos em uma tabela</h1>
+  <div id="autor">
+    <small>Escrito por Uianes Luiz Rockenbach Biondo.<br>Revisado em 06 dez. 2026.</small>
+  </div>
+<p>Caso você tenha criado uma tabela e deseje apagar somente os valores inseridos nela, sem apagar a própria tabela, basta utilizar o seguinte comando:</p>
+<div class="code"><pre><code><span class="k">TRUNCATE</span> <span class="k">TABLE</span> nomeTabela;</code></pre></div>
+<p>A palavra TABLE é opcional: <code>TRUNCATE nomeTabela;</code> também funciona.</p>
+<p><span class="alerta">Cuidado</span> Esse comando apagará TODOS os dados de uma tabela, mas não sua estrutura, ou seja, a tabela continua existindo, porém vazia. Além disso, o contador do AUTO_INCREMENT volta para 1.</p>
+<p>Exemplo:</p>
+<div class="code"><pre><code><span class="k">TRUNCATE</span> <span class="k">TABLE</span> Alunos;</code></pre></div>
+<div class="code"><pre><code><span class="k">SELECT</span> * <span class="k">FROM</span> Alunos;</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">id_aluno</th><th scope="col">nome_aluno</th><th scope="col">cidade_aluno</th></tr></thead><tbody><tr><td colspan="3" class="vazio">(nenhum registro)</td></tr></tbody></table></div>
+<p>O TRUNCATE não funciona em uma tabela que é referenciada por uma chave estrangeira de outra tabela. Observe:</p>
+<div class="code"><pre><code><span class="k">CREATE</span> <span class="k">TABLE</span> Nota(
+  nota_id <span class="k">INT</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">AUTO_INCREMENT</span>,
+  id_aluno <span class="k">INT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  nota <span class="k">DECIMAL</span>(4,2) <span class="k">NOT</span> <span class="k">NULL</span>,
+  <span class="k">PRIMARY</span> <span class="k">KEY</span>(nota_id),
+  <span class="k">FOREIGN</span> <span class="k">KEY</span>(id_aluno) <span class="k">REFERENCES</span> Alunos(id_aluno)
+);</code></pre></div>
+<div class="code"><pre><code><span class="k">TRUNCATE</span> <span class="k">TABLE</span> Alunos;</code></pre></div>
+<p class="saida-erro" role="note"><span class="rot-saida">Mensagem do MySQL</span> <code>ERROR 1701: Cannot truncate a table referenced in a foreign key constraint (`livro`.`Nota`, CONSTRAINT `Nota_ibfk_1`)</code></p>
+<p>Nesse caso, é preciso usar o DELETE (capítulo 19) ou esvaziar primeiro a tabela que depende dela.</p>
+</article>
+</main>
+<!-- paginacao -->
+<nav class="paginacao" aria-label="Navegação entre capítulos">
+    <a class="anterior" href="12.html" rel="prev"><small>Anterior</small>12. Inserir valores em uma tabela</a>
+    <a class="proximo" href="14.html" rel="next"><small>Próximo</small>14. Alterar a estrutura de uma tabela já criada</a>
+</nav>
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
 </div>
-</div>
-</div>
-    <script src="../scripts/html2pdf.bundle.min.js"></script>
-    <script src="../scripts/pptxgen.bundle.js"></script>
-    <script src="../scripts/zoom+.js"></script>
-    <script src="../scripts/zoom-.js"></script>
-    <script src="../scripts/print.js"></script>
-    <script src="../scripts/pdf.js"></script>
-    <script src="../scripts/darkmode.js"></script>
-    <script src="../scripts/som.js"></script>
-    <script src="../scripts/pptx.js"></script>
-    <script src="../scripts/ui.js"></script>
-    <script src="../scripts/nav.js"></script>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
 </body>
-
 </html>

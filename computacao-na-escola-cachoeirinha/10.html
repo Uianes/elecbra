@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10. Recomposição de aprendizagens | Computação na Escola – Cachoeirinha/RS | ELECBRA</title>
+<meta name="description" content="Guia da BNCC Computação para professores da Educação Infantil ao 9º ano da rede municipal de Cachoeirinha/RS: as habilidades explicadas, a relação com cada componente, avaliação e recomposição.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<link rel="stylesheet" href="livro.css">
+<!-- navegacao -->
+<link rel="prev" href="9.html">
+<link rel="next" href="referencias.html">
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
+</head>
+<body>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">Computação na Escola – Cachoeirinha/RS</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+<h1>10. Recomposição de aprendizagens</h1>
+<div id="autor">
+  <small>Escrito por Uianes Luiz Rockenbach Biondo.<br>1ª edição, 2026.</small>
+</div>
+<p class="lead">Este capítulo usa alguns dos resultados do SAERS 2025 em Cachoeirinha para indicar onde a Computação pode ajudar na recomposição das aprendizagens em Língua Portuguesa e Matemática.</p>
+<p>Recompor aprendizagens é retomar, de forma planejada, aquilo que os estudantes ainda não consolidaram, sem esperar que o conteúdo volte a aparecer no currículo. Como a Computação na rede é trabalhada de forma transversal e interdisciplinar, ela pode oferecer novos caminhos para conteúdos que os estudantes têm mais dificuldade de compreender: uma malha vira um tabuleiro de comandos, uma expressão algébrica vira uma máquina de entrada e saída, um texto argumentativo vira uma árvore (Conceitos da Computação).</p>
+<h2 id="os-resultados-do-saers-2025">Os resultados do SAERS 2025</h2>
+<p>O Sistema de Avaliação do Rendimento Escolar do Rio Grande do Sul (SAERS) informa, para cada descritor avaliado, o percentual de acerto e o nível de desempenho. O quadro resume os resultados da rede pública de Cachoeirinha nos testes do 2º, 5º e 9º anos.</p>
+<table>
+<thead><tr><th scope="col">Teste</th><th scope="col">Descritores avaliados</th><th scope="col">Descritores no nível baixo</th><th scope="col">Acerto médio</th></tr></thead>
+<tbody>
+<tr><th scope="row">2º ano, Língua Portuguesa</th><td>8</td><td>0</td><td>55,1%</td></tr>
+<tr><th scope="row">2º ano, Matemática</th><td>30</td><td>12</td><td>44,5%</td></tr>
+<tr><th scope="row">5º ano, Língua Portuguesa</th><td>20</td><td>1</td><td>54,8%</td></tr>
+<tr><th scope="row">5º ano, Matemática</th><td>33</td><td>8</td><td>49,1%</td></tr>
+<tr><th scope="row">9º ano, Língua Portuguesa</th><td>26</td><td>9</td><td>44,5%</td></tr>
+<tr><th scope="row">9º ano, Matemática</th><td>42</td><td>36</td><td>28,9%</td></tr>
+<tr><th scope="row">As maiores dificuldades estão em Matemática, sobretudo no 9º ano, em que 36 dos 42 descritores avaliados ficaram no nível Baixo e o acerto médio não chegou a 30%. Em Língua Portuguesa, os resultados mais frágeis aparecem no 9º ano, em descritores ligados à argumentação e à comparação de pontos de vista.</th><td></td><td></td><td></td></tr>
+</tbody></table>
+<h2 id="como-as-conexoes-foram-escolhidas">Como as conexões foram escolhidas</h2>
+<p>Em cada teste, foram selecionados os descritores com menor percentual de acerto (no 2º ano de Língua Portuguesa, em que nenhum descritor ficou no nível Baixo, os três mais baixos). Para cada um, indica-se uma habilidade de Computação que trabalha o mesmo raciocínio por outro caminho, preferencialmente do mesmo ano ou da mesma etapa. Quando a conexão mais útil está em um ano</p>
+<p>anterior, ela aparece como retomada, o que é próprio da recomposição. As propostas consideram as condições da rede: atividades desplugadas e uso coletivo da tela interativa.</p>
+<h2 id="2o-ano">2º ano</h2>
+<div class="par">
+  <p class="grupo">Matemática · D16: 19% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D16_EF2</b> Identificar a localização OU a descrição/esboço do deslocamento de pessoas e/ou de objetos em representações bidimensionais (mapas, croquis, etc.).</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="5.html#ef02co02">EF02CO02</a></b> <span class="tag tag-pc">Computação, Pensamento Computacional</span></p>
+      <p>Criar e simular algoritmos representados em linguagem oral, escrita ou pictográfica, construídos como sequências com repetições simples (iterações definidas) com base em instruções preestabelecidas ou criadas, analisando como a precisão da instrução impacta na execução do algoritmo.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> Descrever a localização e o deslocamento de pessoas e objetos é exatamente o que se faz ao escrever um algoritmo de caminho com setas e repetições (“ande 3 casas para a direita”).</p>
+  <p class="nota"><span class="rot">Proposta</span> Desenhar no chão do pátio ou da sala uma malha com fita crepe. Em duplas, um estudante escreve com setas o caminho até um objeto e o outro executa. Depois, a turma registra o mesmo caminho em uma malha projetada na tela interativa e confere se as instruções estavam precisas.</p>
+</div>
+<div class="par">
+  <p class="grupo">Matemática · D27: 25% de acerto · D28: 28% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D27_EF2</b> Determinar a data de início, a data de término ou a duração de um acontecimento entre duas datas.</p>
+      <p><b>D28_EF2</b> Determinar o horário de início, o horário de término ou a duração de um acontecimento.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="5.html#ef01co02">EF01CO02</a></b> <span class="tag tag-pc">Computação, Pensamento Computacional</span> <span class="retomada">(retomada do 1º ano)</span></p>
+      <p>Identificar e seguir sequências de passos aplicados no dia a dia para resolver problemas.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> Determinar início, término e duração de um acontecimento depende de perceber a ordem dos passos e o tempo entre eles. A habilidade de identificar e seguir sequências de passos do cotidiano (retomada do 1º ano) dá base a esse raciocínio.</p>
+  <p class="nota"><span class="rot">Proposta</span> Montar com a turma a “rotina da aula” em cartões com horário de início de cada etapa. Os estudantes ordenam os cartões e calculam quanto tempo dura cada etapa, usando o relógio da sala ou um relógio projetado na tela interativa.</p>
+</div>
+<div class="par">
+  <p class="grupo">Matemática · D13: 30% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D13_EF2</b> Inferir OU descrever atributos ou propriedades comuns que os elementos que constituem uma sequência de números naturais apresentam.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="5.html#ef02co01">EF02CO01</a></b> <span class="tag tag-pc">Computação, Pensamento Computacional</span></p>
+      <p>Criar e comparar modelos (representações) de objetos, identificando padrões e atributos essenciais.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> Inferir o que os elementos de uma sequência têm em comum é identificar padrões e atributos essenciais, como pede a habilidade de criar e comparar modelos.</p>
+  <p class="nota"><span class="rot">Proposta</span> Apresentar sequências de figuras e números e pedir que os grupos descubram “a regra” que todos seguem. Cada grupo cria uma nova sequência com uma regra secreta e desafia os colegas, que tentam descobri-la.</p>
+</div>
+<div class="par">
+  <p class="grupo">Matemática · D06: 33% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D06_EF2</b> Identificar a ordem ocupada por um algarismo OU seu valor posicional (ou valor relativo) em um número naturalde até 3 ordens.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="5.html#ef01co05">EF01CO05</a></b> <span class="tag tag-md">Computação, Mundo Digital (retomada do 1º ano)</span></p>
+      <p>Representar informação usando diferentes codificações.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> O valor posicional é um código: o mesmo algarismo representa quantidades diferentes conforme a posição que ocupa. Representar informação com diferentes codificações (retomada do 1º ano) ajuda a perceber essa ideia.</p>
+  <p class="nota"><span class="rot">Proposta</span> Usar fichas de cores diferentes para unidades, dezenas e centenas e criar um “código da turma” para representar números. Depois, comparar com a escrita usual no quadro de valor de lugar.</p>
+</div>
+<div class="par">
+  <p class="grupo">Matemática · D10: 35% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D10_EF2</b> Resolver problemas de multiplicação ou de divisão (por 2, 3, 4 ou 5), envolvendo números naturais, com os significados de formação de grupos iguais ou proporcionalidade (incluindo dobro, metade, tr...</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="5.html#ef02co02">EF02CO02</a></b> <span class="tag tag-pc">Computação, Pensamento Computacional</span></p>
+      <p>Criar e simular algoritmos representados em linguagem oral, escrita ou pictográfica, construídos como sequências com repetições simples (iterações definidas) com base em instruções preestabelecidas ou criadas, analisando como a precisão da instrução impacta na execução do algoritmo.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> Multiplicar é repetir grupos iguais. Algoritmos com repetições simples (“repita 4 vezes: pegue 3 tampinhas”) tornam essa ideia visível.</p>
+  <p class="nota"><span class="rot">Proposta</span> Escrever com a turma instruções do tipo “repita 4 vezes: coloque 3 tampinhas no prato” e executá-las com material concreto. Em seguida, registrar a mesma situação como adição repetida e como multiplicação.</p>
+</div>
+<div class="par">
+  <p class="grupo">Língua Portuguesa · D06: 44% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D06_EF2</b> Inferir o assunto de um texto.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="5.html#ef02co01">EF02CO01</a></b> <span class="tag tag-pc">Computação, Pensamento Computacional</span></p>
+      <p>Criar e comparar modelos (representações) de objetos, identificando padrões e atributos essenciais.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> Inferir o assunto de um texto exige separar o essencial dos detalhes, que é a ideia de abstração presente na criação de modelos com atributos essenciais.</p>
+  <p class="nota"><span class="rot">Proposta</span> Depois da leitura de um texto curto, cada estudante escolhe três palavras que “resumem” o texto. A turma compara as escolhas na tela interativa e decide quais palavras dizem o assunto e quais são só detalhes.</p>
+</div>
+<div class="par">
+  <p class="grupo">Língua Portuguesa · D04: 46% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D04_EF2</b> Localizar informações explícitas em textos.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="5.html#ef01co01">EF01CO01</a></b> <span class="tag tag-pc">Computação, Pensamento Computacional</span> <span class="retomada">(retomada do 1º ano)</span></p>
+      <p>Organizar objetos físicos ou digitais considerando diferentes características para esta organização, explicitando semelhanças (padrões) e diferenças.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> Localizar uma informação explícita fica mais fácil quando se sabe como o texto está organizado. Organizar objetos e informações por características (retomada do 1º ano) desenvolve esse olhar para a organização.</p>
+  <p class="nota"><span class="rot">Proposta</span> Com receitas, convites e listas impressos, pedir que os estudantes marquem com cores diferentes as partes de cada texto (título, data, ingredientes, modo de fazer) e depois respondam perguntas que exigem ir direto à parte certa.</p>
+</div>
+<div class="par">
+  <p class="grupo">Língua Portuguesa · D05: 48% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D05_EF2</b> Reconhecer a finalidade de um texto.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="5.html#ef02co05">EF02CO05</a></b> <span class="tag tag-cd">Computação, Cultura Digital</span></p>
+      <p>Reconhecer as características e usos das tecnologias computacionais no cotidiano dentro e fora da escola.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> Reconhecer a finalidade de um texto se aproxima de reconhecer para que servem as tecnologias e os textos que circulam nelas, dentro e fora da escola.</p>
+  <p class="nota"><span class="rot">Proposta</span> Projetar na tela interativa diferentes textos digitais (mensagem, convite, aviso, propaganda) e perguntar: para que este texto foi feito? Em que aparelho ele costuma aparecer?</p>
+</div>
+<h2 id="5o-ano">5º ano</h2>
+<div class="par">
+  <p class="grupo">Matemática · D21: 30% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D21_EF5</b> Identificar diferentes representações de um mesmo número racional.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="6.html#ef15co05">EF15CO05</a></b> <span class="tag tag-md">Computação, Mundo Digital</span></p>
+      <p>Codificar a informação de diferentes formas, entendendo a importância desta codificação para o armazenamento, manipulação e transmissão em dispositivos computacionais.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> Um mesmo número racional pode ser escrito como fração, número decimal, porcentagem ou desenho. São diferentes codificações da mesma informação, ideia central da habilidade de codificar a informação de diferentes formas.</p>
+  <p class="nota"><span class="rot">Proposta</span> Jogo da memória em que os pares são representações do mesmo número (1/2, 0,5, 50% e um desenho). Depois, a turma monta coletivamente na tela interativa um quadro com as várias “codificações” de cada número.</p>
+</div>
+<div class="par">
+  <p class="grupo">Matemática · D09: 31% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D09_EF5</b> Estabelecer relações entre o horário de início e término e/ou o intervalo da duração de um evento ou acontecimento.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="5.html#ef05co04">EF05CO04</a></b> <span class="tag tag-pc">Computação, Pensamento Computacional</span></p>
+      <p>Criar e simular algoritmos representados em linguagem oral, escrita ou pictográfica, que incluam sequências, repetições e seleções condicionais para resolver problemas de forma independente e em colaboração.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> Calcular horário de término e duração exige seguir uma sequência de passos com tempos definidos, como em um algoritmo.</p>
+  <p class="nota"><span class="rot">Proposta</span> Escrever o algoritmo da manhã escolar com a duração de cada passo (“chegada: 15 min; leitura: 30 min”) e calcular, a partir do horário de início, o horário em que cada etapa termina. Incluir decisões: “se chover, o recreio é na sala e dura 10 minutos a menos”.</p>
+</div>
+<div class="par">
+  <p class="grupo">Matemática · D19: 32% de acerto · D20: 33% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D19_EF5</b> Resolver problema com números naturais, envolvendo diferentes significados da adição ou subtração: juntar, alteração de um estado inicial (positiva ou negativa), comparação e mais de uma transforma...</p>
+      <p><b>D20_EF5</b> Resolver problema com números naturais, envolvendo diferentes significados da multiplicação ou divisão: multiplicação comparativa, ideia de proporcionalidade, configuração retangular e combinatória.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="6.html#ef15co04">EF15CO04</a></b> <span class="tag tag-pc">Computação, Pensamento Computacional</span></p>
+      <p>Aplicar a estratégia de decomposição para resolver problemas complexos, dividindo esse problema em partes menores, resolvendo-as e combinando suas soluções.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> Problemas com mais de uma transformação ou com vários significados das operações ficam mais acessíveis quando divididos em partes menores, resolvidas uma de cada vez e depois combinadas. É a estratégia de decomposição.</p>
+  <p class="nota"><span class="rot">Proposta</span> Ao resolver um problema, os grupos registram em cartões cada “parte” do problema e a pergunta que ela responde, colocam os cartões em ordem e só então fazem os cálculos. A turma compara na tela interativa as diferentes decomposições feitas para o mesmo problema.</p>
+</div>
+<div class="par">
+  <p class="grupo">Matemática · D11: 33% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D11_EF5</b> Resolver problema envolvendo o cálculo do perímetro de figuras planas, desenhadas em malhas quadriculadas.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="5.html#ef05co04">EF05CO04</a></b> <span class="tag tag-pc">Computação, Pensamento Computacional</span></p>
+      <p>Criar e simular algoritmos representados em linguagem oral, escrita ou pictográfica, que incluam sequências, repetições e seleções condicionais para resolver problemas de forma independente e em colaboração.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> Percorrer o contorno de uma figura na malha, contando passos e girando nos cantos, é executar um algoritmo com repetições. O total de passos é o perímetro.</p>
+  <p class="nota"><span class="rot">Proposta</span> Um estudante “robô” percorre no chão quadriculado o contorno de uma figura seguindo comandos escritos pelos colegas. A turma soma os passos e compara com o cálculo do perímetro feito no caderno.</p>
+</div>
+<div class="par">
+  <p class="grupo">Matemática · D12: 33% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D12_EF5</b> Resolver problema envolvendo o cálculo ou estimativa de áreas de figuras planas, desenhadas em malhas quadriculadas.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="6.html#ef15co01">EF15CO01</a></b> <span class="tag tag-pc">Computação, Pensamento Computacional</span></p>
+      <p>Identificar as principais formas de organizar e representar a informação de maneira estruturada (matrizes, registros, listas e grafos) ou não estruturada (números, palavras, valores verdade).</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> A malha quadriculada é uma matriz: cada quadradinho tem uma posição de linha e coluna. Contar e organizar as células de uma figura é uma forma estruturada de representar a informação.</p>
+  <p class="nota"><span class="rot">Proposta</span> Representar figuras em papel quadriculado nomeando linhas e colunas e pintando as células ocupadas. Depois, montar a mesma figura em uma planilha projetada na tela interativa, colorindo as células e contando a área.</p>
+</div>
+<div class="par">
+  <p class="grupo">Língua Portuguesa · D12: 39% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D12_EF5</b> Estabelecer relações lógico-discursivas presentes no texto, marcadas por conjunções, advérbios, etc.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="5.html#ef05co03">EF05CO03</a></b> <span class="tag tag-pc">Computação, Pensamento Computacional</span></p>
+      <p>Realizar operações de negação, conjunção e disjunção sobre sentenças lógicas e valores 'verdadeiro' e 'falso'.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> Conjunções como “e”, “ou” e “mas” e advérbios de negação constroem relações lógicas no texto, as mesmas trabalhadas nas operações de conjunção, disjunção e negação.</p>
+  <p class="nota"><span class="rot">Proposta</span> Ler frases com “e”, “ou” e “não” e decidir se são verdadeiras ou falsas em uma situação dada. Depois, reescrever trechos de textos trocando as conjunções e discutir como o sentido muda.</p>
+</div>
+<div class="par">
+  <p class="grupo">Língua Portuguesa · D10: 41% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D10_EF5</b> Identificar as marcas linguísticas que evidenciam o locutor e o interlocutor de um texto.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="5.html#ef05co09">EF05CO09</a></b> <span class="tag tag-cd">Computação, Cultura Digital</span></p>
+      <p>Usar informações considerando aplicações e limites dos direitos autorais em diferentes mídias digitais.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> Identificar quem fala e para quem se fala em um texto se aproxima de identificar a autoria de uma informação, condição para usá-la respeitando os direitos autorais.</p>
+  <p class="nota"><span class="rot">Proposta</span> Analisar mensagens, cartas e posts projetados na tela interativa, marcando as palavras que indicam quem escreve e a quem se dirige. Em seguida, registrar a autoria de cada texto como se fosse citá-lo em um trabalho.</p>
+</div>
+<div class="par">
+  <p class="grupo">Língua Portuguesa · D11: 43% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D11_EF5</b> Distinguir um fato da opinião relativa a esse fato.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="5.html#ef05co08">EF05CO08</a></b> <span class="tag tag-cd">Computação, Cultura Digital</span></p>
+      <p>Acessar as informações na Internet de forma crítica para distinguir os conteúdos confiáveis de não confiáveis.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> Distinguir fato de opinião é uma das bases para acessar informações de forma crítica e separar conteúdos confiáveis dos não confiáveis.</p>
+  <p class="nota"><span class="rot">Proposta</span> Projetar uma notícia e um comentário sobre o mesmo fato. Os estudantes sublinham com uma cor os fatos e com outra as opiniões e discutem qual dos textos serve melhor como fonte para uma pesquisa.</p>
+</div>
+<div class="par">
+  <p class="grupo">Língua Portuguesa · D06: 46% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D06_EF5</b> Identificar o tema de um texto.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="6.html#ef15co08">EF15CO08</a></b> <span class="tag tag-cd">Computação, Cultura Digital</span></p>
+      <p>Reconhecer e utilizar tecnologias computacionais para pesquisar e acessar informações, expressar-se crítica e criativamente e resolver problemas.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> Para pesquisar na internet é preciso escolher palavras-chave, o que depende de identificar o tema daquilo que se procura.</p>
+  <p class="nota"><span class="rot">Proposta</span> Depois da leitura de um texto, a turma propõe as palavras-chave que usaria para encontrar textos sobre o mesmo tema. O professor faz as buscas na tela interativa e todos verificam se os resultados tratam do mesmo tema.</p>
+</div>
+<div class="par">
+  <p class="grupo">Língua Portuguesa · D02: 47% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D02_EF5</b> Estabelecer relações entre partes de um texto, identificando repetições ou substituições que contribuem para a continuidade de um texto.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="5.html#ef05co02">EF05CO02</a></b> <span class="tag tag-pc">Computação, Pensamento Computacional</span></p>
+      <p>Reconhecer objetos do mundo real e digital que podem ser representados através de grafos que estabelecem uma organização com uma quantidade variável de vértices conectados por arestas, fazendo manipulações simples sobre estas representações.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> As retomadas de um texto (pronomes, sinônimos) ligam partes diferentes a um mesmo referente. Essas ligações podem ser desenhadas como um grafo, com pontos e setas.</p>
+  <p class="nota"><span class="rot">Proposta</span> Em um texto impresso, circular os personagens e ligar com setas cada palavra que se refere a eles. A turma monta o mesmo “mapa de ligações” no quadro ou na tela interativa.</p>
+</div>
+<h2 id="9o-ano">9º ano</h2>
+<div class="par">
+  <p class="grupo">Matemática · D30: 8% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D30_EF9</b> Calcular o valor numérico de uma expressão algébrica.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="6.html#ef69co06">EF69CO06</a></b> <span class="tag tag-pc">Computação, Pensamento Computacional</span></p>
+      <p>Comparar diferentes casos particulares (instâncias) de um mesmo problema, identificando as semelhanças e diferenças entre eles, e criar um algoritmo para resolver todos, fazendo uso de variáveis (parâmetros) para permitir o tratamento de todos os casos de forma genérica.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> Calcular o valor numérico de uma expressão algébrica é substituir uma variável por um valor, exatamente o que um programa faz quando usa parâmetros para resolver todos os casos de um problema.</p>
+  <p class="nota"><span class="rot">Proposta</span> Brincar de “máquina de entrada e saída”: um grupo define uma expressão em segredo, os colegas dão valores de entrada e recebem a saída até descobrirem a regra. Depois, programar coletivamente na tela interativa a máquina que calcula a expressão para qualquer valor.</p>
+</div>
+<div class="par">
+  <p class="grupo">Matemática · D12: 12% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D12_EF9</b> Resolver problema envolvendo o cálculo de perímetro de figuras planas.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="5.html#ef09co02">EF09CO02</a></b> <span class="tag tag-pc">Computação, Pensamento Computacional</span></p>
+      <p>Construir soluções computacionais de problemas de diferentes áreas do conhecimento, de forma individual e colaborativa, selecionando as estruturas de dados e técnicas adequadas, aperfeiçoando e articulando saberes escolares.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> Resolver problemas de perímetro em contextos de outras áreas (terrenos, cercas, molduras) é um exemplo de construir soluções para problemas de diferentes áreas do conhecimento.</p>
+  <p class="nota"><span class="rot">Proposta</span> Medir o contorno de espaços da escola (quadra, horta, sala) e organizar as medidas em uma planilha coletiva projetada na tela interativa, com a fórmula do perímetro calculando o resultado de cada espaço.</p>
+</div>
+<div class="par">
+  <p class="grupo">Matemática · D13: 17% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D13_EF9</b> Resolver problema envolvendo o cálculo de área de figuras planas.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="6.html#ef69co04">EF69CO04</a></b> <span class="tag tag-pc">Computação, Pensamento Computacional</span></p>
+      <p>Construir soluções de problemas usando a técnica de decomposição e automatizar tais soluções usando uma linguagem de programação.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> A área de figuras compostas é obtida dividindo a figura em partes conhecidas e somando suas áreas, uma aplicação direta da decomposição.</p>
+  <p class="nota"><span class="rot">Proposta</span> Planta baixa da escola ou de uma casa impressa: os grupos decompõem cada cômodo em retângulos e triângulos, calculam as partes e somam. Depois comparam as diferentes decomposições do mesmo cômodo.</p>
+</div>
+<div class="par">
+  <p class="grupo">Matemática · D07: 19% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D07_EF9</b> Reconhecer que as imagens de uma figura construída por uma transformação homotética são semelhantes, identificando propriedades e/ou medidas que se modificam ou não se alteram.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="6.html#ef69co06">EF69CO06</a></b> <span class="tag tag-pc">Computação, Pensamento Computacional</span></p>
+      <p>Comparar diferentes casos particulares (instâncias) de um mesmo problema, identificando as semelhanças e diferenças entre eles, e criar um algoritmo para resolver todos, fazendo uso de variáveis (parâmetros) para permitir o tratamento de todos os casos de forma genérica.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> Ampliar ou reduzir uma figura é aplicar o mesmo procedimento com um fator de escala diferente. Um algoritmo com um parâmetro “tamanho” mostra quais medidas mudam e quais se mantêm.</p>
+  <p class="nota"><span class="rot">Proposta</span> Programar coletivamente, na tela interativa, um personagem que desenha um polígono usando a variável “tamanho”. A turma altera o valor, observa as figuras obtidas e registra no caderno o que acontece com lados, ângulos, perímetro e área.</p>
+</div>
+<div class="par">
+  <p class="grupo">Matemática · D31: 19% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D31_EF9</b> Resolver problema que envolva equação do 2º grau.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="6.html#ef69co02">EF69CO02</a></b> <span class="tag tag-pc">Computação, Pensamento Computacional</span></p>
+      <p>Elaborar algoritmos que envolvam instruções sequenciais, de repetição e de seleção usando uma linguagem de programação.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> A resolução de uma equação do 2º grau pode ser escrita como um algoritmo com sequência e decisões (“se o discriminante for negativo, não há raízes reais”).</p>
+  <p class="nota"><span class="rot">Proposta</span> Construir em grupos o fluxograma da resolução de uma equação do 2º grau, com as decisões sobre o discriminante. Depois, transformar o fluxograma em programa na tela interativa e testá-lo com as equações do livro.</p>
+</div>
+<div class="par">
+  <p class="grupo">Matemática · D35: 19% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D35_EF9</b> Identificar a relação entre as representações algébrica e geométrica de um sistema de equações do 1º grau.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="5.html#ef09co02">EF09CO02</a></b> <span class="tag tag-pc">Computação, Pensamento Computacional</span></p>
+      <p>Construir soluções computacionais de problemas de diferentes áreas do conhecimento, de forma individual e colaborativa, selecionando as estruturas de dados e técnicas adequadas, aperfeiçoando e articulando saberes escolares.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> Relacionar a representação algébrica e a geométrica de um sistema exige ver as duas equações como retas. Uma planilha com gráfico permite construir essa relação.</p>
+  <p class="nota"><span class="rot">Proposta</span> Montar coletivamente uma planilha que calcula pontos das duas equações e gera o gráfico das retas na tela interativa. A turma identifica o ponto de encontro e confere se ele é a solução encontrada no caderno.</p>
+</div>
+<div class="par">
+  <p class="grupo">Língua Portuguesa · D21: 25% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D21_EF9</b> Reconhecer posições distintas entre duas ou mais opiniões relativas ao mesmo fato ou ao mesmo tema.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="5.html#ef09co06">EF09CO06</a></b> <span class="tag tag-cd">Computação, Cultura Digital</span></p>
+      <p>Analisar problemas sociais de sua cidade e estado a partir de ambientes digitais, propondo soluções.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> Analisar um problema da cidade a partir de ambientes digitais envolve reconhecer as diferentes posições das pessoas sobre o mesmo tema.</p>
+  <p class="nota"><span class="rot">Proposta</span> Reunir, impressos ou projetados, comentários de moradores em uma consulta pública ou notícia local sobre um problema do município. Os grupos classificam as posições, identificam os argumentos de cada uma e redigem uma proposta.</p>
+</div>
+<div class="par">
+  <p class="grupo">Língua Portuguesa · D14: 36% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D14_EF9</b> Distinguir um fato da opinião relativa a esse fato.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="5.html#ef09co10">EF09CO10</a></b> <span class="tag tag-cd">Computação, Cultura Digital</span></p>
+      <p>Avaliar a veracidade, credibilidade e relevância da informação em seus diferentes formatos, sendo capaz de identificar o propósito pelo qual foi disseminada.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> Avaliar a veracidade e a credibilidade de uma informação começa por separar o que é fato do que é opinião.</p>
+  <p class="nota"><span class="rot">Proposta</span> Analisar uma notícia viral projetada na tela interativa, sublinhando fatos e opiniões, e checar os fatos em um site de verificação. A turma discute com que propósito o texto foi divulgado.</p>
+</div>
+<div class="par">
+  <p class="grupo">Língua Portuguesa · D13: 33% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D13_EF9</b> Identificar as marcas linguísticas que evidenciam o locutor e o interlocutor de um texto.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="6.html#ef69co11">EF69CO11</a></b> <span class="tag tag-cd">Computação, Cultura Digital</span></p>
+      <p>Apresentar conduta e linguagem apropriadas ao se comunicar em ambiente digital, considerando a ética e o respeito.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> Identificar as marcas de quem fala e de quem ouve ajuda a escolher a linguagem adequada a cada situação de comunicação, inclusive em ambiente digital.</p>
+  <p class="nota"><span class="rot">Proposta</span> Comparar mensagens escritas para destinatários diferentes (um amigo, um professor, uma empresa) e identificar as marcas de cada um. Depois, reescrever uma mensagem agressiva de rede social com linguagem respeitosa, mantendo a opinião.</p>
+</div>
+<div class="par">
+  <p class="grupo">Língua Portuguesa · D08: 35% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D08_EF9</b> Estabelecer relação entre a tese e os argumentos oferecidos para sustentá-la.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="5.html#ef09co01">EF09CO01</a></b> <span class="tag tag-pc">Computação, Pensamento Computacional</span></p>
+      <p>Criar soluções de problemas para os quais seja adequado o uso de árvores e grafos para descrever suas informações e automatizá-las usando uma linguagem de programação.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> A relação entre a tese e os argumentos pode ser representada como uma árvore: a tese na raiz e os argumentos como ramos que a sustentam.</p>
+  <p class="nota"><span class="rot">Proposta</span> Montar em cartaz a “árvore argumentativa” de um artigo de opinião, com a tese na raiz e os argumentos e exemplos nos ramos. Os estudantes usam a árvore para planejar o próprio texto.</p>
+</div>
+<div class="par">
+  <p class="grupo">Língua Portuguesa · D10: 37% de acerto</p>
+  <div class="par-cols">
+    <div class="par-hab">
+      <p class="par-cod"><span class="comp">SAERS 2025, descritor</span></p>
+      <p><b>D10_EF9</b> Identificar o conflito gerador do enredo e os elementos que constroem a narrativa.</p>
+    </div>
+    <div class="par-hab par-co">
+      <p class="par-cod"><b><a href="5.html#ef09co03">EF09CO03</a></b> <span class="tag tag-pc">Computação, Pensamento Computacional</span></p>
+      <p>Usar autômatos para descrever comportamentos de forma abstrata automatizando-os através de uma linguagem de programação baseada em eventos.</p>
+    </div>
+  </div>
+  <p class="nota"><span class="rot">Relação</span> Uma narrativa passa por estados (situação inicial, conflito, clímax, desfecho) que mudam a partir de acontecimentos, como em um autômato.</p>
+  <p class="nota"><span class="rot">Proposta</span> Desenhar no quadro os estados de uma narrativa lida pela turma e os acontecimentos que provocam cada mudança. Em seguida, criar coletivamente na tela interativa uma pequena história interativa em que cada escolha leva a um estado diferente.</p>
+</div>
+<h2 id="como-organizar-a-recomposicao">Como organizar a recomposição</h2>
+<p>As conexões acima são pontos de partida. Para que se transformem em recomposição de fato, algumas decisões ajudam:</p>
+<ul>
+<li><b>começar por um diagnóstico da turma</b>, já que os percentuais do SAERS são do município e podem variar muito entre escolas e turmas;</li>
+<li><b>priorizar poucos descritores por vez</b>, de preferência os que sustentam outras aprendizagens, como valor posicional no 2º ano, representações dos números racionais no 5º e uso de variáveis no 9º;</li>
+<li><b>planejar a atividade de Computação junto com o professor do componente</b>, registrando no plano o descritor do SAERS, a habilidade da BNCC correspondente e a habilidade de Computação;</li>
+<li><b>formar agrupamentos</b> conforme o que os estudantes já sabem, aproveitando as funções nos grupos e os turnos na tela interativa sugeridos no capítulo 3;</li>
+<li><b>acompanhar o avanço</b> com as questões condutoras do capítulo 9, nas habilidades de Computação, e com atividades curtas sobre o descritor, retomando o que ainda não foi consolidado.</li>
+</ul>
+<p>Nos anos que não fazem o SAERS, a mesma lógica pode ser aplicada a partir das avaliações diagnósticas da própria escola.</p>
+</article>
+</main>
+<!-- paginacao -->
+<nav class="paginacao" aria-label="Navegação entre capítulos">
+    <a class="anterior" href="9.html" rel="prev"><small>Anterior</small>9. Fichas de registro</a>
+    <a class="proximo" href="referencias.html" rel="next"><small>Próximo</small>Referências</a>
+</nav>
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
+</body>
+</html>

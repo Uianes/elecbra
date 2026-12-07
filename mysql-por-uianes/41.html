@@ -1,147 +1,78 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELECBRA</title>
-    <link rel="icon" type="image/png" href="../assets/icons/icon.png">
-    <link rel="stylesheet" href="../assets/styles/style.css">
-    <link rel="stylesheet" href="../assets/styles/pure-min.css">
-    <link rel="stylesheet" href="../assets/styles/sidemenu.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>41. HAVING | MySQL por Uianes | ELECBRA</title>
+<meta name="description" content="Uma introdução ao MySQL, uma das linguagens SQL mais conhecidas do mundo.">
+<meta name="author" content="Uianes Luiz Rockenbach Biondo">
+<link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/elecbra.css">
+<link rel="stylesheet" href="livro.css">
+<!-- navegacao -->
+<link rel="prev" href="40.html">
+<link rel="next" href="42.html">
+<!-- /navegacao -->
+<script src="../assets/elecbra.js"></script>
 </head>
 <body>
-    <div id="layout">
-        <div id="menu">
-            <a href="#menu" id="menuLink" class="menu-link">
-                <span></span>
-            </a>
-            <div class="pure-menu">
-                <a class="pure-menu-heading" href="index.html">Início</a>
-        
-                <ul class="pure-menu-list" style="text-align: center;">
-                    <div class="pure-menu-item menu-item-divided" style="padding: 10px; color: white;">Menu:</div>
-        
-                    <div id="zoom+" class="pure-menu-link">+</div>
-                    <div id="zoom-" class="pure-menu-link">-</div>
-                    <div class="pure-menu-link"><a href="" id="ant">&lt;</a></div>
-                    <div class="pure-menu-link"><a href="" id="prox">&gt;</a></div>
-                    <hr>
-                    <div class="pure-menu-link" id="imprimir">Imprimir</div>
-                    <div class="pure-menu-link" id="pdf">PDF</div>
-                    <div class="pure-menu-link" id="pptx">Gerar <br> Apresentação</div>
-                    <div class="pure-menu-link" id="darkmode">Alto<br>Contraste</div>
-                    <hr>
-                    <div class="pure-menu-link" id="ouvir">Ouvir o texto</div>
-                    <div class="pure-menu-link" id="pausar">Pausar</div>
-                    <div class="pure-menu-link" id="retomar">Retomar</div>
-                    <div class="pure-menu-link" id="velocidademais">Aumentar a <br> velocidade</div>
-                    <div class="pure-menu-link" id="velocidademenos">Diminuir a <br> velocidade</div>
-                    <div class="pure-menu-link" id="volumemais">Aumentar o <br> volume</div>
-                    <div class="pure-menu-link" id="volumemenos">Diminuir o <br> volume</div>
-                </ul>
-            </div>
-        </div>
-
-        <div id="main">
-            <progress value="82" max="100"></progress>
-            <div class="pure-g">
-                <div class="content">
-                    <article id="texto">
-                        <h2>41. HAVING</h2>
-                        <div id="autor">
-                            <small>Escrito por Uianes Luiz Rockenbach Biondo. <br> Última atualização em 04 out. 2023</small>
-                        </div>
-                        <div class="code">
-                            <p>A cláusula HAVING pois adicionada ao MySQL para condições que envolvam funções numéricas, como COUNT(), MAX(), MIN(), SUM() e AVG(). A cláusula WHERE não pode ser usada em conjunto com essas funções. Sintaxe:</p>
-                            <code><span>SELECT</span> coluna1, coluna2, ... </code><br>
-                            <code><span>FROM</span> nomeTabela </code><br>
-                            <code><span>WHERE</span> condição</code><br>
-                            <code><span>GROUP BY</span> nomeColuna </code><br>
-                            <code><em>HAVING</em> condição </code><br>
-                            <code><span>ORDER BY</span> nomeColuna; </code><br>
-                        </div>
-                        <div class="code">
-                            <p>Exemplo</p>
-                            <p>Para mostrar somente as cidades com mais do que dois alunos cadastrados:</p>
-                            <p><b>Tabela Alunos</b></p>
-                            <table id="table" class="pure-table-bordered">
-                                <tbody>
-                                    <tr>
-                                        <td>id_aluno</td>
-                                        <td>nome_aluno</td>
-                                        <td>cidade_aluno</td>
-                                    </tr>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Uianes</td>
-                                        <td>Santo Augusto</td>
-                                    </tr>
-                                    <tr>
-                                        <td>2</td>
-                                        <td>Maria</td>
-                                        <td>Três Passos</td>
-                                    </tr>
-                                    <tr>
-                                        <td>3</td>
-                                        <td>José</td>
-                                        <td>Santo Augusto</td>
-                                    </tr>
-                                    <tr>
-                                        <td>4</td>
-                                        <td>Antônio</td>
-                                        <td>Santo Augusto</td>
-                                    </tr>
-                                    <tr>
-                                        <td>5</td>
-                                        <td>João</td>
-                                        <td>Tenente Portela</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                            <code><span>SELECT</span> cidade_aluno, <span>COUNT</span>(cidade_aluno) <span>AS</span> "Quantidade de alunos por cidade"</code><br>
-                            <code><span>FROM</span> Alunos </code><br>
-                            <code><span>GROUP BY</span> cidade_aluno </code><br>
-                            <code><em>HAVING</em> <span>COUNT</span>(cidade_aluno) > 2;</code><br>
-                            <p>Resultado:</p>
-                            <table id="table" class="pure-table-bordered">
-                                <tbody>
-                                    <tr>
-                                        <td>cidade_aluno</td>
-                                        <td>Quantidade de alunos por cidade</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Santo Augusto</td>
-                                        <td>3</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </article>
-                    <div vw class="enabled">
-                        <div vw-access-button class="active"></div>
-                        <div vw-plugin-wrapper>
-                          <div class="vw-plugin-top-wrapper"></div>
-                        </div>
-                      </div>
-                      <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-                      <script>
-                        new window.VLibras.Widget('https://vlibras.gov.br/app');
-                      </script>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <script src="../scripts/html2pdf.bundle.min.js"></script>
-    <script src="../scripts/pptxgen.bundle.js"></script>
-    <script src="../scripts/zoom+.js"></script>
-    <script src="../scripts/zoom-.js"></script>
-    <script src="../scripts/print.js"></script>
-    <script src="../scripts/pdf.js"></script>
-    <script src="../scripts/darkmode.js"></script>
-    <script src="../scripts/som.js"></script>
-    <script src="../scripts/pptx.js"></script>
-    <script src="../scripts/ui.js"></script>
-    <script src="../scripts/nav.js"></script>
+<a class="pular" href="#texto">Pular para o texto</a>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="../index.html"><img src="../assets/images/logo-elecbra.png" alt="" width="36" height="36">ELECBRA</a>
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">MySQL por Uianes</a></nav>
+  </div>
+</header>
+<div id="ferramentas" class="ferramentas"></div>
+<main class="leitura">
+<article id="texto">
+  <h1>41. HAVING</h1>
+  <div id="autor">
+    <small>Escrito por Uianes Luiz Rockenbach Biondo.<br>Revisado em 06 dez. 2026.</small>
+  </div>
+<p>A cláusula HAVING foi adicionada à linguagem SQL para criar condições com funções de agregação, como COUNT(), MAX(), MIN(), SUM() e AVG(). A cláusula WHERE não pode ser usada com essas funções, porque ela filtra os registros <strong>antes</strong> do agrupamento. O HAVING filtra os grupos <strong>depois</strong> do agrupamento. Sintaxe:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> coluna1, função(coluna2)
+<span class="k">FROM</span> nomeTabela
+<span class="k">WHERE</span> condição
+<span class="k">GROUP</span> <span class="k">BY</span> coluna1
+<span class="k">HAVING</span> condição
+<span class="k">ORDER</span> <span class="k">BY</span> coluna1;</code></pre></div>
+<p>Exemplo, para mostrar somente as cidades com mais de dois alunos cadastrados:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> cidade_aluno, <span class="k">COUNT</span>(id_aluno) <span class="k">AS</span> <span class="s">"Quantidade de alunos por cidade"</span>
+<span class="k">FROM</span> Alunos
+<span class="k">GROUP</span> <span class="k">BY</span> cidade_aluno
+<span class="k">HAVING</span> <span class="k">COUNT</span>(id_aluno) &gt; 2;</code></pre></div>
+<p class="rot-resultado">Resultado:</p><div class="tabela-sql"><table><thead><tr><th scope="col">cidade_aluno</th><th scope="col">Quantidade de alunos por cidade</th></tr></thead><tbody><tr><td>Santo Augusto</td><td>3</td></tr></tbody></table></div>
+<p>Se tentarmos usar o WHERE com a função, o SGBD recusa:</p>
+<div class="code"><pre><code><span class="k">SELECT</span> cidade_aluno, <span class="k">COUNT</span>(id_aluno)
+<span class="k">FROM</span> Alunos
+<span class="k">WHERE</span> <span class="k">COUNT</span>(id_aluno) &gt; 2
+<span class="k">GROUP</span> <span class="k">BY</span> cidade_aluno;</code></pre></div>
+<p class="saida-erro" role="note"><span class="rot-saida">Mensagem do MySQL</span> <code>ERROR 1111: Invalid use of group function</code></p>
+</article>
+</main>
+<!-- paginacao -->
+<nav class="paginacao" aria-label="Navegação entre capítulos">
+    <a class="anterior" href="40.html" rel="prev"><small>Anterior</small>40. GROUP BY</a>
+    <a class="proximo" href="42.html" rel="next"><small>Próximo</small>42. EXISTS</a>
+</nav>
+<!-- /paginacao -->
+<footer class="rodape">
+  <div class="rodape-interno">
+    <p>ELECBRA é um projeto de Uianes Luiz Rockenbach Biondo, professor de Computação.</p>
+    <p>Contato: <a href="mailto:elecbrasite@gmail.com">elecbrasite@gmail.com</a>. Código do site no <a href="https://github.com/Uianes/elecbra">GitHub</a>, sob licença MIT.</p>
+  </div>
+</footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+</script>
 </body>
 </html>
