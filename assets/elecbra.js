@@ -191,7 +191,7 @@
     if (voz.falando && !voz.pausado) { falarDe(voz.indice); }
   }
 
-  /* ---------- PDF ---------- */
+  /* ---------- Sem contraste e sem zoom durante a exportação ---------- */
   function semPreferencias(acao) {
     var tinhaContraste = contrasteAtivo();
     var nivelAntes = nivel;
@@ -253,68 +253,26 @@
     }
   }
 
-  function gerarPdf() {
-    avisar('Preparando o PDF…');
-    carregarScript('html2pdf.bundle.min.js', function () {
-      semPreferencias(function (restaurar) {
-        var original = $('texto');
-        var caixa = document.createElement('div');
-        caixa.setAttribute('aria-hidden', 'true');
-        caixa.style.cssText = 'position:absolute;left:-10000px;top:0;width:' + LARGURA_MM + 'mm;background:#fff';
-        var copia = original.cloneNode(true);
-        copia.removeAttribute('id');
-        copia.className = (copia.className ? copia.className + ' ' : '') + 'copia-pdf';
-        caixa.appendChild(copia);
-        /* a cópia precisa dos mesmos estilos do capítulo: usamos um id temporário */
-        original.id = 'texto-original';
-        copia.id = 'texto';
-        document.body.appendChild(caixa);
-
-        /* Em file:// o navegador não deixa copiar as imagens para o PDF; elas viram um aviso */
-        var semImagem = 0, imgsOrig = original.getElementsByTagName('img'), imgs = copia.getElementsByTagName('img');
-        for (var i = imgs.length - 1; i >= 0; i--) {
-          if (!imagemEmbutida(imgsOrig[i])) {
-            var aviso = document.createElement('p');
-            aviso.appendChild(document.createTextNode('[Imagem: ' + (imgs[i].alt || 'veja o livro no site') + ']'));
-            imgs[i].parentNode.replaceChild(aviso, imgs[i]);
-            semImagem++;
-          }
-        }
-
-        function limpar() {
-          if (caixa.parentNode) { caixa.parentNode.removeChild(caixa); }
-          original.id = 'texto';
-          restaurar();
-        }
-        try { paginar(copia); } catch (e) { /* se falhar, gera assim mesmo */ }
-
-        var opcoes = {
-          margin: MARGEM_MM,
-          filename: tituloCapitulo() + '.pdf',
-          image: { type: 'jpeg', quality: 0.95 },
-          html2canvas: { scale: 2 },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        };
-        window.html2pdf().set(opcoes).from(copia).save().then(function () {
-          limpar();
-          avisar('PDF baixado.' + (semImagem ? ' As imagens não entraram porque o site foi aberto direto do computador; publicado na internet, elas entram.' : ''));
-        }, function () {
-          limpar();
-          avisar('Não foi possível gerar o PDF neste navegador. Use “Imprimir” e escolha “Salvar como PDF”.');
-        });
-      });
-    });
+  /* ---------- Imagens e diagramas para o PDF e a apresentação ----------
+     Ao abrir o site direto do computador (file://), o navegador não deixa os scripts
+     copiarem as imagens. Por isso cada livro tem um imagens-embutidas.js (criado pelo
+     ferramentas/atualizar.py) com uma cópia delas, baixado só quando é preciso. */
+  var imagensCarregadas = false;
+  function carregarImagensEmbutidas(pronto) {
+    if (imagensCarregadas || window.ELECBRA_IMAGENS) { pronto(); return; }
+    var s = document.createElement('script');
+    s.src = 'imagens-embutidas.js';
+    s.onload = s.onerror = function () { imagensCarregadas = true; pronto(); };
+    document.getElementsByTagName('head')[0].appendChild(s);
   }
 
-
-  /* ---------- Apresentação (.pptx) ----------
-     As imagens vão embutidas (data URL), sem baixar arquivos: assim funciona também
-     ao abrir o site direto do computador (file://), onde o navegador bloqueia downloads. */
-  var LOGO_PPTX = 'data:image/png;base64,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';
-
-  function texto(el) { return (el.innerText || el.textContent || '').replace(/^\s+|\s+$/g, ''); }
-
-  function imagemEmbutida(img) {
+  /* Devolve { data, w, h } com a imagem em data URL, ou null se não for possível */
+  function dadosDaImagem(img) {
+    var mapa = window.ELECBRA_IMAGENS || {};
+    var src = img.getAttribute('src');
+    if (mapa[src]) {
+      return { data: mapa[src], w: img.naturalWidth || img.width || 400, h: img.naturalHeight || img.height || 300 };
+    }
     try {
       if (!img.naturalWidth) { return null; }
       var c = document.createElement('canvas');
@@ -324,9 +282,144 @@
       ctx.drawImage(img, 0, 0);
       return { data: c.toDataURL('image/png'), w: img.naturalWidth, h: img.naturalHeight };
     } catch (e) {
-      return null; /* em file:// o navegador não deixa ler a imagem */
+      return null;
     }
   }
+
+  /* Transforma um desenho SVG da página em imagem PNG, com as cores aplicadas */
+  var PROPS_SVG = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'opacity', 'font-family', 'font-size', 'font-weight'];
+  function svgParaPng(svg, pronto) {
+    try {
+      var r = svg.getBoundingClientRect();
+      var w = Math.round(r.width) || 200, h = Math.round(r.height) || 120, escala = 3;
+      var copia = svg.cloneNode(true);
+      var de = svg.getElementsByTagName('*'), para = copia.getElementsByTagName('*');
+      for (var i = 0; i < de.length; i++) {
+        var cs = window.getComputedStyle(de[i]);
+        for (var p = 0; p < PROPS_SVG.length; p++) {
+          var v = cs.getPropertyValue(PROPS_SVG[p]);
+          if (v) { para[i].setAttribute(PROPS_SVG[p], v); }
+        }
+        para[i].removeAttribute('class');
+      }
+      copia.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      copia.setAttribute('width', w);
+      copia.setAttribute('height', h);
+      var xml = new window.XMLSerializer().serializeToString(copia);
+      var im = new window.Image();
+      im.onload = function () {
+        try {
+          var c = document.createElement('canvas');
+          c.width = w * escala; c.height = h * escala;
+          var ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+          ctx.drawImage(im, 0, 0, c.width, c.height);
+          pronto({ data: c.toDataURL('image/png'), w: w, h: h });
+        } catch (e) { pronto(null); }
+      };
+      im.onerror = function () { pronto(null); };
+      im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+    } catch (e) { pronto(null); }
+  }
+
+  /* Converte todos os SVG de um trecho; guarda o resultado em svg.elecbraPng */
+  function converterSvgs(raizEl, pronto) {
+    var svgs = raizEl.getElementsByTagName('svg');
+    var lista = [];
+    for (var i = 0; i < svgs.length; i++) { lista.push(svgs[i]); }
+    var faltam = lista.length;
+    if (!faltam) { pronto(); return; }
+    function um(svg) {
+      svgParaPng(svg, function (res) {
+        svg.elecbraPng = res;
+        faltam--;
+        if (!faltam) { pronto(); }
+      });
+    }
+    for (var j = 0; j < lista.length; j++) { um(lista[j]); }
+  }
+
+  /* ---------- PDF ---------- */
+  function gerarPdf() {
+    avisar('Preparando o PDF…');
+    carregarScript('html2pdf.bundle.min.js', function () {
+      carregarImagensEmbutidas(function () {
+        semPreferencias(function (restaurar) {
+          var original = $('texto');
+          var caixa = document.createElement('div');
+          caixa.setAttribute('aria-hidden', 'true');
+          caixa.style.cssText = 'position:absolute;left:-10000px;top:0;width:' + LARGURA_MM + 'mm;background:#fff';
+          var copia = original.cloneNode(true);
+          copia.className = (copia.className ? copia.className + ' ' : '') + 'copia-pdf';
+          caixa.appendChild(copia);
+          /* a cópia precisa dos mesmos estilos do capítulo: ela usa o id enquanto o PDF é gerado */
+          original.id = 'texto-original';
+          document.body.appendChild(caixa);
+          var semImagem = 0;
+
+          function limpar() {
+            if (caixa.parentNode) { caixa.parentNode.removeChild(caixa); }
+            original.id = 'texto';
+            restaurar();
+          }
+
+          /* imagens: usa a cópia embutida; se não houver, deixa um aviso no lugar */
+          var imgsOrig = original.getElementsByTagName('img'), imgs = copia.getElementsByTagName('img');
+          for (var i = imgs.length - 1; i >= 0; i--) {
+            var dados = dadosDaImagem(imgsOrig[i]);
+            if (dados) {
+              imgs[i].src = dados.data;
+            } else {
+              var aviso = document.createElement('p');
+              aviso.appendChild(document.createTextNode('[Imagem: ' + (imgs[i].alt || 'veja o livro no site') + ']'));
+              imgs[i].parentNode.replaceChild(aviso, imgs[i]);
+              semImagem++;
+            }
+          }
+
+          /* diagramas em SVG: a biblioteca de PDF não os desenha, então viram imagens */
+          converterSvgs(copia, function () {
+            var svgs = copia.getElementsByTagName('svg');
+            for (var s = svgs.length - 1; s >= 0; s--) {
+              var svg = svgs[s], png = svg.elecbraPng;
+              var r = svg.getBoundingClientRect();
+              if (png) {
+                var img = document.createElement('img');
+                img.src = png.data;
+                img.alt = '';
+                img.style.width = r.width + 'px';
+                img.style.height = r.height + 'px';
+                img.style.display = 'inline-block';
+                img.style.margin = '0';
+                svg.parentNode.replaceChild(img, svg);
+              }
+            }
+            try { paginar(copia); } catch (e) { /* se falhar, gera assim mesmo */ }
+
+            var opcoes = {
+              margin: MARGEM_MM,
+              filename: tituloCapitulo() + '.pdf',
+              image: { type: 'jpeg', quality: 0.95 },
+              html2canvas: { scale: 2 },
+              jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            window.html2pdf().set(opcoes).from(copia).save().then(function () {
+              limpar();
+              avisar('PDF baixado.' + (semImagem ? ' Algumas imagens não puderam ser incluídas.' : ''));
+            }, function () {
+              limpar();
+              avisar('Não foi possível gerar o PDF neste navegador. Use “Imprimir” e escolha “Salvar como PDF”.');
+            });
+          });
+        });
+      });
+    });
+  }
+
+  /* ---------- Apresentação (.pptx) ---------- */
+  var LOGO_PPTX = 'data:image/png;base64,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';
+
+  function texto(el) { return (el.innerText || el.textContent || '').replace(/^\s+|\s+$/g, ''); }
 
   function linhasDaTabela(tabela) {
     var linhas = [], trs = tabela.querySelectorAll('tr');
@@ -340,96 +433,153 @@
     return linhas;
   }
 
+  /* Coloca uma imagem dentro de uma área, sem distorcer */
+  function imagemNaArea(slide, img, x, y, w, h) {
+    var esc = Math.min(w / img.w, h / img.h);
+    slide.addImage({ data: img.data, x: x + (w - img.w * esc) / 2, y: y + (h - img.h * esc) / 2, w: img.w * esc, h: img.h * esc });
+  }
+
+  /* Modelo relacional (caixas com nome da tabela e campos) vira uma tabela editável */
+  function modeloComoTabela(slide, modelo, x, y, w) {
+    var ps = modelo.getElementsByTagName('p'), linhas = [];
+    for (var i = 0; i < ps.length; i++) {
+      var t = texto(ps[i]);
+      if (i === 0) {
+        linhas.push([{ text: t, options: { bold: true, color: 'FFFFFF', fill: { color: '5B2BD6' }, align: 'center' } }]);
+      } else {
+        linhas.push([{ text: t, options: { fontFace: 'Courier New', underline: /^PK/.test(t) } }]);
+      }
+    }
+    slide.addTable(linhas, { x: x, y: y, w: w, fontSize: 14, border: { type: 'solid', color: '16161D', pt: 1.5 } });
+  }
+
   function gerarApresentacao() {
     avisar('Preparando a apresentação…');
     carregarScript('pptxgen.bundle.js', function () {
-      var titulo = tituloCapitulo();
-      var semImagem = 0;
-      try {
-        var pptx = new window.PptxGenJS();
-        pptx.layout = 'LAYOUT_WIDE';
-        pptx.defineSlideMaster({
-          title: 'ELECBRA',
-          background: { color: 'FFFFFF' },
-          objects: [
-            { rect: { x: 0, y: 0, w: '100%', h: 0.12, fill: { color: '5B2BD6' } } },
-            { image: { x: 12.4, y: 6.8, w: 0.5, h: 0.5, data: LOGO_PPTX } }
-          ],
-          slideNumber: { x: 0.3, y: '92%', color: '5E5E6E', fontSize: 10 }
+      carregarImagensEmbutidas(function () {
+        semPreferencias(function (restaurar) {
+          converterSvgs($('texto'), function () {
+            try { montarApresentacao(); } catch (e) { avisar('Não foi possível gerar a apresentação: ' + (e && e.message || e)); }
+            restaurar();
+          });
         });
-        var capa = pptx.addSlide({ masterName: 'ELECBRA' });
-        capa.addText(titulo, { x: 0.8, y: 2.4, w: 11.7, h: 1.8, fontSize: 40, bold: true, color: '16161D' });
-        capa.addText(document.title.split('|').slice(1, 2).join('').replace(/^\s+|\s+$/g, ''), { x: 0.8, y: 4.2, w: 11.7, h: 0.6, fontSize: 18, color: '5B2BD6' });
-
-        var pendente = '';            /* frase que apresenta o bloco seguinte ("Exemplo:") */
-        function novoSlide() {
-          var sl = pptx.addSlide({ masterName: 'ELECBRA' });
-          var y = 0.5;
-          if (pendente) {
-            sl.addText(pendente, { x: 0.8, y: 0.4, w: 11.7, h: 0.8, fontSize: 20, color: '5E5E6E', fit: 'shrink' });
-            y = 1.3; pendente = '';
-          }
-          return { s: sl, y: y };
-        }
-
-        var elementos = document.querySelectorAll('#texto > *');
-        for (var i = 0; i < elementos.length; i++) {
-          var el = elementos[i];
-          var tag = el.tagName.toLowerCase();
-          var cls = ' ' + (el.className || '') + ' ';
-          if (tag === 'br' || tag === 'h1' || el.id === 'autor' || tag === 'script') { continue; }
-          var t = texto(el);
-          if (tag === 'p' && (cls.indexOf(' rot-resultado ') > -1 || (/:$/.test(t) && t.length < 200))) {
-            pendente = pendente ? pendente + ' ' + t : t;
-            continue;
-          }
-          if (tag === 'h2' || tag === 'h3') {
-            var sec = pptx.addSlide({ masterName: 'ELECBRA' });
-            sec.addText(t, { x: 0.8, y: 2.8, w: 11.7, h: 1.2, fontSize: 32, bold: true, color: '5B2BD6' });
-            pendente = '';
-            continue;
-          }
-          var tabela = tag === 'table' ? el : el.querySelector && el.querySelector('table');
-          var imgs = tag === 'img' ? [el] : (el.querySelectorAll ? el.querySelectorAll('img') : []);
-          var codigo = cls.indexOf(' code ') > -1 && el.querySelector('pre');
-          var n = novoSlide();
-          if (codigo) {
-            var tc = texto(codigo), nl = tc.split('\n').length;
-            n.s.addText(tc, { x: 0.8, y: n.y, w: 11.7, h: Math.min(6.6 - n.y, 0.5 + nl * 0.36), fontSize: 18, fontFace: 'Courier New',
-              color: '16161D', fill: { color: 'F1EDFC' }, valign: 'top', fit: 'shrink', margin: 12 });
-          } else if (tabela) {
-            var cap = tabela.querySelector('caption');
-            if (cap) { n.s.addText(texto(cap), { x: 0.6, y: n.y - 0.1, w: 12, h: 0.5, fontSize: 16, bold: true }); n.y += 0.5; }
-            n.s.addTable(linhasDaTabela(tabela), { x: 0.6, y: n.y, w: 12.1, fontSize: 14, border: { type: 'solid', color: '16161D', pt: 1 }, autoPage: false });
-          } else if (imgs.length) {
-            var im = imagemEmbutida(imgs[0]);
-            if (im) {
-              var altura = 6.6 - n.y, largura = 11.7;
-              var esc = Math.min(largura / im.w, altura / im.h);
-              n.s.addImage({ data: im.data, x: 0.8 + (largura - im.w * esc) / 2, y: n.y, w: im.w * esc, h: im.h * esc });
-            } else {
-              semImagem++;
-              n.s.addText('[Imagem: ' + (imgs[0].alt || 'veja o livro') + ']', { x: 0.8, y: n.y, w: 11.7, h: 2, fontSize: 18, italic: true, color: '5E5E6E' });
-            }
-          } else if (tag === 'ul' || tag === 'ol') {
-            var itens = [], lis = el.querySelectorAll('li');
-            for (var k = 0; k < lis.length; k++) { itens.push({ text: texto(lis[k]), options: { bullet: tag === 'ol' ? { type: 'number' } : true, breakLine: true } }); }
-            n.s.addText(itens, { x: 0.8, y: n.y, w: 11.7, h: 6.6 - n.y, fontSize: 20, color: '16161D', valign: 'top', fit: 'shrink' });
-          } else if (t) {
-            n.s.addText(t, { x: 0.8, y: n.y, w: 11.7, h: 6.6 - n.y, fontSize: 22, color: '16161D', valign: 'top', fit: 'shrink' });
-          }
-        }
-        var fim = function () {
-          avisar('Apresentação baixada. Ela é um ponto de partida: revise os slides antes de usar.' +
-            (semImagem ? ' Algumas imagens não puderam ser incluídas porque o site foi aberto direto do computador; publicado na internet, elas entram.' : ''));
-        };
-        var r = pptx.writeFile({ fileName: titulo + '.pptx' });
-        if (r && r.then) { r.then(fim, function (e) { avisar('Não foi possível gerar a apresentação: ' + (e && e.message || e)); }); }
-        else { fim(); }
-      } catch (e) {
-        avisar('Não foi possível gerar a apresentação: ' + (e && e.message || e));
-      }
+      });
     });
+  }
+
+  function montarApresentacao() {
+    var titulo = tituloCapitulo();
+    var semImagem = 0;
+    var pptx = new window.PptxGenJS();
+    pptx.layout = 'LAYOUT_WIDE';
+    pptx.defineSlideMaster({
+      title: 'ELECBRA',
+      background: { color: 'FFFFFF' },
+      objects: [
+        { rect: { x: 0, y: 0, w: '100%', h: 0.12, fill: { color: '5B2BD6' } } },
+        { image: { x: 12.4, y: 6.8, w: 0.5, h: 0.5, data: LOGO_PPTX } }
+      ],
+      slideNumber: { x: 0.3, y: '92%', color: '5E5E6E', fontSize: 10 }
+    });
+    var capa = pptx.addSlide({ masterName: 'ELECBRA' });
+    capa.addText(titulo, { x: 0.8, y: 2.4, w: 11.7, h: 1.8, fontSize: 40, bold: true, color: '16161D' });
+    capa.addText(document.title.split('|').slice(1, 2).join('').replace(/^\s+|\s+$/g, ''), { x: 0.8, y: 4.2, w: 11.7, h: 0.6, fontSize: 18, color: '5B2BD6' });
+
+    var pendente = '';            /* frase que apresenta o bloco seguinte ("Exemplo:") */
+    function novoSlide() {
+      var sl = pptx.addSlide({ masterName: 'ELECBRA' });
+      var y = 0.5;
+      if (pendente) {
+        sl.addText(pendente, { x: 0.8, y: 0.4, w: 11.7, h: 0.8, fontSize: 20, color: '5E5E6E', fit: 'shrink' });
+        y = 1.3; pendente = '';
+      }
+      return { s: sl, y: y };
+    }
+
+    var elementos = document.querySelectorAll('#texto > *');
+    for (var i = 0; i < elementos.length; i++) {
+      var el = elementos[i];
+      var tag = el.tagName.toLowerCase();
+      var cls = ' ' + (el.className || '') + ' ';
+      if (tag === 'br' || tag === 'h1' || el.id === 'autor' || tag === 'script') { continue; }
+      var t = texto(el);
+      if (tag === 'p' && (cls.indexOf(' rot-resultado ') > -1 || (/:$/.test(t) && t.length < 200))) {
+        pendente = pendente ? pendente + ' ' + t : t;
+        continue;
+      }
+      if (tag === 'h2' || tag === 'h3') {
+        var sec = pptx.addSlide({ masterName: 'ELECBRA' });
+        sec.addText(t, { x: 0.8, y: 2.8, w: 11.7, h: 1.2, fontSize: 32, bold: true, color: '5B2BD6' });
+        pendente = '';
+        continue;
+      }
+      var tabela = tag === 'table' ? el : el.querySelector('table');
+      var imgs = tag === 'img' ? [el] : el.querySelectorAll('img');
+      var svgs = tag === 'svg' ? [el] : el.querySelectorAll('svg');
+      var modelos = cls.indexOf(' modelo ') > -1 ? [el] : el.querySelectorAll('.modelo');
+      var codigo = cls.indexOf(' code ') > -1 && el.querySelector('pre');
+      var n = novoSlide();
+      var altura = 6.6 - n.y;
+      if (codigo) {
+        var tc = texto(codigo), nl = tc.split('\n').length;
+        n.s.addText(tc, { x: 0.8, y: n.y, w: 11.7, h: Math.min(altura, 0.5 + nl * 0.36), fontSize: 18, fontFace: 'Courier New',
+          color: '16161D', fill: { color: 'F1EDFC' }, valign: 'top', fit: 'shrink', margin: 12 });
+      } else if (modelos.length) {
+        /* uma ou duas tabelas do modelo, lado a lado, com a relação entre elas */
+        var larg = modelos.length > 1 ? 4.8 : 6;
+        var rel = el.querySelector('.modelo-rel');
+        for (var m = 0; m < modelos.length; m++) {
+          modeloComoTabela(n.s, modelos[m], 0.8 + m * (larg + 2.1), n.y + 0.3, larg);
+        }
+        if (rel && modelos.length > 1) {
+          n.s.addText(texto(rel), { x: 0.8 + larg, y: n.y + 0.3, w: 2.1, h: 0.6, fontSize: 18, align: 'center', fontFace: 'Courier New' });
+        }
+      } else if (svgs.length) {
+        /* diagramas: em grade, com a legenda de cada figura embaixo */
+        var cols = svgs.length > 1 ? 2 : 1, filas = Math.ceil(svgs.length / cols);
+        var cw = 11.7 / cols, ch = altura / filas;
+        for (var g = 0; g < svgs.length; g++) {
+          var cx = 0.8 + (g % cols) * cw, cy = n.y + Math.floor(g / cols) * ch;
+          var fig = svgs[g].parentNode, leg = fig && fig.getElementsByTagName('figcaption')[0];
+          if (svgs[g].elecbraPng) {
+            imagemNaArea(n.s, svgs[g].elecbraPng, cx + 0.2, cy, cw - 0.4, ch - (leg ? 0.5 : 0.1));
+          } else {
+            semImagem++;
+            var tt = svgs[g].getElementsByTagName('title')[0];
+            n.s.addText('[' + (tt ? texto(tt) : 'Diagrama') + ']', { x: cx, y: cy, w: cw, h: ch - 0.5, fontSize: 14, italic: true, color: '5E5E6E' });
+          }
+          if (leg) { n.s.addText(texto(leg), { x: cx, y: cy + ch - 0.5, w: cw, h: 0.45, fontSize: 16, bold: true, align: 'center' }); }
+        }
+      } else if (tabela) {
+        var cap = tabela.querySelector('caption');
+        if (cap) { n.s.addText(texto(cap), { x: 0.6, y: n.y - 0.1, w: 12, h: 0.5, fontSize: 16, bold: true }); n.y += 0.5; }
+        n.s.addTable(linhasDaTabela(tabela), { x: 0.6, y: n.y, w: 12.1, fontSize: 14, border: { type: 'solid', color: '16161D', pt: 1 }, autoPage: false });
+      } else if (imgs.length) {
+        var im = dadosDaImagem(imgs[0]);
+        if (im) {
+          imagemNaArea(n.s, im, 0.8, n.y, 11.7, altura);
+        } else {
+          semImagem++;
+          n.s.addText('[Imagem: ' + (imgs[0].alt || 'veja o livro') + ']', { x: 0.8, y: n.y, w: 11.7, h: 2, fontSize: 18, italic: true, color: '5E5E6E' });
+        }
+      } else if (tag === 'ul' || tag === 'ol' || tag === 'dl') {
+        var itens = [], lis = el.querySelectorAll(tag === 'dl' ? 'dt, dd' : 'li');
+        for (var k = 0; k < lis.length; k++) {
+          var ehDt = lis[k].tagName === 'DT';
+          itens.push({ text: texto(lis[k]).replace(/\s+/g, ' '), options: { bullet: tag === 'ol' ? { type: 'number' } : (tag === 'dl' ? (ehDt ? true : false) : true), bold: ehDt, indentLevel: tag === 'dl' && !ehDt ? 1 : 0, breakLine: true } });
+        }
+        n.s.addText(itens, { x: 0.8, y: n.y, w: 11.7, h: altura, fontSize: 20, color: '16161D', valign: 'top', fit: 'shrink' });
+      } else if (t) {
+        n.s.addText(t, { x: 0.8, y: n.y, w: 11.7, h: altura, fontSize: 22, color: '16161D', valign: 'top', fit: 'shrink' });
+      }
+    }
+    var fim = function () {
+      avisar('Apresentação baixada. Ela é um ponto de partida: revise os slides antes de usar.' +
+        (semImagem ? ' Algumas imagens não puderam ser incluídas.' : ''));
+    };
+    var r = pptx.writeFile({ fileName: titulo + '.pptx' });
+    if (r && r.then) { r.then(fim, function (e) { avisar('Não foi possível gerar a apresentação: ' + (e && e.message || e)); }); }
+    else { fim(); }
   }
 
   /* ---------- Barra de ferramentas ---------- */

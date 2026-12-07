@@ -58,7 +58,7 @@ assets/
   index.html                Apresentação e sumário do livro
   1.html, 2.html, …         Capítulos
 modelo/capitulo.html        Modelo para criar um capítulo novo
-ferramentas/atualizar.py    Atualiza títulos e botões "Anterior/Próximo"
+ferramentas/atualizar.py    Atualiza títulos, botões "Anterior/Próximo" e imagens-embutidas.js
 ferramentas/mysql-livro/     Fontes e montador do livro MySQL (exemplos testados de verdade)
 ```
 

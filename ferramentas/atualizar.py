@@ -12,10 +12,15 @@ O que faz, para cada livro (pasta com index.html):
        - o <title> (título do capítulo + nome do livro);
        - os links "anterior" e "próximo" (no <head> e no fim da página).
   3. Avisa sobre capítulos que existem na pasta mas não estão no sumário.
+  4. Cria o arquivo imagens-embutidas.js com uma cópia das imagens dos capítulos.
+     Ele só é baixado quando o leitor gera um PDF ou uma apresentação, e permite
+     incluir as imagens mesmo com o site aberto direto do computador (file://).
 
 Só usa a biblioteca padrão do Python 3. Não altera o texto dos capítulos.
 """
+import base64
 import html
+import json
 import os
 import re
 import sys
@@ -112,6 +117,38 @@ def processar_livro(pasta):
     return [(rel(pasta), ordem, avisos)]
 
 
+TIPOS = {'.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.svg': 'image/svg+xml'}
+
+
+def embutir_imagens(pasta):
+    """Grava <livro>/imagens-embutidas.js com as imagens usadas no texto dos capítulos."""
+    imagens = {}
+    for nome in sorted(os.listdir(pasta)):
+        if not nome.endswith('.html') or nome == 'index.html':
+            continue
+        conteudo = open(os.path.join(pasta, nome), encoding='utf-8').read()
+        m = re.search(r'<article id="texto">(.*?)</article>', conteudo, re.S)
+        conteudo = m.group(1) if m else ''
+        for src in re.findall(r'<img[^>]+src="([^"]+)"', conteudo):
+            if src in imagens or re.match(r'^(https?:|data:)', src):
+                continue
+            arquivo = os.path.normpath(os.path.join(pasta, src))
+            tipo = TIPOS.get(os.path.splitext(arquivo)[1].lower())
+            if tipo and os.path.isfile(arquivo):
+                dados = base64.b64encode(open(arquivo, 'rb').read()).decode('ascii')
+                imagens[src] = 'data:%s;base64,%s' % (tipo, dados)
+    destino = os.path.join(pasta, 'imagens-embutidas.js')
+    if not imagens:
+        if os.path.exists(destino):
+            os.remove(destino)
+        return 0
+    js = ('/* Gerado por ferramentas/atualizar.py. Não edite: rode o script de novo. */\n'
+          'window.ELECBRA_IMAGENS = %s;\n' % json.dumps(imagens, indent=0))
+    if not os.path.exists(destino) or open(destino, encoding='utf-8').read() != js:
+        open(destino, 'w', encoding='utf-8').write(js)
+    return len(imagens)
+
+
 def rel(caminho):
     return os.path.relpath(caminho, RAIZ)
 
@@ -122,6 +159,7 @@ def main():
         pastas[:] = sorted(p for p in pastas if p not in IGNORAR and not p.startswith('.'))
         if atual != RAIZ and 'index.html' in arquivos:
             resultados += processar_livro(atual)
+            embutir_imagens(atual)
     for pasta, ordem, avisos in resultados:
         print('%-45s %3d capítulo(s) no sumário' % (pasta, len(ordem)))
         for nome in avisos:
